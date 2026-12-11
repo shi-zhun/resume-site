@@ -1,0 +1,271 @@
+// ==========================================================================
+// 简历内容唯一编辑入口 —— 改简历只改这个文件, 不用动 index.html 的页面结构。
+//
+// 怎么改:
+// - 改文字: 直接改下面对应的字符串。
+// - 加一段工作经历: 在 experience 数组里加一项。
+// - 加一项技能: 在 skills.cards 里加一项(或给现有卡片的 tags 加一行)。
+// - 加一个项目: 在 projects 数组里加一项, 再把 index.html 里项目 02 的
+//   .project-slide 整块复制一份、改 id 为 `project-<这里的 id>` 并加 inert,
+//   顶部切换标签会自动生成。
+// - 字段名带 Html 的可以用简单 HTML(如 <strong>、<br/>); 其余字段按纯文本写入。
+// - 头像照片在 public/avatar.jpg(换文件即可, 路径在 profile.avatar)。
+// - 下载按钮指向的 PDF 在 public/resume.pdf(把正式简历 PDF 放这里覆盖)。
+// ==========================================================================
+
+export const RESUME = {
+  profile: {
+    name: '石准',
+    role: 'Java 后端 / AI 应用开发',
+    eyebrow: '石准 · Java 后端 / AI 应用开发',
+    metaDescription:
+      '石准的个人简历官网 —— Java 后端 / AI 应用开发，4.5 年经验。独立设计、开发并维护开源项目 dcdr-agent（多模态 AI Agent 工作台）：520+ Java 类、1201 条自动化测试；现就职于深圳某物联网科技公司，负责物联网设备管理平台后端。',
+    city: '深圳',
+    email: 'shi_zhun@foxmail.com',
+    phone: '***',
+    phoneNote: '***（微信同号）',
+    github: 'https://github.com/shi2096684321',
+    githubText: 'github.com/shi2096684321',
+    githubHandle: '@shi2096684321',
+    avatar: 'avatar.jpg',
+    avatarAlt: '石准个人照片',
+  },
+
+  labels: {
+    downloadShort: '下载简历',
+    downloadResume: '下载简历 PDF',
+    thanksClose: '知道了，谢谢',
+  },
+
+  hero: {
+    lead:
+      '独立设计、开发并维护开源项目 dcdr-agent —— 一个生产级多模态 AI Agent 工作台，覆盖对话编排、RAG、工作流 DAG、沙箱命令执行与成本治理；注重自动化测试、文档沉淀与「安全能力默认关闭」的工程纪律。',
+    // 档案速览卡: valueHtml 里的 <br/> 是换行
+    quickFacts: [
+      { label: '经验', valueHtml: '4.5 年<br/>Java 后端 · AI 应用' },
+      { label: '学历', valueHtml: '怀化学院<br/>计算机科学与技术 · 本科' },
+      { label: '状态', valueHtml: '在职<br/>深圳某物联网科技公司' },
+    ],
+    stats: [
+      { value: 146, suffix: '', label: '独立提交 · 持续迭代中' },
+      { value: 1201, suffix: '', label: '后端自动化测试 · 0 失败' },
+      { value: 520, suffix: '+', label: 'Java 类 · 真实代码规模' },
+      { value: 37, suffix: '', label: 'REST 控制器 · 24 个前端页面' },
+    ],
+  },
+
+  about: {
+    statement:
+      '独立开发者，专注 Java 后端与 AI 应用工程：从架构设计、响应式后端、AI 编排到前端与自动化测试，能独立完成全流程开发，并把每一次设计决策沉淀为可追溯的文档。',
+    body:
+      '代表作 dcdr-agent（2026-07 至今持续迭代）：双模式会话、知识库 RAG、工作流 DAG、沙箱执行与成本治理齐全；真实运行截图与演示站均可在线查看，项目里的每一处数字都有仓库扫描口径与测试实测兜底。',
+    highlights: [
+      { icon: 'rocket', color: 'blue', title: '独立交付开源 Agent 平台', text: '从 0 到 V4 持续迭代；双模式会话、RAG、工作流、沙箱执行齐全。' },
+      { icon: 'flask', color: 'violet', title: '1201 条自动化测试 0 失败', text: '另有 51 条真实 HTTP 回归用例与前端全量门禁，发布均有实测口径。', delay: 100 },
+      { icon: 'shield-check', color: 'green', title: '安全默认关闭的设计纪律', text: '命令执行七道闸 + 逐条审批、沙箱零特权、密钥缺失拒绝启动。', delay: 200 },
+    ],
+  },
+
+  skills: {
+    lead: 'Java 后端与响应式、AI 应用工程、中间件与存储、工程化质量 —— 四条线都在真实项目里用过。',
+    // span: bento-3(大卡, 一行两张) / bento-2(小卡, 一行三张); decor: code=代码片段装饰, chat=对话气泡装饰, 不填=无
+    cards: [
+      {
+        span: 'bento-3', tilt: 4, icon: 'server', color: 'blue',
+        title: '后端', subtitle: '响应式全链路 · 高并发 I/O', decor: 'code',
+        tags: ['Java 17 · JVM 与并发', 'Spring Boot 3（WebFlux）', 'Project Reactor', 'Spring Cloud Gateway', 'Spring Data JPA / MyBatis', 'Spring Security'],
+      },
+      {
+        span: 'bento-3', tilt: 4, icon: 'sparkles', color: 'violet', delay: 100,
+        title: 'AI 应用', subtitle: 'Agent 编排 · 检索增强 · 工具循环', decor: 'chat',
+        tags: ['LangChain4j', 'RAG 全链路（解析到重排）', '混合检索（向量 + BM25 / RRF）', 'Function Calling / MCP', '模型路由与熔断', 'Token 成本治理'],
+      },
+      {
+        span: 'bento-2', tilt: 6, icon: 'database', color: 'orange',
+        title: '中间件与存储', subtitle: '设备接入 · 缓存检索 · 时序数据',
+        tags: ['Redis（Lua / 限流 / 租约锁）', 'PostgreSQL + pgvector', 'Elasticsearch', 'Kafka', 'EMQX / MQTT', 'TDengine'],
+      },
+      {
+        span: 'bento-2', tilt: 6, icon: 'flask', color: 'green', delay: 100,
+        title: '工程化与质量', subtitle: '测试先行 · 全链路可观测',
+        tags: ['JUnit 5 / Mockito / Testcontainers', '接口回归测试', 'Micrometer Tracing / Zipkin', 'Prometheus + Actuator', 'Linux / Shell', 'Docker Compose'],
+      },
+      {
+        span: 'bento-2', tilt: 6, icon: 'wrench', color: 'teal', delay: 200,
+        title: '工具与协作', subtitle: 'Git 工作流 · AI 协作 · 文档沉淀',
+        tags: ['Git（GitHub / Gitee）', 'Maven / Postman', 'AI 编程代理常态使用', '需求 / 设计 / 复盘文档'],
+      },
+    ],
+  },
+
+  // 项目列表(横向切换的标签和页码计数按这个数组自动生成)。
+  // links: { label, href, icon, primary?, iconAfter?, title? }; 无 href 的渲染为灰色禁用态。
+  // 作品演示就是这里的跳转链接: 演示站部署到公网后把 href 换成正式地址即可(现在 dcdr 的还是本地 localhost)。
+  // notes: 项目页底部的两栏说明, tags/linkLabel/linkHref 按需填写。
+  projects: [
+    {
+      id: 'dcdr',
+      tabLabel: 'dcdr-agent',
+      title: 'dcdr-agent',
+      meta: '多模态 AI 助手工作台 · 个人开源 · 2026-07 至今 · 146 次提交',
+      links: [
+        { label: 'GitHub 仓库', href: 'https://github.com/shi2096684321/dcdr-agent', icon: 'github' },
+        { label: '项目演示站', href: 'http://localhost:5174', icon: 'arrow-up-right', primary: true, iconAfter: true },
+      ],
+      notes: [
+        {
+          title: '代表攻坚：疑难问题定位',
+          text: '「白名单导致自定义模型列表为空」「pgvector 维度与 embedding 模型不匹配」「Boot 3.3 Zipkin 键名静默失效」等疑难问题，均留有版本化复盘文档 —— 定位过程可追溯，结论可复用。',
+          tags: ['Java 17', 'Spring Boot / WebFlux', 'LangChain4j', 'PostgreSQL + pgvector', 'Vue 3', 'Docker'],
+        },
+        {
+          title: '规模与质量',
+          text: '520+ Java 类、37 个 REST 控制器、24 个前端页面、53 篇项目文档（数字为仓库实时扫描口径）；1201 条后端测试、51 条真实 HTTP 回归、前端 Lint 与包体积预算门禁。',
+          linkLabel: '去仓库看真实代码',
+          linkHref: 'https://github.com/shi2096684321/dcdr-agent',
+        },
+      ],
+    },
+    {
+      id: 'next',
+      tabLabel: '物联网设备管理平台',
+      title: '物联网设备管理平台',
+      meta: '统一设备管理平台 · 后端开发 · 2025.03 至今 · 公司内部项目',
+      links: [
+        { label: '内部项目 · 代码不公开', icon: 'shield-check', title: '公司内部项目，代码不公开' },
+        { label: '公司内部项目', href: 'https://公司内部项目', icon: 'arrow-up-right', primary: true, iconAfter: true },
+      ],
+      copy: {
+        titleHtml: '设备在天涯海角，<br/>云端照样管得住。',
+        desc: '面向全系列物联网通讯产品的统一设备管理平台，覆盖设备接入、状态监控、远程运维、故障告警与报表统计；基于 WebFlux + Reactor + R2DBC 响应式架构支撑海量设备长连接与高频时序写入。主导远程控制、运营商物联网卡管理、数据采集核心模块从设计到上线。',
+        pointsHtml: [
+          '<strong>远程控制通道：</strong>WebSSH + N2N 虚拟二层网络，设备无公网 IP 也能被云端访问，替代现场运维上门。',
+          '<strong>运营商卡管理：</strong>适配器模式可插拔实现，卡同步、套餐查询、停复机续费与卡设备绑定一站完成。',
+          '<strong>数据配额防超卖：</strong>Redis Lua 原子「判满 + 入队」+ Caffeine 多级缓存，采集链路不再直查数据库。',
+        ],
+      },
+      mockTitle: '设备管理平台 · 远程运维 / 设备接入',
+      terminalHtml: [
+        '<span class="cmd">$ reach device &lt;id&gt; --via n2n</span>',
+        '<span class="ok">✓</span> 虚拟二层链路已建立 · 无需公网 IP / 开放端口',
+        '<span class="ok">✓</span> WebSSH 会话建立 · 现场零上门',
+        '<span class="dim">zero exposed ports · device-side initiated</span>',
+      ],
+      gatesHtml: [
+        '<b>三网卡抽象</b> · 移动 / 联通 / 电信适配器可插拔',
+        '<b>配额校验</b> · 新增点位与消息落库两个强制点',
+        '<b>同步减压</b> · 定时同步 + 本地缓存 / ES 检索',
+      ],
+      notes: [
+        {
+          title: '代表攻坚：ES 索引爆炸致服务假死',
+          text: '核心服务线程大面积阻塞、接口超时，清空积压后当日复发。以 arthas thread -b 定位到 45 个业务线程排队等同一把写锁——单节点承载 997 个分片、缓冲文件积压 1.2G。处置：删除历史索引、队列设上限、接入 ILM 自动清理、长期数据下沉时序库，至今未复发。',
+        },
+        {
+          title: '技术栈',
+          text: '全链路「设备上行 → 事件总线 → 解析组装 → 配额校验 → 落库」，敏感信息加密、接口限流与失败重试。',
+          tags: ['Spring Boot + Spring Cloud', 'WebFlux + Reactor', 'R2DBC', 'Elasticsearch', 'Redis', 'Kafka', 'EMQX / MQTT', 'PostgreSQL'],
+        },
+      ],
+    },
+  ],
+
+  // dcdr-agent 展示窗五个功能面板的文案(面板右侧的模拟界面在 index.html 里, 是纯展示装饰, 基本不用改)。
+  showcase: {
+    chat: {
+      tab: '对话编排',
+      title: '双模式会话，<br/>工具循环自己转。',
+      desc: '对话与空间双模式共享同一套编排内核（AgentOrchestrator + Hook 扩展），工具按授权三态注入 —— 模型只能调用被授予的工具。',
+      pointsHtml: [
+        '<strong>响应式全链路：</strong>Mono/Flux + SSE，流式体验到底。',
+        '<strong>工具三态授权：</strong>未授权工具对模型不可见，从源头收口。',
+      ],
+    },
+    rag: {
+      tab: '知识库 RAG',
+      title: '混合检索 + 重排，<br/>答案有出处。',
+      desc: '向量召回与关键词混合检索合并候选集，再经重排精排；每条结论都带来源引用，查得到、验得回、定位得到原文段落。',
+      pointsHtml: [
+        '<strong>pgvector 向量库：</strong>PostgreSQL 一库打通关系与向量。',
+        '<strong>维度对齐纪律：</strong>曾踩「embedding 维度不匹配」，现启动即校验。',
+      ],
+    },
+    flow: {
+      tab: '工作流 DAG',
+      title: '复杂任务，<br/>拆成一张图来跑。',
+      desc: '多步骤任务编排为有向无环图：节点并行、依赖清晰、失败可定位到具体环节 —— 每一步的输入输出都留痕可回放。',
+      pointsHtml: [
+        '<strong>节点级状态：</strong>每个节点独立计时、独立重试策略。',
+        '<strong>全程留痕：</strong>DAG 执行轨迹可回放，问题定位不靠猜。',
+      ],
+    },
+    sandbox: {
+      tab: '沙箱执行',
+      title: '命令执行，<br/>七道闸逐层过。',
+      desc: 'Agent 能调工具，但每条命令在沙箱零特权环境里执行：白名单、参数校验、逐条审批、超时与资源上限 —— 能力默认关闭，需要时一层层打开。',
+      pointsHtml: [
+        '<strong>默认关闭：</strong>执行能力编译期就位、运行期锁死。',
+        '<strong>逐条审批：</strong>高风险命令必须人工确认后才放行。',
+      ],
+    },
+    cost: {
+      tab: '成本治理',
+      title: 'Token 花在哪，<br/>账本一清二楚。',
+      desc: '按会话、按模型、按任务拆分的成本账本：预算超限自动熔断，异常调用第一时间暴露 —— 几万次真实调用没有一笔糊涂账。',
+      pointsHtml: [
+        '<strong>预算熔断：</strong>超限即停，不等月账单。',
+        '<strong>多维账本：</strong>会话 / 模型 / 任务三轴对账。',
+      ],
+    },
+  },
+
+  experience: [
+    {
+      time: '2025.03 — 至今',
+      title: '深圳某物联网科技公司 · Java 开发工程师',
+      summary: '自研物联网设备管理平台后端研发（20-99 人 · 深圳），覆盖设备接入、数据处理、远程运维与物联卡管理。',
+      bullets: [
+        '主导远程控制（WebSSH + N2N 虚拟网络）、运营商物联网卡管理、数据采集核心模块从设计到上线',
+        '定位并处置 ES 分片爆炸致服务假死的生产事故（单节点 997 分片、缓冲积压 1.2G），至今未复发',
+      ],
+    },
+    {
+      time: '2022.06 — 2025.03',
+      title: '北京智奇科技有限公司 · Java 开发工程师',
+      summary: '智能健身行业 SaaS 平台后端（100-499 人 · 长沙），服务门店运营与会员全链路业务。',
+      bullets: [
+        '覆盖会员、卡券、储值订单、课程预约、商城与场馆运营、在线微信 / 支付宝支付',
+        '配套会员微信小程序与门店智能设备接入',
+      ],
+    },
+    {
+      time: '2021.07 — 2022.03',
+      title: '深圳市赢时胜信息技术股份有限公司 · Java 开发实习生',
+      summary: '银行估值系统与报表开发（1000-9999 人 · 长沙）。',
+      bullets: ['完成估值取数与报表导出，熟悉净值计算、份额对账等金融业务场景'],
+    },
+  ],
+
+  education: {
+    school: '怀化学院',
+    meta: '计算机科学与技术 · 本科 · 2018.09 - 2022.06',
+    // 获奖/证书条目(可点开站内查看): image 填证书图片在 public/ 下的路径
+    // (如 'certificates/scholarship.jpg', 图片放 public/certificates/ 目录);
+    // 不填则点开显示详情面板。等图片放好后把 image 一填就能看原图。
+    honors: [
+      { icon: 'graduation-cap', color: 'blue', title: '国家励志奖学金 ×2', meta: '2018-2019、2020-2021', image: '' },
+      { icon: 'award', color: 'violet', title: '校级甲等奖学金', meta: '2019-2020', image: '' },
+      { icon: 'trophy', color: 'green', title: '中国大学生计算机设计大赛 · 全国三等奖 / 中南赛区一等奖', meta: '2021', image: '' },
+      { icon: 'trophy', color: 'blue', title: '蓝桥杯 Java 湖南赛区二等奖 ×2', meta: '2020、2021', image: '' },
+      { icon: 'code', color: 'violet', title: '湖南省大学生计算机程序设计竞赛 · 三等奖', meta: '2020', image: '' },
+    ],
+  },
+
+  contactLead: '对 Java 后端 / AI 应用方向岗位感兴趣，欢迎通过邮箱或 GitHub 联系我。',
+
+  thanks: {
+    eyebrow: 'Thank you for reading',
+    title: '感谢您读到这里。',
+    desc: '感谢您抽出时间，认真看完这份简历。若您对 Java 后端 / AI 应用方向感兴趣，欢迎随时通过邮箱或 GitHub 联系我，我会尽快回复 —— 期待与您进一步沟通。',
+  },
+};

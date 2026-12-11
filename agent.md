@@ -1,0 +1,103 @@
+# Agent 开发守则 · resume-site
+
+> 任何改动（改样式、加区块、改动效）动手前先读完本文。目标：所有新工作与既有
+> 设计语言、动效系统、内容架构保持一致，不另起炉灶、不引新依赖、不凭感觉发挥。
+
+## 1. 项目概览
+
+- 个人简历官网，单页静态站。Vite 构建，**零运行时依赖**（不要引入任何 npm 运行时库、框架、图标库、动画库）。
+- 本地命令：`npm run dev`（端口 5175）、`npm run build`、`npm run preview`。Node ≥ 18。
+- 入口链：`index.html` → `<script type="module" src="/src/main.js">`；`main.js` 先 `renderContent()` 把数据渲染进骨架，再跑全部动效初始化。
+
+## 2. 文件地图
+
+| 文件 | 职责 | 改动纪律 |
+|---|---|---|
+| `src/content.js` | **简历内容的唯一编辑入口**（`RESUME` 对象） | 改文案/经历/项目只改这里 |
+| `index.html` | 页面骨架、章节结构、图标精灵、纯 CSS 模拟界面（展示窗 mock） | 结构性改动才动；新文字区块优先给容器加 id 交给 content.js 渲染 |
+| `src/main.js` | 内容渲染 + 全部交互/动效（弹簧、滚动叙事、标签页、弹窗） | 见第 5–7 节规则 |
+| `src/style.css` | 设计令牌（`:root`）+ 全部样式 | 换肤只改令牌；新样式必须进对应区块并补响应式/减动效/打印 |
+| `src/shader.js` | WebGL 液态光影背景 | 只微调颜色/强度，不换实现路线 |
+| `public/avatar.jpg` | 头像照片 | 替换文件即可 |
+| `public/resume.pdf` | 「下载简历 PDF」指向的文件 | **仍是占位文件**，放正式 PDF 覆盖（见第 10 节） |
+| `public/certificates/` | 证书图片（`content.js` 里 `honors[].image` 填相对路径） | 见第 7 节证书查看器 |
+
+## 3. 内容编辑规则（最高优先）
+
+- **改简历内容只改 `src/content.js`**，不要直接改 `index.html` 里的文字（骨架里的文字多为空占位，运行时由数据填充）。包括：个人信息、联系方式、经验数字、技能卡片、项目文案/链接、展示窗五面板文案、工作经历、教育荣誉、感谢弹窗文案。
+- 字段名带 `Html` 的（`pointsHtml`、`titleHtml`、`terminalHtml`、`valueHtml`）可写简单 HTML（`<strong>`、`<br/>`）；其余字段一律纯文本，渲染时转义，不要假设能写标签。
+- 加工作经历往 `experience` 加一项；加技能往 `skills.cards` 加一项或给现有卡片 `tags` 加一行。
+- 加项目：`projects` 数组加一项（标签、页码自动生成），并在 `index.html` 复制一份项目 02 的 `.project-slide` 骨架、把 `id` 改为 `project-<该项 id>`，非首个页加 `inert` + `aria-hidden="true"`。骨架内的 `.p-title/.p-meta/.p-links/.p-copy-*/.p-terminal/.p-gates/.p-note` 钩子不要改名。
+- 结构性文案（章节眉题「关于我 · About」、大标题、Hero 标语「把 AI，做成真正能用的产品。」）写死在 `index.html`，属于设计文案，不要顺手改语气；确要改，单独确认再动。
+- 展示窗右侧模拟界面（对话气泡、文档行、DAG、终端、成本柱）是纯 CSS 装饰、写死在 `index.html`，基本不改；要改演示内容优先改 `content.js` 的 `showcase` 文案。
+
+## 4. 视觉规则
+
+- 路线：**Apple 官网式黑白章节交替**：Hero（纯黑大片+光影）→ 关于我（亮白 `#fbfbfd`）→ 核心技能（灰 `#f5f5f7`）→ 项目经历（纯黑大片）→ 工作经历（亮白）→ 教育背景（灰）→ 联系我（黑色光影收尾）→ 页脚黑。不要新增彩色章节、不要改章节顺序（感谢弹窗在页脚之后弹出）。
+- 令牌全在 `src/style.css` 的 `:root`，改配色/圆角/字体/曲线只改令牌，不要在组件样式里硬编码新颜色：
+  - 亮色：`--bg:#fbfbfd`、`--bg-gray:#f5f5f7`、`--surface:#fff`、`--text-1:#1d1d1f`、`--text-2:#6e6e73`、`--text-3:#6f6f76`（小字，须满足 AA ≥4.5:1）、`--border:rgba(0,0,0,.10)`、`--link:#0066cc`
+  - 暗色：`--dark-bg:#000`、`--dark-text-1:#f5f5f7`、`--dark-text-2:#a1a1a6`、`--dark-text-3:#86868b`、`--dark-border:rgba(255,255,255,.14)`、`--link-dark:#2997ff`
+  - 交互：`--blue:#0071e3`、`--blue-hover:#0077ed`；圆角 `--radius-card:28px`、`--radius-inner:18px`；导航高 `--nav-h:48px`
+  - 字体：系统字体栈（`-apple-system … PingFang SC … Microsoft YaHei`）；仅数字/代码/页码用 `--font-mono`（JetBrains Mono，本地 woff2）
+- 排版纪律：容器 `max-width:1024px`、左右内边距 24px；章节纵向留白 128px（≤1068px 时 96px，≤734px 时 72px）；大标题 `.display` 为 `clamp(40px,6vw,72px)`、字距收紧（约 -0.028em），其中的 `<em>` 走灰渐变文字；眉题 `.eyebrow` 14px 大写字母间距 0.14em。按钮一律胶囊形（圆角 980px），主按钮 Apple 蓝、次按钮毛玻璃描边。
+- 导航：48px 毛玻璃（`rgba(22,22,23,.8)` + saturate(180%) blur(20px)），滚动超过 8px 加阴影；当前章节由 IntersectionObserver 高亮（rootMargin `-38% 0px -52%`）。字号参照 dcdr-agent 演示系统：品牌 15px/600、导航链接 14px（内边距 6px 13px）、下载按钮 14px；≤1068px 时链接内边距收窄为 6px 9px，≤734px 隐藏站内导航。
+- 图片：只用真实照片（头像 `public/avatar.jpg`，圆形裁切、`object-position` 已按人脸调好）。不要生成图、不要用网络图、不要用 emoji 当图标。
+
+## 5. 动效规则（核心，不要跑偏）
+
+原则：原生实现、弹簧优先、快起慢收、克制。任何新动效必须同时考虑 `prefers-reduced-motion`（见第 8 节）。
+
+- 曲线令牌只有两条：`--ease-out: cubic-bezier(0.22,1,0.36,1)`（快起慢收）、`--ease-spring: cubic-bezier(0.34,1.4,0.64,1)`（略微过冲的回弹）。位移/缩放类动效用弹簧曲线，淡入淡出可用 ease-out；不要发明新的 cubic-bezier 或用 linear 做入场。
+- 滚动入场 `.reveal`：初始 `opacity:0; translateY(30px)`，进入视口（IntersectionObserver，threshold 0.10、rootMargin 底部 -6%）加 `.in` 后过渡 900ms ease-out，延迟用 CSS 变量 `--rd`；入场结束 JS 加 `.settled` 摘掉 transition，让倾斜弹簧接管 `transform`——**不要改这套交接逻辑**，否则卡片 transform 会打架。
+- 弹簧物理在 `main.js`：磁吸按钮（刚度 0.16、阻尼 0.72、上限 14px）、3D 倾斜卡片（perspective 900px、刚度 0.11、阻尼 0.80，角度由 `data-tilt` 给）均走 `springLoop` 的速度+阻尼回弹并带轻微过冲停稳；只对 `pointer:fine` 且非 reduced-motion 启用。聚光灯用 `--mx/--my` 变量驱动 `.spot-card::before/::after`，新卡片要聚光就加 `spot-card` 类（暗底加 `spot-dark`）。
+- 数字计数：`data-count`/`data-suffix`，1600ms easeOutQuart，千分位格式；文案逐字点亮（`.scrub-text .w`，文案上沿越过视口 82% 开始、45% 时全亮）；时间线进度线 `scaleY` 随滚动绘制；Hero 内容离场视差（下移 90px + 轻微缩放淡出），均由 `initScrollFx` 的 rAF 节流主循环驱动，不要再另起一个 scroll 监听做同类事。
+- 液态光影（`src/shader.js`）：零依赖 WebGL 域扭曲 FBM，鼠标牵引光流，离屏自动暂停、DPR 上限；两处画布 `[data-fluid]`，Hero `data-gain="1"`、联系区 `0.85`；WebGL 不可用时隐藏画布由 CSS 渐变兜底；reduced-motion 只渲染一帧。改颜色只改着色器里 `col +=` 的高光行。
+- 光标层：无形状氛围光（慢速光晕 + 点击涟漪 + `data-cursor` 上下文标签），原生光标保留且是全站统一的 Apple 蓝箭头（CSS data-URI，热点 5,2）；**禁止** `cursor:none` 或 JS 替换光标的玩法。仅精细指针设备启用。
+- 跑马灯、Hero 逐行升起、滚动提示等 CSS 关键帧动画保持原样，不要叠加新的无限循环动效。
+
+## 6. 交互组件规则
+
+- **展示窗标签**（dcdr-agent 五个功能）：`initTabs()` 的选择器必须限定 `.showcase-zone [role="tab"]`，滑块指示层用弹簧（520ms）；6 秒自动轮播，悬停/聚焦/页面隐藏时暂停；键盘左右键循环、Home/End 到首尾。新增 `role="tab"` 的组件必须在自己的 init 里限定作用域，**绝不能**用全局 `[role="tab"]` 查询（两个标签组会互相干扰，这是改过的坑）。
+- **多项目横向切换**：`initProjects()`，轨道 flex 横滑 `translateX(-index*100%)`，过渡 680ms `--ease-spring`；标签在 `.project-tabs` 上（roving tabindex，键盘左右键循环），左右箭头到头禁用，计数 `01 / 02` 与进度线 `scaleX` 同步；触摸横滑仅认触摸指针、水平位移 >56px 且横向为主，不拦截纵向滚动。非当前页必须 `inert` + `aria-hidden`（滑出可视区后不得能 Tab 到）。打印时轨道取消 transform、所有项目纵向展开。
+- **弹窗统一契约**（感谢窗、证书查看器共用）：打开时锁定滚动（`body.thanks-locked` / `body.cert-locked`）、焦点移入关闭按钮、Esc 关闭、点背景关闭、Tab 焦点陷阱、关闭后焦点回触发元素；**每个关闭触发器必须挂 `data-thanks-close` / `data-cert-close`**，处理逻辑只认这个属性做委托（× 按钮漏挂属性导致点击无效，是已踩过的坑）；有关闭动画的弹窗关闭走 260ms 淡出类，reduced-motion 时立即关闭。
+- **感谢弹窗触发**：页脚进入视口（threshold 0.2）且已真实滚动（`scrollY > 0.5*innerHeight`）后延迟 450ms 弹出，本次加载只弹一次。任何「读到终点」类弹窗都要带滚动守卫 + 一次性标记，防止大视口开页即弹或反复骚扰。
+- **复制邮箱**：`navigator.clipboard`，失败时把明文写进按钮标签提示；邮箱只有一个数据源（`content.js` 的 `profile.email`，渲染时同步三处），不要在 HTML 里再写一份邮箱文本。
+- **证书查看器**：数据在 `content.js` 的 `education.honors[]`，每项 `{icon, color, title, meta, image}`；`image` 为空显示详情占位、加载失败自动回退占位；左右按钮/方向键循环切换并同步计数。
+
+## 7. 图标规则
+
+- 全站图标是 Lucide 路径手工内联的 SVG 精灵（`index.html` 头部 `<symbol id="i-…">`，2px 笔触），用法固定为 `<svg class="icon"><use href="#i-名称"/></svg>`；新增图标按 Lucide 官方路径加一个 symbol，不要引入图标字体/图片/emoji。
+- `.icon` 已设 `pointer-events:none`，新渲染的图标不要去掉。
+- 图标方块 `.icon-tile` 的居中布局是**基座规则**（`display:flex` 居中），尺寸由各卡片分别定义（高亮卡 48px、技能卡 44px、教育卡 48px、联系卡 42px）。新增卡片类型只要套 `.icon-tile + 颜色类（blue/violet/green/orange/teal/pink）` 并给尺寸，不要把居中只写在某个父级下（技能卡图标贴边角的坑就是这么来的）。
+
+## 8. 无障碍与减动效
+
+- 全局 `:focus-visible` 蓝色描边不得移除；保留跳过链接；标签页遵循 roving tabindex 模式；弹窗必须有 `role="dialog"`、`aria-modal`、`aria-labelledby`。
+- `prefers-reduced-motion`：JS 侧 `REDUCED` 为真时关掉磁吸/倾斜/光标层/自动轮播/Hero 视差，入场与计数直接到终值；CSS 侧 `@media (reduce)` 已把动画/过渡降为近零——**新增任何动画都必须同时加入该媒体查询的屏蔽名单**，或确保走 `transition` 被全局规则覆盖。
+
+## 9. 响应式与打印
+
+- 断点只有三档（Apple 语言）：1068px / 734px / 480px，不要新增断点。≤734px 隐藏站内导航、单列网格；标签条横向可滚但隐藏滚动条。
+- 打印（Ctrl+P）：白底、隐藏导航/页脚/按钮/光标层/两个弹窗/项目切换控件，所有项目纵向展开、展示窗全部面板展开、mock 与 mini-code 隐藏。新增浮层/控件必须加入 `@media print` 的隐藏名单。
+
+## 10. 已知占位与待办（不要当成已完成）
+
+- `public/resume.pdf` **还是占位文件**：把 Word 简历导出 PDF 后放到 `public/resume.pdf` 覆盖，页面按钮才能真下载。
+- dcdr-agent「项目演示站」链接指向 `localhost:5174`，部署后改 `content.js` 对应 `links` 的 `href`。公司内部项目（物联网平台）无公开演示，保持「内部项目 · 代码不公开」禁用态 + 产品站链接，不要伪造演示链接。
+- 证书图片尚未放入，`honors[].image` 都为空，查看器显示详情占位（对外文案是「证书图片整理中，稍后补充」，不要把操作说明写进访客可见文案）。
+- 手机号与邮箱已按正式简历公开在页面上；**不要**再往仓库里加身份证号等敏感信息。简历 PDF 若含敏感信息，不要提交进公开仓库。
+
+## 11. 改动顺序与验证清单
+
+渲染顺序是硬约束：`renderContent()` 必须在所有查询 DOM 的初始化（磁吸、倾斜、计数、逐字点亮、标签页、项目切换、时间线）之前执行——新组件若依赖数据渲染的节点，放进现有 init 链并保证在 `renderContent()` 之后。
+
+每次改完至少验证：
+1. `npm run build` 通过；`npm run dev` 后浏览器控制台零报错。
+2. 首屏：头像、姓名、联系 chips、档案卡数字正常；技能卡图标在方块正中。
+3. 项目经历：切换到第二个项目再切回，计数/箭头禁用态正确；展示窗五个标签可切换、自动轮播正常。
+4. 滑到底：感谢弹窗出现（× / 背景 / Esc 都能关，关掉后不再弹）；点一条获奖：证书查看器打开、能切换、× 能关。
+5. 改动涉及样式时，顺带看一眼 ≤734px 的移动布局和打印预览（Ctrl+P）。
+
+## 12. 一句话总结
+
+内容进 `content.js`，样式进令牌和既有区块，动效用既有两条曲线和弹簧体系，结构沿用黑白章节与既有组件；不确定时，先看相邻区块现有写法照着做，不要发明第二套做法。

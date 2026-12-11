@@ -1,12 +1,145 @@
-// 简历站交互层：弹簧物理（磁吸 / 倾斜 / 光标氛围光）· 滚动叙事 · 数字计数 · 项目展示窗
+// 简历站交互层：弹簧物理（磁吸 / 倾斜 / 光标氛围光）· 滚动叙事 · 数字计数 · 项目展示窗 · 阅读终点感谢弹窗
 // 全部动效遵循 prefers-reduced-motion：关闭时只保留内容与布局，不做任何位移。
 
 import './style.css';
 import { initFluidCanvases } from './shader.js';
+import { RESUME } from './content.js';
 
 const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FINE_POINTER = window.matchMedia('(pointer: fine)').matches;
 const CAN_ANIMATE = !REDUCED && FINE_POINTER;
+
+// ---------- 内容渲染：先把 src/content.js 的简历数据填进页面骨架, 再跑下面的动效初始化 ----------
+const escHtml = (s) =>
+  String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const byPath = (obj, path) => path.split('.').reduce((o, k) => o?.[k], obj);
+const iconSvg = (name, cls = 'icon') => `<svg class="${cls}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+const delayStyle = (ms) => (ms ? ` style="--rd:${ms}ms"` : '');
+
+function projectLinkHtml(link) {
+  const cls = `btn ${link.primary ? 'btn-primary' : 'btn-ghost-dark'}${link.href ? ' magnetic' : ''}`;
+  const svg = link.icon ? iconSvg(link.icon) : '';
+  const label = `<span class="btn-label">${escHtml(link.label)}</span>`;
+  const inner = link.iconAfter ? label + svg : svg + label;
+  if (!link.href) {
+    return `<span class="${cls}" aria-disabled="true"${link.title ? ` title="${escHtml(link.title)}"` : ''}>${inner}</span>`;
+  }
+  return `<a class="${cls}" href="${escHtml(link.href)}" target="_blank" rel="noopener">${inner}</a>`;
+}
+
+function renderContent() {
+  const { profile } = RESUME;
+
+  document.title = `${profile.name} · ${profile.role}`;
+  document.querySelector('meta[name="description"]')?.setAttribute('content', profile.metaDescription);
+
+  document.querySelectorAll('[data-bind]').forEach((el) => {
+    const v = byPath(RESUME, el.dataset.bind);
+    if (typeof v === 'string') el.textContent = v;
+  });
+  document.querySelectorAll('[data-bind-html]').forEach((el) => {
+    const v = byPath(RESUME, el.dataset.bindHtml);
+    if (typeof v === 'string') el.innerHTML = v;
+  });
+  document.querySelectorAll('[data-github-link]').forEach((a) => a.setAttribute('href', profile.github));
+
+  const copyEmail = document.getElementById('copy-email');
+  if (copyEmail) copyEmail.dataset.email = profile.email;
+  const emailValue = document.getElementById('email-value');
+  if (emailValue) emailValue.textContent = profile.email;
+  const avatar = document.getElementById('avatar-img');
+  if (avatar) {
+    avatar.src = profile.avatar;
+    avatar.alt = profile.avatarAlt;
+  }
+
+  const setHtml = (id, html) => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = html;
+  };
+
+  setHtml('quick-facts', RESUME.hero.quickFacts.map((f) =>
+    `<div><dt>${escHtml(f.label)}</dt><dd>${f.valueHtml}</dd></div>`).join(''));
+  setHtml('hero-stats', RESUME.hero.stats.map((s, i) =>
+    `<div class="stat reveal"${delayStyle(i * 80)}><b data-count="${s.value}"${s.suffix ? ` data-suffix="${escHtml(s.suffix)}"` : ''}>0</b><span>${escHtml(s.label)}</span></div>`).join(''));
+  setHtml('highlights-grid', RESUME.about.highlights.map((h) =>
+    `<article class="highlight-card spot-card tilt reveal" data-tilt="6"${delayStyle(h.delay)}><div class="icon-tile ${h.color}">${iconSvg(h.icon)}</div><h3>${escHtml(h.title)}</h3><p>${escHtml(h.text)}</p></article>`).join(''));
+
+  const decorHtml = {
+    code: `<div class="mini-code" aria-hidden="true"><span class="k">Mono</span>&lt;<span class="f">Response</span>&gt; chat(<span class="k">Flux</span>&lt;Event&gt; input) {<br/>&nbsp;&nbsp;<span class="c">// SSE 全链路流式，一条管道到底</span><br/>&nbsp;&nbsp;<span class="k">return</span> orchestrator.<span class="f">stream</span>(input);<br/>}</div>`,
+    chat: `<div class="mini-chat" aria-hidden="true"><div class="bubble user">帮我查一下这份文档里的关键结论</div><div class="bubble agent">已检索 3 段相关内容，正在引用出处…</div></div>`,
+  };
+  setHtml('skills-bento', RESUME.skills.cards.map((c) =>
+    `<article class="bento-card ${c.span} spot-card tilt reveal" data-tilt="${c.tilt ?? 5}"${delayStyle(c.delay)}><div class="icon-tile ${c.color}">${iconSvg(c.icon)}</div><h3>${escHtml(c.title)}</h3><p class="bento-sub">${escHtml(c.subtitle)}</p><ul class="tags">${(c.tags || []).map((t) => `<li>${escHtml(t)}</li>`).join('')}</ul>${decorHtml[c.decor] || ''}</article>`).join(''));
+
+  Object.entries(RESUME.showcase).forEach(([key, panel]) => {
+    setHtml(`panel-${key}-points`, (panel.pointsHtml || []).map((pt, i) =>
+      `<li class="rise rise-${Math.min(i + 2, 3)}">${iconSvg('check')}<span>${pt}</span></li>`).join(''));
+  });
+
+  setHtml('project-tabs', RESUME.projects.map((p, i) => {
+    const num = String(i + 1).padStart(2, '0');
+    return `<button type="button" role="tab" id="project-tab-${p.id}" aria-controls="project-${p.id}" aria-selected="${i === 0}"${i === 0 ? '' : ' tabindex="-1"'}><span class="project-tab-index" aria-hidden="true">${num}</span><span>${escHtml(p.tabLabel)}</span></button>`;
+  }).join(''));
+
+  RESUME.projects.forEach((p) => {
+    const slide = document.getElementById(`project-${p.id}`);
+    if (!slide) return;
+    const setText = (sel, val) => {
+      const el = slide.querySelector(sel);
+      if (el && val != null) el.textContent = val;
+    };
+    setText('.p-title', p.title);
+    setText('.p-meta', p.meta);
+    const linksEl = slide.querySelector('.p-links');
+    if (linksEl) linksEl.innerHTML = (p.links || []).map(projectLinkHtml).join('');
+
+    if (p.copy) {
+      const t = slide.querySelector('.p-copy-title');
+      if (t) t.innerHTML = p.copy.titleHtml || '';
+      setText('.p-copy-desc', p.copy.desc);
+      const pts = slide.querySelector('.p-points');
+      if (pts) pts.innerHTML = (p.copy.pointsHtml || []).map((pt) => `<li>${iconSvg('check')}<span>${pt}</span></li>`).join('');
+      setText('.p-mock-title', p.mockTitle);
+      const term = slide.querySelector('.p-terminal');
+      if (term) term.innerHTML = (p.terminalHtml || []).map((l) => `<div>${l}</div>`).join('');
+      const gates = slide.querySelector('.p-gates');
+      if (gates) gates.innerHTML = (p.gatesHtml || []).map((g) => `<div class="gate-row">${iconSvg('check')}<span>${g}</span></div>`).join('');
+    }
+
+    slide.querySelectorAll('.p-note').forEach((noteEl, ni) => {
+      const note = (p.notes || [])[ni];
+      if (!note) {
+        noteEl.remove();
+        return;
+      }
+      const nt = noteEl.querySelector('.p-note-title');
+      if (nt) nt.textContent = note.title || '';
+      const nx = noteEl.querySelector('.p-note-text');
+      if (nx) nx.textContent = note.text || '';
+      const tags = noteEl.querySelector('.p-note-tags');
+      if (tags) tags.innerHTML = (note.tags || []).map((t) => `<li>${escHtml(t)}</li>`).join('');
+      const link = noteEl.querySelector('.p-note-link');
+      if (link) {
+        if (note.linkLabel) {
+          link.href = note.linkHref || '#';
+          const lab = noteEl.querySelector('.p-note-link-label');
+          if (lab) lab.textContent = note.linkLabel;
+        } else {
+          link.remove();
+        }
+      }
+    });
+  });
+
+  setHtml('experience-timeline',
+    '<span class="timeline-progress" aria-hidden="true"></span>' +
+    RESUME.experience.map((e, i) =>
+      `<li class="reveal"${delayStyle(i * 120)}><span class="tl-time">${escHtml(e.time)}</span><h3>${escHtml(e.title)}</h3><p>${escHtml(e.summary)}</p><ul>${(e.bullets || []).map((b) => `<li>${escHtml(b)}</li>`).join('')}</ul></li>`).join(''));
+  setHtml('edu-honors', RESUME.education.honors.map((h, i) =>
+    `<li><button type="button" class="award-item" data-cert-index="${i}" aria-haspopup="dialog"><span class="award-icon ${h.color || 'blue'}">${iconSvg(h.icon || 'award')}</span><span class="award-text"><strong>${escHtml(h.title)}</strong><small>${escHtml(h.meta)}</small></span><span class="award-action">${h.image ? '看证书' : '详情'}${iconSvg('chevron-right', 'icon icon-sm')}</span></button></li>`).join(''));
+}
+renderContent();
 
 // ---------- 液态光影背景 ----------
 initFluidCanvases();
@@ -263,7 +396,8 @@ const scrubBlocks = initScrubText();
 
 // ---------- 项目展示窗：分段标签 + 滑块指示 + 自动轮播 + 键盘 ----------
 function initTabs() {
-  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  // 只管展示窗内的功能标签；项目横向切换的标签由 initProjects 管，互不干扰
+  const tabs = [...document.querySelectorAll('.showcase-zone [role="tab"]')];
   if (!tabs.length) return;
   const indicator = document.querySelector('.seg-indicator');
   const zone = document.querySelector('.showcase-zone');
@@ -338,6 +472,89 @@ function initTabs() {
     const current = tabs.find((t) => t.getAttribute('aria-selected') === 'true') || tabs[0];
     placeIndicator(current);
   });
+}
+
+// ---------- 多项目横向切换：标签 + 箭头 + 进度线 + 触摸横滑（新增项目只需复制标签与滑页） ----------
+function initProjects() {
+  const tabs = [...document.querySelectorAll('.project-tabs [role="tab"]')];
+  const track = document.getElementById('projects-track');
+  const viewport = document.querySelector('.projects-viewport');
+  if (!tabs.length || !track) return;
+
+  const panels = tabs
+    .map((t) => document.getElementById(t.getAttribute('aria-controls')))
+    .filter(Boolean);
+  const prevBtn = document.getElementById('project-prev');
+  const nextBtn = document.getElementById('project-next-btn');
+  const currentEl = document.getElementById('project-current');
+  const totalEl = document.getElementById('project-total');
+  const progressBar = document.getElementById('project-progress-bar');
+  const pad = (n) => String(n).padStart(2, '0');
+  let index = 0;
+
+  if (totalEl) totalEl.textContent = pad(panels.length);
+
+  function activate(i, focusIt = false) {
+    index = Math.max(0, Math.min(panels.length - 1, i));
+    tabs.forEach((t, j) => {
+      const on = j === index;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+    });
+    panels.forEach((p, j) => {
+      const on = j === index;
+      p.classList.toggle('active', on);
+      // 非当前页移出制表位与无障碍树（视觉上仍参与横滑动画，动画结束即滑出可视区）
+      p.toggleAttribute('inert', !on);
+      if (on) p.removeAttribute('aria-hidden');
+      else p.setAttribute('aria-hidden', 'true');
+    });
+    track.style.transform = `translateX(${-index * 100}%)`;
+    if (currentEl) currentEl.textContent = pad(index + 1);
+    if (progressBar) progressBar.style.transform = `scaleX(${(index + 1) / panels.length})`;
+    if (prevBtn) prevBtn.disabled = index === 0;
+    if (nextBtn) nextBtn.disabled = index === panels.length - 1;
+    if (focusIt) tabs[index].focus();
+  }
+
+  tabs.forEach((tab, idx) => {
+    tab.addEventListener('click', () => activate(idx));
+    tab.addEventListener('keydown', (e) => {
+      let j = null;
+      if (e.key === 'ArrowRight') j = (idx + 1) % tabs.length;
+      if (e.key === 'ArrowLeft') j = (idx - 1 + tabs.length) % tabs.length;
+      if (e.key === 'Home') j = 0;
+      if (e.key === 'End') j = tabs.length - 1;
+      if (j !== null) { e.preventDefault(); activate(j, true); }
+    });
+  });
+
+  prevBtn?.addEventListener('click', () => activate(index - 1));
+  nextBtn?.addEventListener('click', () => activate(index + 1));
+
+  // 触摸横滑：水平位移超过阈值且以横向为主时切换（不拦截纵向滚动）
+  if (viewport) {
+    let startX = 0;
+    let startY = 0;
+    let tracking = false;
+    viewport.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'touch') return;
+      tracking = true;
+      startX = e.clientX;
+      startY = e.clientY;
+    });
+    viewport.addEventListener('pointerup', (e) => {
+      if (!tracking) return;
+      tracking = false;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      if (Math.abs(dx) < 56 || Math.abs(dx) < Math.abs(dy) * 1.3) return;
+      activate(index + (dx < 0 ? 1 : -1));
+    });
+    viewport.addEventListener('pointercancel', () => { tracking = false; });
+  }
+
+  activate(0);
 }
 
 // ---------- 导航：滚动阴影 + 当前章节高亮 ----------
@@ -438,9 +655,213 @@ function initTimelineDots() {
   items.forEach((li) => io.observe(li));
 }
 
+// ---------- 证书查看器：点获奖条目站内看大图(无图时看详情面板)，含左右切换 ----------
+function initCertLightbox() {
+  const overlay = document.getElementById('cert-overlay');
+  const media = document.getElementById('cert-media');
+  const titleEl = document.getElementById('cert-title');
+  const metaEl = document.getElementById('cert-meta');
+  const counterEl = document.getElementById('cert-counter');
+  const closeBtn = document.getElementById('cert-close');
+  const prevBtn = document.getElementById('cert-prev');
+  const nextBtn = document.getElementById('cert-next');
+  const honors = RESUME.education.honors;
+  if (!overlay || !media || !honors?.length) return;
+
+  let open = false;
+  let index = 0;
+  let lastFocus = null;
+  let closeTimer = null;
+
+  function placeholderHtml(h, failed = false) {
+    const hint = failed
+      ? '证书图片暂时无法加载，请稍后再试。'
+      : '证书图片整理中，稍后补充。';
+    return `<div class="cert-placeholder">${iconSvg(h.icon || 'award')}<p>${escHtml(h.title)} · ${escHtml(h.meta)}<br/>${hint}</p></div>`;
+  }
+
+  function render(i) {
+    index = (i + honors.length) % honors.length;
+    const h = honors[index];
+    if (h.image) {
+      media.innerHTML = `<img src="${escHtml(h.image)}" alt="${escHtml(h.title)}证书" />`;
+      media.querySelector('img')?.addEventListener('error', () => {
+        media.innerHTML = placeholderHtml(h, true);
+      }, { once: true });
+    } else {
+      media.innerHTML = placeholderHtml(h);
+    }
+    if (titleEl) titleEl.textContent = h.title;
+    if (metaEl) metaEl.textContent = h.meta;
+    if (counterEl) counterEl.textContent = `${index + 1} / ${honors.length}`;
+  }
+
+  function finishClose() {
+    clearTimeout(closeTimer);
+    overlay.hidden = true;
+    overlay.classList.remove('closing');
+    document.body.classList.remove('cert-locked');
+    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus({ preventScroll: true });
+  }
+
+  function openCert(i) {
+    if (open) {
+      render(i);
+      return;
+    }
+    open = true;
+    lastFocus = document.activeElement;
+    render(i);
+    overlay.hidden = false;
+    overlay.classList.remove('closing');
+    document.body.classList.add('cert-locked');
+    closeBtn?.focus({ preventScroll: true });
+  }
+
+  function closeCert() {
+    if (!open) return;
+    open = false;
+    if (REDUCED) {
+      finishClose();
+      return;
+    }
+    overlay.classList.add('closing');
+    closeTimer = setTimeout(finishClose, 280);
+  }
+
+  document.getElementById('edu-honors')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-cert-index]');
+    if (btn) openCert(+btn.dataset.certIndex);
+  });
+  overlay.addEventListener('click', (e) => {
+    if (e.target.closest('[data-cert-close]')) closeCert();
+  });
+  prevBtn?.addEventListener('click', () => render(index - 1));
+  nextBtn?.addEventListener('click', () => render(index + 1));
+  document.addEventListener('keydown', (e) => {
+    if (!open) return;
+    if (e.key === 'Escape') {
+      closeCert();
+      return;
+    }
+    if (e.key === 'ArrowRight') {
+      render(index + 1);
+      return;
+    }
+    if (e.key === 'ArrowLeft') {
+      render(index - 1);
+      return;
+    }
+    if (e.key !== 'Tab') return;
+    const items = [closeBtn, prevBtn, nextBtn].filter(Boolean);
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  });
+}
+
+// ---------- 阅读终点感谢弹窗：滚到页脚才出现，本次浏览只弹一次 ----------
+function initThanksModal() {
+  const overlay = document.getElementById('thanks-overlay');
+  if (!overlay) return;
+  const card = overlay.querySelector('.thanks-card');
+  const closeBtn = document.getElementById('thanks-close');
+  const footer = document.querySelector('.site-footer');
+  let shown = false;
+  let open = false;
+  let lastFocus = null;
+  let closeTimer = null;
+
+  const focusables = () =>
+    [...card.querySelectorAll('a[href], button:not([disabled])')].filter((el) => el.offsetParent !== null);
+
+  function finishClose() {
+    clearTimeout(closeTimer);
+    overlay.hidden = true;
+    overlay.classList.remove('closing');
+    document.body.classList.remove('thanks-locked');
+    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus({ preventScroll: true });
+  }
+
+  function openThanks() {
+    if (shown || open) return;
+    shown = true;
+    open = true;
+    lastFocus = document.activeElement;
+    overlay.hidden = false;
+    document.body.classList.add('thanks-locked');
+    (closeBtn || card)?.focus?.({ preventScroll: true });
+  }
+
+  function closeThanks() {
+    if (!open) return;
+    open = false;
+    if (REDUCED) {
+      finishClose();
+      return;
+    }
+    overlay.classList.add('closing');
+    closeTimer = setTimeout(finishClose, 280);
+  }
+
+  // 关闭：右上角按钮 /「知道了，谢谢」/ 点背景 / Esc
+  overlay.addEventListener('click', (e) => {
+    if (e.target.closest('[data-thanks-close]')) closeThanks();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (!open) return;
+    if (e.key === 'Escape') {
+      closeThanks();
+      return;
+    }
+    if (e.key !== 'Tab') return;
+    const items = focusables();
+    if (!items.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  });
+
+  // 触发：页脚进入视口（= 真正读到了最后）。须先真实滚动过，避免超高视口开页即弹。
+  if ('IntersectionObserver' in window && footer) {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        if (scrollY < innerHeight * 0.5) continue;
+        io.disconnect();
+        setTimeout(openThanks, 450);
+      }
+    }, { threshold: 0.2 });
+    io.observe(footer);
+  } else {
+    const onScroll = () => {
+      if (scrollY + innerHeight >= document.documentElement.scrollHeight - 120) {
+        removeEventListener('scroll', onScroll);
+        openThanks();
+      }
+    };
+    addEventListener('scroll', onScroll, { passive: true });
+  }
+}
+
 initReveal();
 initCounters();
 initTabs();
+initProjects();
+initCertLightbox();
 initNav();
 initScrollFx();
 initTimelineDots();
+initThanksModal();
