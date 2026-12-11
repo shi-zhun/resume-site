@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "个人简历官网（占位版）：Vite 构建的静态单页，内容以【待填写】标记，替换后即可发布。",
+  "description": "个人简历官网（占位版）：Apple 风黑白章节单页，WebGL 液态光影 + 原生弹簧动效，零运行时依赖，内容以【待填写】标记。",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

@@ -3,18 +3,66 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="个人简历官网 —— Java 后端 / AI 应用开发，核心项目 dcdr-agent（多模态 AI Agent 工作台）等。" />
-    <title>个人简历 · Java 后端 / AI 应用开发</title>
+    <meta name="description" content="个人简历官网 —— Java 后端 / AI 应用开发。独立设计、开发并维护开源项目 dcdr-agent（多模态 AI Agent 工作台）：520+ Java 类、1201 条自动化测试。" />
+    <meta name="color-scheme" content="light dark" />
+    <title>【待填写：姓名】 · Java 后端 / AI 应用开发</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <!--
+      全局搜索「【」逐处替换个人信息（姓名 / 城市 / 邮箱 / 电话 / 工作与教育经历）。
+      设计令牌在 src/style.css 的 :root；光影着色器在 src/shader.js；弹簧动效在 src/main.js。
+    -->
+    <noscript>
+      <style>
+        .reveal { opacity: 1 !important; transform: none !important; }
+        .showcase-panel { display: grid !important; margin-bottom: 48px; }
+        .hero h1 .line-inner { transform: none !important; }
+        .scrub-text .w { opacity: 1 !important; }
+      </style>
+    </noscript>
   </head>
   <body>
+    <!-- Lucide 图标精灵（2px 笔触，与 lucide-react 同源路径） -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.991 5.693a2 2 0 0 1-2.009 0L2 7"/></symbol>
+        <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+        <symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+        <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+        <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></symbol>
+        <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+        <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+        <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+        <symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/></symbol>
+        <symbol id="i-graduation-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
+        <symbol id="i-server" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></symbol>
+        <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/></symbol>
+        <symbol id="i-code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
+        <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+        <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+        <symbol id="i-flask" viewBox="0 0 24 24"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></symbol>
+        <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></symbol>
+        <symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></symbol>
+        <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></symbol>
+        <symbol id="i-workflow" viewBox="0 0 24 24"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></symbol>
+        <symbol id="i-terminal" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></symbol>
+        <symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
+        <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+        <symbol id="i-coins" viewBox="0 0 24 24"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></symbol>
+        <symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></symbol>
+      </defs>
+    </svg>
+
     <a class="skip-link" href="#main">跳到主要内容</a>
 
+    <!-- ============ 导航（Apple 同款 48px 毛玻璃） ============ -->
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="#top">
-          <span class="brand-mark" aria-hidden="true">CV</span>
-          <span>个人简历</span>
+          <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#i-user"/></svg></span>
+          <span>【待填写：姓名】</span>
         </a>
         <nav class="site-nav" aria-label="站内导航">
           <a href="#about">关于我</a>
@@ -24,106 +72,173 @@
           <a href="#education">教育背景</a>
           <a href="#contact">联系我</a>
         </nav>
-        <a class="btn btn-primary btn-sm" href="resume.pdf" download>下载简历 PDF</a>
+        <a class="btn btn-primary btn-sm nav-cta magnetic" href="resume.pdf" download>
+          <svg class="icon icon-sm"><use href="#i-download"/></svg><span class="btn-label">下载简历</span>
+        </a>
       </div>
     </header>
 
     <main id="main">
-      <!-- ============ Hero ============ -->
-      <section class="hero" id="top">
-        <div class="container hero-grid">
-          <div class="hero-copy">
-            <p class="eyebrow">Java 后端开发 · AI 应用开发</p>
-            <h1>【待填写：姓名】</h1>
-            <p class="lead">
-              Java 后端与 AI 应用方向开发。独立设计、开发并维护开源项目 dcdr-agent ——
-              一个生产级多模态 AI Agent 工作台，覆盖响应式编排、RAG、工作流 DAG、沙箱命令执行与成本治理；
-              注重自动化测试、文档沉淀与「安全能力默认关闭」的工程纪律。
-            </p>
-            <ul class="contact-chips" aria-label="联系方式">
-              <li>📍 【待填写：城市】</li>
-              <li>📧 <button type="button" class="chip-copy" id="copy-email" data-email="【待填写：邮箱，如 me@example.com】">【待填写：邮箱】</button></li>
-              <li>📱 【待填写：手机号】</li>
-              <li>🐙 <a href="https://github.com/shi2096684321" target="_blank" rel="noopener">GitHub @shi2096684321</a></li>
-            </ul>
-            <div class="hero-actions">
-              <a class="btn btn-primary" href="resume.pdf" download>下载简历 PDF</a>
-              <a class="btn btn-ghost" href="#projects">看我的项目</a>
-            </div>
+      <!-- ============ Hero（黑色大片 · 液态光影） ============ -->
+      <section class="hero dark" id="top">
+        <canvas class="fluid-canvas" data-fluid data-gain="1" aria-hidden="true"></canvas>
+        <div class="container hero-inner">
+          <p class="hero-eyebrow">
+            <svg class="icon"><use href="#i-sparkles"/></svg>
+            【待填写：姓名】 · Java 后端 / AI 应用开发
+          </p>
+          <h1>
+            <span class="line-mask"><span class="line-inner">把 AI，做成</span></span>
+            <span class="line-mask"><span class="line-inner grad-line">真正能用的产品。</span></span>
+          </h1>
+          <p class="hero-lead">
+            独立设计、开发并维护开源项目 dcdr-agent —— 一个生产级多模态 AI Agent 工作台，
+            覆盖对话编排、RAG、工作流 DAG、沙箱命令执行与成本治理；
+            注重自动化测试、文档沉淀与「安全能力默认关闭」的工程纪律。
+          </p>
+          <ul class="contact-chips" aria-label="联系方式">
+            <li><svg class="icon icon-sm"><use href="#i-map-pin"/></svg>【待填写：城市】</li>
+            <li>
+              <svg class="icon icon-sm"><use href="#i-mail"/></svg>
+              <button type="button" class="chip-copy" id="copy-email" data-email="【待填写：邮箱，如 me@example.com】" title="点击复制邮箱">
+                <span class="btn-label">【待填写：邮箱】</span>
+              </button>
+            </li>
+            <li><svg class="icon icon-sm"><use href="#i-phone"/></svg>【待填写：手机号】</li>
+            <li>
+              <svg class="icon icon-sm"><use href="#i-github"/></svg>
+              <a href="https://github.com/shi2096684321" target="_blank" rel="noopener">GitHub @shi2096684321</a>
+            </li>
+          </ul>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg magnetic" href="resume.pdf" download>
+              <svg class="icon"><use href="#i-download"/></svg><span class="btn-label">下载简历 PDF</span>
+            </a>
+            <a class="link-chevron magnetic" href="#projects">看我的项目<svg class="icon"><use href="#i-chevron-right"/></svg></a>
           </div>
 
-          <div class="avatar-card" aria-label="个人照片占位">
-            <div class="avatar-placeholder">
-              <span class="avatar-icon" aria-hidden="true">◎</span>
-              <span>头像照片占位</span>
-              <small>替换为 3:4 或 1:1 个人照片</small>
+          <div class="profile-card tilt spot-card spot-dark reveal" data-tilt="5" aria-label="个人档案速览">
+            <div class="avatar-ring" aria-hidden="true">
+              <svg class="icon"><use href="#i-user"/></svg>
+              <span>照片占位<br/>替换为个人照片</span>
             </div>
             <dl class="quick-facts">
-              <div><dt>经验</dt><dd>【待填写：X 年】</dd></div>
+              <div><dt>经验</dt><dd>【待填写：X 年】<br/>Java 后端 · AI 应用</dd></div>
               <div><dt>学历</dt><dd>【待填写：学校 · 专业 · 学历】</dd></div>
               <div><dt>状态</dt><dd>【待填写：在职 / 离职待入职 等】</dd></div>
             </dl>
           </div>
         </div>
-      </section>
 
-      <!-- ============ 关于我 ============ -->
-      <section id="about" class="section">
         <div class="container">
-          <h2>关于我</h2>
-          <p>
-            独立开发者，专注 Java 后端与 AI 应用工程：从架构设计、响应式后端（Spring WebFlux）、
-            AI 编排（LangChain4j）到 Vue 前端与自动化测试，能独立完成全流程开发。
-            习惯把设计决策、踩坑记录与配置理由沉淀为可追溯的项目文档。
-          </p>
-          <p>
-            代表作 dcdr-agent（2026-07 至今持续迭代，146 次提交）：520+ Java 类、37 个 REST 控制器、
-            24 个前端页面、1201 条后端自动化测试，V4.0 一次交付 26 个施工项；
-            真实运行截图与项目演示站均可在线查看。
-          </p>
-          <ul class="highlights">
-            <li><strong>独立交付开源 Agent 平台</strong><span>从 0 到 V4 持续迭代；双模式会话、RAG、工作流、沙箱执行齐全。</span></li>
-            <li><strong>1201 条自动化测试 0 失败</strong><span>另有 51 条真实 HTTP 回归用例与前端全量门禁，发布均有实测口径。</span></li>
-            <li><strong>安全默认关闭的设计纪律</strong><span>命令执行七道闸 + 逐条审批、沙箱零特权、密钥缺失拒绝启动。</span></li>
-          </ul>
+          <div class="hero-stats" aria-label="代表作关键数字">
+            <div class="stat reveal"><b data-count="146">0</b><span>独立提交 · 持续迭代中</span></div>
+            <div class="stat reveal" style="--rd:80ms"><b data-count="1201">0</b><span>后端自动化测试 · 0 失败</span></div>
+            <div class="stat reveal" style="--rd:160ms"><b data-count="520" data-suffix="+">0</b><span>Java 类 · 真实代码规模</span></div>
+            <div class="stat reveal" style="--rd:240ms"><b data-count="37">0</b><span>REST 控制器 · 24 个前端页面</span></div>
+          </div>
+        </div>
+
+        <div class="scroll-cue" aria-hidden="true"><span>向下探索</span><span class="cue-line"></span></div>
+
+        <div class="marquee" aria-hidden="true">
+          <div class="marquee-track">
+            <span>Spring Boot / WebFlux<i></i>LangChain4j<i></i>RAG 混合检索<i></i>Agent 编排<i></i>PostgreSQL + pgvector<i></i>SSE 流式输出<i></i>工作流 DAG<i></i>沙箱执行<i></i>MCP 工具接入<i></i>成本治理<i></i></span>
+            <span>Spring Boot / WebFlux<i></i>LangChain4j<i></i>RAG 混合检索<i></i>Agent 编排<i></i>PostgreSQL + pgvector<i></i>SSE 流式输出<i></i>工作流 DAG<i></i>沙箱执行<i></i>MCP 工具接入<i></i>成本治理<i></i></span>
+          </div>
         </div>
       </section>
 
-      <!-- ============ 核心技能 ============ -->
-      <section id="skills" class="section section-alt">
+      <!-- ============ 关于我（亮白 · 滚动点亮） ============ -->
+      <section id="about" class="section">
         <div class="container">
-          <h2>核心技能</h2>
-          <p class="section-lead">以下按 dcdr-agent 实际技术栈预填为示例，请按你的真实熟练度增删。</p>
-          <div class="card-grid">
-            <article class="card">
+          <p class="eyebrow reveal">关于我 · About</p>
+          <h2 class="display reveal">独立交付，<br/><em>全程负责到底。</em></h2>
+          <p class="scrub-text" id="about-statement">独立开发者，专注 Java 后端与 AI 应用工程：从架构设计、响应式后端、AI 编排到前端与自动化测试，能独立完成全流程开发，并把每一次设计决策沉淀为可追溯的文档。</p>
+          <p class="about-body reveal">
+            代表作 dcdr-agent（2026-07 至今持续迭代）：双模式会话、知识库 RAG、工作流 DAG、沙箱执行与成本治理齐全；
+            真实运行截图与演示站均可在线查看，项目里的每一处数字都有仓库扫描口径与测试实测兜底。
+          </p>
+          <div class="highlight-grid">
+            <article class="highlight-card spot-card tilt reveal" data-tilt="6">
+              <div class="icon-tile blue"><svg class="icon"><use href="#i-rocket"/></svg></div>
+              <h3>独立交付开源 Agent 平台</h3>
+              <p>从 0 到 V4 持续迭代；双模式会话、RAG、工作流、沙箱执行齐全。</p>
+            </article>
+            <article class="highlight-card spot-card tilt reveal" data-tilt="6" style="--rd:100ms">
+              <div class="icon-tile violet"><svg class="icon"><use href="#i-flask"/></svg></div>
+              <h3>1201 条自动化测试 0 失败</h3>
+              <p>另有 51 条真实 HTTP 回归用例与前端全量门禁，发布均有实测口径。</p>
+            </article>
+            <article class="highlight-card spot-card tilt reveal" data-tilt="6" style="--rd:200ms">
+              <div class="icon-tile green"><svg class="icon"><use href="#i-shield-check"/></svg></div>
+              <h3>安全默认关闭的设计纪律</h3>
+              <p>命令执行七道闸 + 逐条审批、沙箱零特权、密钥缺失拒绝启动。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 核心技能（Apple Bento） ============ -->
+      <section id="skills" class="section section-gray">
+        <div class="container">
+          <p class="eyebrow reveal">核心技能 · Capabilities</p>
+          <h2 class="display reveal">深耕后端，<br/><em>通向 AI 的全栈底座。</em></h2>
+          <p class="section-lead reveal">以下按 dcdr-agent 实际技术栈预填为示例，请按你的真实熟练度增删。</p>
+
+          <div class="bento">
+            <article class="bento-card bento-3 spot-card tilt reveal" data-tilt="4">
+              <div class="icon-tile blue"><svg class="icon"><use href="#i-server"/></svg></div>
               <h3>后端</h3>
+              <p class="bento-sub">响应式全链路 · 高并发 I/O</p>
               <ul class="tags">
                 <li>Java 17</li><li>Spring Boot 3.3（WebFlux）</li><li>Spring Data JPA</li>
                 <li>PostgreSQL / pgvector</li><li>Redis</li><li>Maven / Docker Compose</li>
               </ul>
+              <div class="mini-code" aria-hidden="true">
+                <span class="k">Mono</span>&lt;<span class="f">Response</span>&gt; chat(<span class="k">Flux</span>&lt;Event&gt; input) {<br/>
+                &nbsp;&nbsp;<span class="c">// SSE 全链路流式，一条管道到底</span><br/>
+                &nbsp;&nbsp;<span class="k">return</span> orchestrator.<span class="f">stream</span>(input);<br/>}
+              </div>
             </article>
-            <article class="card">
+
+            <article class="bento-card bento-3 spot-card tilt reveal" data-tilt="4" style="--rd:100ms">
+              <div class="icon-tile violet"><svg class="icon"><use href="#i-sparkles"/></svg></div>
               <h3>AI 应用</h3>
+              <p class="bento-sub">Agent 编排 · 检索增强 · 工具循环</p>
               <ul class="tags">
                 <li>LangChain4j</li><li>Agent 编排 / 工具循环</li><li>RAG（混合检索 + 重排）</li>
                 <li>MCP 工具接入</li><li>SSE 流式输出</li><li>Function Calling</li>
               </ul>
+              <div class="mini-chat" aria-hidden="true">
+                <div class="bubble user">帮我查一下这份文档里的关键结论</div>
+                <div class="bubble agent">已检索 3 段相关内容，正在引用出处…</div>
+              </div>
             </article>
-            <article class="card">
+
+            <article class="bento-card bento-2 spot-card tilt reveal" data-tilt="6">
+              <div class="icon-tile orange"><svg class="icon"><use href="#i-code"/></svg></div>
               <h3>前端</h3>
+              <p class="bento-sub">Vue 3 · Vite 5</p>
               <ul class="tags">
                 <li>Vue 3</li><li>Vite 5</li><li>Element Plus</li><li>Pinia</li><li>ECharts</li>
               </ul>
             </article>
-            <article class="card">
+
+            <article class="bento-card bento-2 spot-card tilt reveal" data-tilt="6" style="--rd:100ms">
+              <div class="icon-tile green"><svg class="icon"><use href="#i-flask"/></svg></div>
               <h3>工程化与质量</h3>
+              <p class="bento-sub">测试先行 · 全链路可观测</p>
               <ul class="tags">
                 <li>JUnit 5 / Mockito / Testcontainers</li><li>接口回归测试</li>
                 <li>Micrometer Tracing / Zipkin</li><li>Prometheus</li><li>CI 门禁（Lint / 体积预算）</li>
               </ul>
             </article>
-            <article class="card card-wide">
+
+            <article class="bento-card bento-2 spot-card tilt reveal" data-tilt="6" style="--rd:200ms">
+              <div class="icon-tile teal"><svg class="icon"><use href="#i-wrench"/></svg></div>
               <h3>工具与协作</h3>
+              <p class="bento-sub">Git 工作流 · 文档沉淀</p>
               <ul class="tags">
                 <li>Git（GitHub / Gitee）</li><li>Docker Compose</li><li>Markdown 技术文档</li><li>Linux 基础运维</li>
               </ul>
@@ -132,67 +247,215 @@
         </div>
       </section>
 
-      <!-- ============ 项目经历 ============ -->
-      <section id="projects" class="section">
+      <!-- ============ 项目经历（黑色大片 · 可交互展示窗） ============ -->
+      <section id="projects" class="section section-dark dark">
         <div class="container">
-          <h2>项目经历</h2>
+          <p class="eyebrow reveal">项目经历 · Featured Work</p>
+          <div class="project-title-row">
+            <div>
+              <h2 class="display reveal" style="margin-bottom:10px">dcdr-agent</h2>
+              <p class="section-lead reveal" style="margin:0">多模态 AI 助手工作台 · 个人开源 · 2026-07 至今 · 146 次提交</p>
+            </div>
+            <div class="project-links reveal">
+              <a class="btn btn-ghost-dark magnetic" href="https://github.com/shi2096684321/dcdr-agent" target="_blank" rel="noopener">
+                <svg class="icon"><use href="#i-github"/></svg><span class="btn-label">GitHub 仓库</span>
+              </a>
+              <a class="btn btn-primary magnetic" href="http://localhost:5174" target="_blank" rel="noopener">
+                <span class="btn-label">项目演示站</span><svg class="icon"><use href="#i-arrow-up-right"/></svg>
+              </a>
+            </div>
+          </div>
 
-          <article class="project-card">
-            <div class="project-head">
-              <div>
-                <h3>dcdr-agent · 多模态 AI 助手工作台</h3>
-                <p class="project-meta">个人开源项目 · 独立设计与开发 · 2026-07 至今 · 146 次提交</p>
+          <div class="showcase-zone">
+            <div class="segmented" role="tablist" aria-label="dcdr-agent 功能展示（可切换）">
+              <span class="seg-indicator" aria-hidden="true"></span>
+              <button type="button" role="tab" id="tab-chat" aria-controls="panel-chat" aria-selected="true">
+                <svg class="icon"><use href="#i-bot"/></svg>对话编排
+              </button>
+              <button type="button" role="tab" id="tab-rag" aria-controls="panel-rag" aria-selected="false" tabindex="-1">
+                <svg class="icon"><use href="#i-database"/></svg>知识库 RAG
+              </button>
+              <button type="button" role="tab" id="tab-flow" aria-controls="panel-flow" aria-selected="false" tabindex="-1">
+                <svg class="icon"><use href="#i-workflow"/></svg>工作流 DAG
+              </button>
+              <button type="button" role="tab" id="tab-sandbox" aria-controls="panel-sandbox" aria-selected="false" tabindex="-1">
+                <svg class="icon"><use href="#i-terminal"/></svg>沙箱执行
+              </button>
+              <button type="button" role="tab" id="tab-cost" aria-controls="panel-cost" aria-selected="false" tabindex="-1">
+                <svg class="icon"><use href="#i-coins"/></svg>成本治理
+              </button>
+            </div>
+
+            <!-- Panel 1：对话编排 -->
+            <div class="showcase-panel active" id="panel-chat" role="tabpanel" aria-labelledby="tab-chat">
+              <div class="showcase-copy">
+                <h3 class="rise">双模式会话，<br/>工具循环自己转。</h3>
+                <p class="rise rise-1">对话与空间双模式共享同一套编排内核（AgentOrchestrator + Hook 扩展），工具按授权三态注入 —— 模型只能调用被授予的工具。</p>
+                <ul class="showcase-points">
+                  <li class="rise rise-2"><svg class="icon"><use href="#i-check"/></svg><span><strong>响应式全链路：</strong>Mono/Flux + SSE，流式体验到底。</span></li>
+                  <li class="rise rise-3"><svg class="icon"><use href="#i-check"/></svg><span><strong>工具三态授权：</strong>未授权工具对模型不可见，从源头收口。</span></li>
+                </ul>
               </div>
-              <div class="project-links">
-                <a class="btn btn-ghost btn-sm" href="https://github.com/shi2096684321/dcdr-agent" target="_blank" rel="noopener">GitHub 仓库</a>
-                <a class="btn btn-primary btn-sm" href="http://localhost:5174" target="_blank" rel="noopener">项目演示站</a>
+              <div class="mock tilt spot-card spot-dark rise rise-1" data-tilt="4" data-cursor="可拖动视角">
+                <div class="mock-bar"><i></i><i></i><i></i><span class="mock-title">dcdr-agent · 对话空间</span></div>
+                <div class="chat">
+                  <div class="bubble user">查一下上周的部署记录，顺便看看有没有异常</div>
+                  <div class="bubble agent">
+                    正在查询部署流水线…共 12 条记录，2 条告警。
+                    <br/><span class="tool-chip"><svg class="icon icon-sm"><use href="#i-terminal"/></svg>tool: pipeline.list</span>
+                  </div>
+                  <div class="bubble user">把告警展开看看根因</div>
+                </div>
               </div>
             </div>
-            <p>
-              基于 Spring Boot WebFlux + Vue 3 的生产级 Agent 平台：对话与空间双模式、工具循环编排、
-              知识库 RAG、工作流 DAG、长期记忆、多模态生成与成本治理。个人自部署形态，执行安全做到
-              「命令七道闸 + 审批 + 沙箱零特权」。
-            </p>
-            <ul>
-              <li><strong>架构：</strong>响应式全链路（Mono/Flux + SSE），编排内核（<code>AgentOrchestrator</code>）+ Hook 扩展，工具按授权三态注入。</li>
-              <li><strong>规模：</strong>520+ Java 类、37 个 REST 控制器、24 个前端页面、53 篇项目文档（数字为仓库实时扫描口径）。</li>
-              <li><strong>质量：</strong>1201 条后端测试、51 条真实 HTTP 回归、前端 Lint 与包体积预算门禁。</li>
-              <li><strong>代表攻坚：</strong>定位「白名单导致自定义模型列表为空」「pgvector 维度与 embedding 模型不匹配」「Boot 3.3 Zipkin 键名静默失效」等疑难问题，均留有版本化复盘文档。</li>
-            </ul>
-            <ul class="tags">
-              <li>Java 17</li><li>Spring Boot / WebFlux</li><li>LangChain4j</li><li>PostgreSQL + pgvector</li><li>Vue 3</li><li>Docker</li>
-            </ul>
-          </article>
 
-          <article class="project-card">
-            <div class="project-head">
-              <div>
-                <h3>【待填写：第二个项目名称】</h3>
-                <p class="project-meta">【待填写：类型（工作项目 / 个人项目）】 · 【待填写：起止时间】</p>
+            <!-- Panel 2：知识库 RAG -->
+            <div class="showcase-panel" id="panel-rag" role="tabpanel" aria-labelledby="tab-rag" hidden>
+              <div class="showcase-copy">
+                <h3 class="rise">混合检索 + 重排，<br/>答案有出处。</h3>
+                <p class="rise rise-1">向量召回与关键词混合检索合并候选集，再经重排精排；每条结论都带来源引用，查得到、验得回、定位得到原文段落。</p>
+                <ul class="showcase-points">
+                  <li class="rise rise-2"><svg class="icon"><use href="#i-check"/></svg><span><strong>pgvector 向量库：</strong>PostgreSQL 一库打通关系与向量。</span></li>
+                  <li class="rise rise-3"><svg class="icon"><use href="#i-check"/></svg><span><strong>维度对齐纪律：</strong>曾踩「embedding 维度不匹配」，现启动即校验。</span></li>
+                </ul>
               </div>
-              <div class="project-links">
-                <a class="btn btn-ghost btn-sm" href="#" rel="noopener">链接占位</a>
+              <div class="mock tilt spot-card spot-dark rise rise-1" data-tilt="4" data-cursor="可拖动视角">
+                <div class="mock-bar"><i></i><i></i><i></i><span class="mock-title">dcdr-agent · 知识库 / 混合检索</span></div>
+                <div class="doc-row">
+                  <svg class="icon"><use href="#i-file-text"/></svg>
+                  <div><b>部署手册 v4 · 第 3.2 节</b><small>灰度发布与回滚窗口</small></div>
+                  <div class="score"><b>0.92</b><div class="bar-track"><div class="bar-fill" style="width:92%"></div></div></div>
+                </div>
+                <div class="doc-row">
+                  <svg class="icon"><use href="#i-file-text"/></svg>
+                  <div><b>故障复盘 · Zipkin 键名</b><small>Boot 3.3 配置静默失效定位</small></div>
+                  <div class="score"><b>0.87</b><div class="bar-track"><div class="bar-fill" style="width:87%"></div></div></div>
+                </div>
+                <div class="doc-row">
+                  <svg class="icon"><use href="#i-book-open"/></svg>
+                  <div><b>架构决策记录 ADR-012</b><small>沙箱零特权原则</small></div>
+                  <div class="score"><b>0.81</b><div class="bar-track"><div class="bar-fill" style="width:81%"></div></div></div>
+                </div>
               </div>
             </div>
-            <p>【待填写：一句话介绍这个项目解决什么问题、你的角色。】</p>
-            <ul>
-              <li>【待填写：成果 1（尽量量化：性能、规模、效率提升）】</li>
-              <li>【待填写：成果 2】</li>
-              <li>【待填写：成果 3（可选）】</li>
-            </ul>
-            <ul class="tags">
-              <li>【技术栈占位】</li><li>【技术栈占位】</li>
-            </ul>
+
+            <!-- Panel 3：工作流 DAG -->
+            <div class="showcase-panel" id="panel-flow" role="tabpanel" aria-labelledby="tab-flow" hidden>
+              <div class="showcase-copy">
+                <h3 class="rise">复杂任务，<br/>拆成一张图来跑。</h3>
+                <p class="rise rise-1">多步骤任务编排为有向无环图：节点并行、依赖清晰、失败可定位到具体环节 —— 每一步的输入输出都留痕可回放。</p>
+                <ul class="showcase-points">
+                  <li class="rise rise-2"><svg class="icon"><use href="#i-check"/></svg><span><strong>节点级状态：</strong>每个节点独立计时、独立重试策略。</span></li>
+                  <li class="rise rise-3"><svg class="icon"><use href="#i-check"/></svg><span><strong>全程留痕：</strong>DAG 执行轨迹可回放，问题定位不靠猜。</span></li>
+                </ul>
+              </div>
+              <div class="mock tilt spot-card spot-dark rise rise-1" data-tilt="4" data-cursor="可拖动视角">
+                <div class="mock-bar"><i></i><i></i><i></i><span class="mock-title">dcdr-agent · 工作流 DAG</span></div>
+                <div class="dag">
+                  <div class="dag-node done"><svg class="icon"><use href="#i-database"/></svg><b>检索</b><small>0.84s</small></div>
+                  <div class="dag-link"></div>
+                  <div class="dag-node done"><svg class="icon"><use href="#i-sparkles"/></svg><b>生成</b><small>2.10s</small></div>
+                  <div class="dag-link"></div>
+                  <div class="dag-node"><svg class="icon"><use href="#i-shield-check"/></svg><b>校验</b><small>运行中</small></div>
+                  <div class="dag-link"></div>
+                  <div class="dag-node"><svg class="icon"><use href="#i-file-text"/></svg><b>归档</b><small>排队</small></div>
+                </div>
+                <div class="terminal" style="margin-top:18px">
+                  <div><span class="dim">$ dag run #4821</span></div>
+                  <div><span class="ok">✓</span> node/retrieve <span class="dim">done · 0.84s</span></div>
+                  <div><span class="ok">✓</span> node/generate <span class="dim">done · 2.10s</span></div>
+                  <div><span class="warn">●</span> node/verify <span class="dim">running…</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 4：沙箱执行 -->
+            <div class="showcase-panel" id="panel-sandbox" role="tabpanel" aria-labelledby="tab-sandbox" hidden>
+              <div class="showcase-copy">
+                <h3 class="rise">命令执行，<br/>七道闸逐层过。</h3>
+                <p class="rise rise-1">Agent 能调工具，但每条命令在沙箱零特权环境里执行：白名单、参数校验、逐条审批、超时与资源上限 —— 能力默认关闭，需要时一层层打开。</p>
+                <ul class="showcase-points">
+                  <li class="rise rise-2"><svg class="icon"><use href="#i-check"/></svg><span><strong>默认关闭：</strong>执行能力编译期就位、运行期锁死。</span></li>
+                  <li class="rise rise-3"><svg class="icon"><use href="#i-check"/></svg><span><strong>逐条审批：</strong>高风险命令必须人工确认后才放行。</span></li>
+                </ul>
+              </div>
+              <div class="mock tilt spot-card spot-dark rise rise-1" data-tilt="4" data-cursor="可拖动视角">
+                <div class="mock-bar"><i></i><i></i><i></i><span class="mock-title">dcdr-agent · 沙箱 / 执行闸门</span></div>
+                <div class="terminal">
+                  <div><span class="cmd">$ sandbox exec -- ls /workspace/reports</span></div>
+                  <div class="dim">zero-privilege · no network · cpu 1c / mem 512m</div>
+                </div>
+                <div style="margin-top:14px">
+                  <div class="gate-row"><svg class="icon"><use href="#i-check"/></svg><span><b>白名单</b> · 命令在允许清单内</span></div>
+                  <div class="gate-row"><svg class="icon"><use href="#i-check"/></svg><span><b>参数校验</b> · 无路径穿越与注入</span></div>
+                  <div class="gate-row"><svg class="icon"><use href="#i-check"/></svg><span><b>逐条审批</b> · 高风险已人工放行</span></div>
+                  <div class="gate-row"><svg class="icon"><use href="#i-check"/></svg><span><b>沙箱隔离</b> · 零特权、断网执行</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 5：成本治理 -->
+            <div class="showcase-panel" id="panel-cost" role="tabpanel" aria-labelledby="tab-cost" hidden>
+              <div class="showcase-copy">
+                <h3 class="rise">Token 花在哪，<br/>账本一清二楚。</h3>
+                <p class="rise rise-1">按会话、按模型、按任务拆分的成本账本：预算超限自动熔断，异常调用第一时间暴露 —— 几万次真实调用没有一笔糊涂账。</p>
+                <ul class="showcase-points">
+                  <li class="rise rise-2"><svg class="icon"><use href="#i-check"/></svg><span><strong>预算熔断：</strong>超限即停，不等月账单。</span></li>
+                  <li class="rise rise-3"><svg class="icon"><use href="#i-check"/></svg><span><strong>多维账本：</strong>会话 / 模型 / 任务三轴对账。</span></li>
+                </ul>
+              </div>
+              <div class="mock tilt spot-card spot-dark rise rise-1" data-tilt="4" data-cursor="可拖动视角">
+                <div class="mock-bar"><i></i><i></i><i></i><span class="mock-title">dcdr-agent · 成本治理</span></div>
+                <div class="cost-bars">
+                  <div class="col"><span class="v">¥12</span><div class="bar" style="height:38%"></div></div>
+                  <div class="col"><span class="v">¥19</span><div class="bar" style="height:56%"></div></div>
+                  <div class="col"><span class="v">¥27</span><div class="bar" style="height:74%"></div></div>
+                  <div class="col over"><span class="v">¥41</span><div class="bar" style="height:96%"></div></div>
+                  <div class="col"><span class="v">¥18</span><div class="bar" style="height:50%"></div></div>
+                </div>
+                <div class="cost-labels"><span>W47</span><span>W48</span><span>W49</span><span>W50·熔断</span><span>W51</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-note">
+            <div class="reveal">
+              <h4>代表攻坚：疑难问题定位</h4>
+              <p>
+                「白名单导致自定义模型列表为空」「pgvector 维度与 embedding 模型不匹配」「Boot 3.3 Zipkin 键名静默失效」等疑难问题，
+                均留有版本化复盘文档 —— 定位过程可追溯，结论可复用。
+              </p>
+              <ul class="tags dark-tags">
+                <li>Java 17</li><li>Spring Boot / WebFlux</li><li>LangChain4j</li>
+                <li>PostgreSQL + pgvector</li><li>Vue 3</li><li>Docker</li>
+              </ul>
+            </div>
+            <div class="reveal" style="--rd:120ms">
+              <h4>规模与质量</h4>
+              <p>
+                520+ Java 类、37 个 REST 控制器、24 个前端页面、53 篇项目文档（数字为仓库实时扫描口径）；
+                1201 条后端测试、51 条真实 HTTP 回归、前端 Lint 与包体积预算门禁。
+              </p>
+              <a class="link-chevron magnetic" href="https://github.com/shi2096684321/dcdr-agent" target="_blank" rel="noopener">去仓库看真实代码<svg class="icon"><use href="#i-arrow-up-right"/></svg></a>
+            </div>
+          </div>
+
+          <article class="next-project reveal">
+            <svg class="icon"><use href="#i-rocket"/></svg>
+            <h3>【待填写：第二个项目名称】</h3>
+            <p>【待填写：一句话介绍这个项目解决什么问题、你的角色与量化成果。】</p>
           </article>
         </div>
       </section>
 
-      <!-- ============ 工作经历 ============ -->
-      <section id="experience" class="section section-alt">
+      <!-- ============ 工作经历（亮白 · 时间线） ============ -->
+      <section id="experience" class="section">
         <div class="container">
-          <h2>工作经历</h2>
+          <p class="eyebrow reveal">工作经历 · Experience</p>
+          <h2 class="display reveal">一步一步，<br/><em>把事情做成。</em></h2>
           <ol class="timeline">
-            <li>
+            <span class="timeline-progress" aria-hidden="true"></span>
+            <li class="reveal">
               <span class="tl-time">【待填写：起始年月】—【待填写：结束年月/至今】</span>
               <h3>【待填写：公司名称】 · 【待填写：职位】</h3>
               <p>【待填写：一句话职责概述。】</p>
@@ -201,7 +464,7 @@
                 <li>【待填写：关键成果 2】</li>
               </ul>
             </li>
-            <li>
+            <li class="reveal" style="--rd:120ms">
               <span class="tl-time">【待填写：起始年月】—【待填写：结束年月】</span>
               <h3>【待填写：公司名称】 · 【待填写：职位】</h3>
               <p>【待填写：一句话职责概述。】</p>
@@ -213,60 +476,83 @@
         </div>
       </section>
 
-      <!-- ============ 教育背景 ============ -->
-      <section id="education" class="section">
+      <!-- ============ 教育背景（灰） ============ -->
+      <section id="education" class="section section-gray">
         <div class="container">
-          <h2>教育背景</h2>
-          <div class="card-grid card-grid-2">
-            <article class="card">
+          <p class="eyebrow reveal">教育背景 · Education</p>
+          <h2 class="display reveal">学院派的根，<br/><em>工程派的手。</em></h2>
+          <div class="dual-grid">
+            <article class="info-card spot-card tilt reveal" data-tilt="5">
+              <div class="icon-tile blue" style="margin-bottom:18px"><svg class="icon"><use href="#i-graduation-cap"/></svg></div>
               <h3>【待填写：学校名称】</h3>
-              <p class="project-meta">【待填写：专业】 · 【待填写：学历（如 本科）】 · 【待填写：在读时间】</p>
+              <p class="meta">【待填写：专业】 · 【待填写：学历（如 本科）】 · 【待填写：在读时间】</p>
               <ul>
-                <li>【待填写：荣誉/绩点/相关课程（可选）】</li>
-                <li>【待填写：社团/竞赛（可选）】</li>
+                <li><svg class="icon"><use href="#i-check"/></svg><span>【待填写：荣誉 / 绩点 / 相关课程（可选）】</span></li>
+                <li><svg class="icon"><use href="#i-check"/></svg><span>【待填写：社团 / 竞赛（可选）】</span></li>
               </ul>
             </article>
-            <article class="card">
+            <article class="info-card spot-card tilt reveal" data-tilt="5" style="--rd:120ms">
+              <div class="icon-tile violet" style="margin-bottom:18px"><svg class="icon"><use href="#i-github"/></svg></div>
               <h3>开源与技术输出</h3>
+              <p class="meta">Open Source &amp; Writing</p>
               <ul>
-                <li>GitHub：<a href="https://github.com/shi2096684321" target="_blank" rel="noopener">github.com/shi2096684321</a>（Gitee 同步：shi-zhun）</li>
-                <li>技术博客：暂无公开博客，技术沉淀在项目文档与演示站中</li>
-                <li>代表作 dcdr-agent：见上方项目经历（仓库与演示站均已链接）</li>
+                <li><svg class="icon"><use href="#i-github"/></svg><span>GitHub：<a href="https://github.com/shi2096684321" target="_blank" rel="noopener">github.com/shi2096684321</a>（Gitee 同步：shi-zhun）</span></li>
+                <li><svg class="icon"><use href="#i-book-open"/></svg><span>技术博客：暂无公开博客，技术沉淀在项目文档与演示站中</span></li>
+                <li><svg class="icon"><use href="#i-rocket"/></svg><span>代表作 dcdr-agent：见上方项目经历（仓库与演示站均已链接）</span></li>
               </ul>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- ============ 联系我 ============ -->
-      <section id="contact" class="section section-alt">
-        <div class="container">
-          <h2>联系我</h2>
-          <p class="section-lead">对 Java 后端 / AI 应用方向岗位感兴趣，欢迎通过邮箱或 GitHub 联系我。</p>
-          <div class="card-grid">
-            <article class="card contact-card">
-              <h3>📧 邮箱</h3>
-              <p>【待填写：邮箱地址】</p>
-              <button type="button" class="btn btn-ghost btn-sm" id="copy-email-2">复制邮箱</button>
+      <!-- ============ 联系我（黑色收尾 · 光影再现） ============ -->
+      <section id="contact" class="section section-dark contact-hero dark">
+        <canvas class="fluid-canvas" data-fluid data-gain="0.85" aria-hidden="true"></canvas>
+        <div class="container contact-inner">
+          <p class="eyebrow reveal">联系我 · Contact</p>
+          <h2 class="display reveal">让我们一起，<br/><em>把下一个产品做出来。</em></h2>
+          <p class="section-lead reveal">对 Java 后端 / AI 应用方向岗位感兴趣，欢迎通过邮箱或 GitHub 联系我。</p>
+
+          <div class="contact-cards">
+            <article class="contact-card tilt spot-card spot-dark reveal" data-tilt="7">
+              <div class="icon-tile"><svg class="icon"><use href="#i-mail"/></svg></div>
+              <h3>邮箱</h3>
+              <p class="value" id="email-value">【待填写：邮箱地址】</p>
+              <button type="button" class="btn btn-ghost-dark btn-sm magnetic" id="copy-email-2">
+                <svg class="icon icon-sm"><use href="#i-copy"/></svg><span class="btn-label">复制邮箱</span>
+              </button>
             </article>
-            <article class="card contact-card">
-              <h3>📱 电话</h3>
-              <p>【待填写：手机号（注意公开程度）】</p>
+            <article class="contact-card tilt spot-card spot-dark reveal" data-tilt="7" style="--rd:100ms">
+              <div class="icon-tile"><svg class="icon"><use href="#i-phone"/></svg></div>
+              <h3>电话</h3>
+              <p class="value">【待填写：手机号（注意公开程度）】</p>
+              <p style="margin:0;font-size:13.5px;color:var(--dark-text-3)">建议先通过邮箱联系，电话随约随到</p>
             </article>
-            <article class="card contact-card">
-              <h3>🐙 GitHub</h3>
-              <p><a href="https://github.com/shi2096684321" target="_blank" rel="noopener">github.com/shi2096684321</a></p>
+            <article class="contact-card tilt spot-card spot-dark reveal" data-tilt="7" style="--rd:200ms">
+              <div class="icon-tile"><svg class="icon"><use href="#i-github"/></svg></div>
+              <h3>GitHub</h3>
+              <p class="value"><a href="https://github.com/shi2096684321" target="_blank" rel="noopener">github.com/shi2096684321</a></p>
+              <a class="link-chevron magnetic" href="https://github.com/shi2096684321" target="_blank" rel="noopener">去主页看看<svg class="icon"><use href="#i-arrow-up-right"/></svg></a>
             </article>
           </div>
+
+          <a class="btn btn-primary btn-lg magnetic reveal" href="resume.pdf" download>
+            <svg class="icon"><use href="#i-download"/></svg><span class="btn-label">下载简历 PDF</span>
+          </a>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
       <div class="container">
-        <p>© 2026 【待填写：姓名】 · 本站由 Vite 构建，静态托管 · <a href="resume.pdf" download>简历 PDF 下载</a></p>
+        <p>© <span id="year">2026</span> 【待填写：姓名】 · 本站由 Vite 构建 · 液态光影与弹簧动效均为原生实现，零运行时依赖</p>
+        <a href="#top">回到顶部 ↑</a>
       </div>
     </footer>
+
+    <!-- 光标氛围层：慢速光晕 + 上下文标签（原生光标保留） -->
+    <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+    <div class="cursor-tag" id="cursor-tag" aria-hidden="true"><span></span></div>
 
     <script type="module" src="/src/main.js"></script>
   </body>
