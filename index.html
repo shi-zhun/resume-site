@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="个人简历官网 —— Java 后端 / AI 应用开发，核心项目 dcdr-agent（多模态 AI Agent 工作台）等。" />
+    <title>个人简历 · Java 后端 / AI 应用开发</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true">CV</span>
+          <span>个人简历</span>
+        </a>
+        <nav class="site-nav" aria-label="站内导航">
+          <a href="#about">关于我</a>
+          <a href="#skills">核心技能</a>
+          <a href="#projects">项目经历</a>
+          <a href="#experience">工作经历</a>
+          <a href="#education">教育背景</a>
+          <a href="#contact">联系我</a>
+        </nav>
+        <a class="btn btn-primary btn-sm" href="resume.pdf" download>下载简历 PDF</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ============ Hero ============ -->
+      <section class="hero" id="top">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Java 后端开发 · AI 应用开发</p>
+            <h1>【待填写：姓名】</h1>
+            <p class="lead">
+              Java 后端与 AI 应用方向开发。独立设计、开发并维护开源项目 dcdr-agent ——
+              一个生产级多模态 AI Agent 工作台，覆盖响应式编排、RAG、工作流 DAG、沙箱命令执行与成本治理；
+              注重自动化测试、文档沉淀与「安全能力默认关闭」的工程纪律。
+            </p>
+            <ul class="contact-chips" aria-label="联系方式">
+              <li>📍 【待填写：城市】</li>
+              <li>📧 <button type="button" class="chip-copy" id="copy-email" data-email="【待填写：邮箱，如 me@example.com】">【待填写：邮箱】</button></li>
+              <li>📱 【待填写：手机号】</li>
+              <li>🐙 <a href="https://github.com/shi2096684321" target="_blank" rel="noopener">GitHub @shi2096684321</a></li>
+            </ul>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="resume.pdf" download>下载简历 PDF</a>
+              <a class="btn btn-ghost" href="#projects">看我的项目</a>
+            </div>
+          </div>
+
+          <div class="avatar-card" aria-label="个人照片占位">
+            <div class="avatar-placeholder">
+              <span class="avatar-icon" aria-hidden="true">◎</span>
+              <span>头像照片占位</span>
+              <small>替换为 3:4 或 1:1 个人照片</small>
+            </div>
+            <dl class="quick-facts">
+              <div><dt>经验</dt><dd>【待填写：X 年】</dd></div>
+              <div><dt>学历</dt><dd>【待填写：学校 · 专业 · 学历】</dd></div>
+              <div><dt>状态</dt><dd>【待填写：在职 / 离职待入职 等】</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 关于我 ============ -->
+      <section id="about" class="section">
+        <div class="container">
+          <h2>关于我</h2>
+          <p>
+            独立开发者，专注 Java 后端与 AI 应用工程：从架构设计、响应式后端（Spring WebFlux）、
+            AI 编排（LangChain4j）到 Vue 前端与自动化测试，能独立完成全流程开发。
+            习惯把设计决策、踩坑记录与配置理由沉淀为可追溯的项目文档。
+          </p>
+          <p>
+            代表作 dcdr-agent（2026-07 至今持续迭代，146 次提交）：520+ Java 类、37 个 REST 控制器、
+            24 个前端页面、1201 条后端自动化测试，V4.0 一次交付 26 个施工项；
+            真实运行截图与项目演示站均可在线查看。
+          </p>
+          <ul class="highlights">
+            <li><strong>独立交付开源 Agent 平台</strong><span>从 0 到 V4 持续迭代；双模式会话、RAG、工作流、沙箱执行齐全。</span></li>
+            <li><strong>1201 条自动化测试 0 失败</strong><span>另有 51 条真实 HTTP 回归用例与前端全量门禁，发布均有实测口径。</span></li>
+            <li><strong>安全默认关闭的设计纪律</strong><span>命令执行七道闸 + 逐条审批、沙箱零特权、密钥缺失拒绝启动。</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ 核心技能 ============ -->
+      <section id="skills" class="section section-alt">
+        <div class="container">
+          <h2>核心技能</h2>
+          <p class="section-lead">以下按 dcdr-agent 实际技术栈预填为示例，请按你的真实熟练度增删。</p>
+          <div class="card-grid">
+            <article class="card">
+              <h3>后端</h3>
+              <ul class="tags">
+                <li>Java 17</li><li>Spring Boot 3.3（WebFlux）</li><li>Spring Data JPA</li>
+                <li>PostgreSQL / pgvector</li><li>Redis</li><li>Maven / Docker Compose</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>AI 应用</h3>
+              <ul class="tags">
+                <li>LangChain4j</li><li>Agent 编排 / 工具循环</li><li>RAG（混合检索 + 重排）</li>
+                <li>MCP 工具接入</li><li>SSE 流式输出</li><li>Function Calling</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>前端</h3>
+              <ul class="tags">
+                <li>Vue 3</li><li>Vite 5</li><li>Element Plus</li><li>Pinia</li><li>ECharts</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>工程化与质量</h3>
+              <ul class="tags">
+                <li>JUnit 5 / Mockito / Testcontainers</li><li>接口回归测试</li>
+                <li>Micrometer Tracing / Zipkin</li><li>Prometheus</li><li>CI 门禁（Lint / 体积预算）</li>
+              </ul>
+            </article>
+            <article class="card card-wide">
+              <h3>工具与协作</h3>
+              <ul class="tags">
+                <li>Git（GitHub / Gitee）</li><li>Docker Compose</li><li>Markdown 技术文档</li><li>Linux 基础运维</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 项目经历 ============ -->
+      <section id="projects" class="section">
+        <div class="container">
+          <h2>项目经历</h2>
+
+          <article class="project-card">
+            <div class="project-head">
+              <div>
+                <h3>dcdr-agent · 多模态 AI 助手工作台</h3>
+                <p class="project-meta">个人开源项目 · 独立设计与开发 · 2026-07 至今 · 146 次提交</p>
+              </div>
+              <div class="project-links">
+                <a class="btn btn-ghost btn-sm" href="https://github.com/shi2096684321/dcdr-agent" target="_blank" rel="noopener">GitHub 仓库</a>
+                <a class="btn btn-primary btn-sm" href="http://localhost:5174" target="_blank" rel="noopener">项目演示站</a>
+              </div>
+            </div>
+            <p>
+              基于 Spring Boot WebFlux + Vue 3 的生产级 Agent 平台：对话与空间双模式、工具循环编排、
+              知识库 RAG、工作流 DAG、长期记忆、多模态生成与成本治理。个人自部署形态，执行安全做到
+              「命令七道闸 + 审批 + 沙箱零特权」。
+            </p>
+            <ul>
+              <li><strong>架构：</strong>响应式全链路（Mono/Flux + SSE），编排内核（<code>AgentOrchestrator</code>）+ Hook 扩展，工具按授权三态注入。</li>
+              <li><strong>规模：</strong>520+ Java 类、37 个 REST 控制器、24 个前端页面、53 篇项目文档（数字为仓库实时扫描口径）。</li>
+              <li><strong>质量：</strong>1201 条后端测试、51 条真实 HTTP 回归、前端 Lint 与包体积预算门禁。</li>
+              <li><strong>代表攻坚：</strong>定位「白名单导致自定义模型列表为空」「pgvector 维度与 embedding 模型不匹配」「Boot 3.3 Zipkin 键名静默失效」等疑难问题，均留有版本化复盘文档。</li>
+            </ul>
+            <ul class="tags">
+              <li>Java 17</li><li>Spring Boot / WebFlux</li><li>LangChain4j</li><li>PostgreSQL + pgvector</li><li>Vue 3</li><li>Docker</li>
+            </ul>
+          </article>
+
+          <article class="project-card">
+            <div class="project-head">
+              <div>
+                <h3>【待填写：第二个项目名称】</h3>
+                <p class="project-meta">【待填写：类型（工作项目 / 个人项目）】 · 【待填写：起止时间】</p>
+              </div>
+              <div class="project-links">
+                <a class="btn btn-ghost btn-sm" href="#" rel="noopener">链接占位</a>
+              </div>
+            </div>
+            <p>【待填写：一句话介绍这个项目解决什么问题、你的角色。】</p>
+            <ul>
+              <li>【待填写：成果 1（尽量量化：性能、规模、效率提升）】</li>
+              <li>【待填写：成果 2】</li>
+              <li>【待填写：成果 3（可选）】</li>
+            </ul>
+            <ul class="tags">
+              <li>【技术栈占位】</li><li>【技术栈占位】</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ 工作经历 ============ -->
+      <section id="experience" class="section section-alt">
+        <div class="container">
+          <h2>工作经历</h2>
+          <ol class="timeline">
+            <li>
+              <span class="tl-time">【待填写：起始年月】—【待填写：结束年月/至今】</span>
+              <h3>【待填写：公司名称】 · 【待填写：职位】</h3>
+              <p>【待填写：一句话职责概述。】</p>
+              <ul>
+                <li>【待填写：关键成果 1（量化）】</li>
+                <li>【待填写：关键成果 2】</li>
+              </ul>
+            </li>
+            <li>
+              <span class="tl-time">【待填写：起始年月】—【待填写：结束年月】</span>
+              <h3>【待填写：公司名称】 · 【待填写：职位】</h3>
+              <p>【待填写：一句话职责概述。】</p>
+              <ul>
+                <li>【待填写：关键成果 1】</li>
+              </ul>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ============ 教育背景 ============ -->
+      <section id="education" class="section">
+        <div class="container">
+          <h2>教育背景</h2>
+          <div class="card-grid card-grid-2">
+            <article class="card">
+              <h3>【待填写：学校名称】</h3>
+              <p class="project-meta">【待填写：专业】 · 【待填写：学历（如 本科）】 · 【待填写：在读时间】</p>
+              <ul>
+                <li>【待填写：荣誉/绩点/相关课程（可选）】</li>
+                <li>【待填写：社团/竞赛（可选）】</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>开源与技术输出</h3>
+              <ul>
+                <li>GitHub：<a href="https://github.com/shi2096684321" target="_blank" rel="noopener">github.com/shi2096684321</a>（Gitee 同步：shi-zhun）</li>
+                <li>技术博客：暂无公开博客，技术沉淀在项目文档与演示站中</li>
+                <li>代表作 dcdr-agent：见上方项目经历（仓库与演示站均已链接）</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 联系我 ============ -->
+      <section id="contact" class="section section-alt">
+        <div class="container">
+          <h2>联系我</h2>
+          <p class="section-lead">对 Java 后端 / AI 应用方向岗位感兴趣，欢迎通过邮箱或 GitHub 联系我。</p>
+          <div class="card-grid">
+            <article class="card contact-card">
+              <h3>📧 邮箱</h3>
+              <p>【待填写：邮箱地址】</p>
+              <button type="button" class="btn btn-ghost btn-sm" id="copy-email-2">复制邮箱</button>
+            </article>
+            <article class="card contact-card">
+              <h3>📱 电话</h3>
+              <p>【待填写：手机号（注意公开程度）】</p>
+            </article>
+            <article class="card contact-card">
+              <h3>🐙 GitHub</h3>
+              <p><a href="https://github.com/shi2096684321" target="_blank" rel="noopener">github.com/shi2096684321</a></p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>© 2026 【待填写：姓名】 · 本站由 Vite 构建，静态托管 · <a href="resume.pdf" download>简历 PDF 下载</a></p>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

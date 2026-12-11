@@ -1,0 +1,18 @@
+{
+  "name": "resume-site",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "个人简历官网（占位版）：Vite 构建的静态单页，内容以【待填写】标记，替换后即可发布。",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^5.4.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
