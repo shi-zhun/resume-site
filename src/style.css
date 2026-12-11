@@ -17,7 +17,7 @@
   --radius-card: 16px;
   --radius-inner: 10px;
   --font-sans: -apple-system, 'Segoe UI Variable Text', 'Segoe UI', 'PingFang SC', 'HarmonyOS Sans SC', 'MiSans', 'Source Han Sans SC', 'Noto Sans CJK SC', 'Microsoft YaHei UI', 'Microsoft YaHei', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
+  --font-mono: 'JetBrains Mono', 'SF Mono', 'Cascadia Mono', Menlo, Consolas, 'Microsoft YaHei UI', 'PingFang SC', 'Source Han Sans SC', 'Noto Sans CJK SC', sans-serif;
 }
 
 /* 与产品前端同款自托管 JetBrains Mono；@font-face 描述符不解析 var()，字重写字面量 */
