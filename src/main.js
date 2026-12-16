@@ -3,6 +3,7 @@
 
 import './style.css';
 import { initFluidCanvases } from './shader.js';
+import { initCharacter } from './character/index.js';
 import { RESUME } from './content.js';
 
 const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -42,6 +43,7 @@ function renderContent() {
     if (typeof v === 'string') el.innerHTML = v;
   });
   document.querySelectorAll('[data-github-link]').forEach((a) => a.setAttribute('href', profile.github));
+  document.querySelectorAll('[data-gitee-link]').forEach((a) => a.setAttribute('href', profile.gitee));
 
   const copyEmail = document.getElementById('copy-email');
   if (copyEmail) copyEmail.dataset.email = profile.email;
@@ -865,3 +867,4 @@ initNav();
 initScrollFx();
 initTimelineDots();
 initThanksModal();
+initCharacter();

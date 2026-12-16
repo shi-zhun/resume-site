@@ -18,6 +18,7 @@
 | `src/main.js` | 内容渲染 + 全部交互/动效（弹簧、滚动叙事、标签页、弹窗） | 见第 5–7 节规则 |
 | `src/style.css` | 设计令牌（`:root`）+ 全部样式 | 换肤只改令牌；新样式必须进对应区块并补响应式/减动效/打印 |
 | `src/shader.js` | WebGL 液态光影背景 | 只微调颜色/强度，不换实现路线 |
+| `src/character/config.js` | **人物追踪/交互/气泡文案的唯一配置入口**（`LOOK_CONFIG` / `INTERACTION_CONFIG` / `CHARACTER_UI_CONFIG`） | 改方向环、回正、阻尼、气泡文字只改这里；`index.html` 里的 `#character-bubble` 只留空节点，禁止再写一份文案 |
 | `public/avatar.jpg` | 头像照片 | 替换文件即可 |
 | `public/resume.pdf` | 「下载简历 PDF」指向的文件 | **仍是占位文件**，放正式 PDF 覆盖（见第 10 节） |
 | `public/certificates/` | 证书图片（`content.js` 里 `honors[].image` 填相对路径） | 见第 7 节证书查看器 |
@@ -40,7 +41,7 @@
   - 交互：`--blue:#0071e3`、`--blue-hover:#0077ed`；圆角 `--radius-card:28px`、`--radius-inner:18px`；导航高 `--nav-h:48px`
   - 字体：系统字体栈（`-apple-system … PingFang SC … Microsoft YaHei`）；仅数字/代码/页码用 `--font-mono`（JetBrains Mono，本地 woff2）
 - 排版纪律：容器 `max-width:1024px`、左右内边距 24px；章节纵向留白 128px（≤1068px 时 96px，≤734px 时 72px）；大标题 `.display` 为 `clamp(40px,6vw,72px)`、字距收紧（约 -0.028em），其中的 `<em>` 走灰渐变文字；眉题 `.eyebrow` 14px 大写字母间距 0.14em。按钮一律胶囊形（圆角 980px），主按钮 Apple 蓝、次按钮毛玻璃描边。
-- 导航：48px 毛玻璃（`rgba(22,22,23,.8)` + saturate(180%) blur(20px)），滚动超过 8px 加阴影；当前章节由 IntersectionObserver 高亮（rootMargin `-38% 0px -52%`）。字号参照 dcdr-agent 演示系统：品牌 15px/600、导航链接 14px（内边距 6px 13px）、下载按钮 14px；≤1068px 时链接内边距收窄为 6px 9px，≤734px 隐藏站内导航。
+- 导航：48px 毛玻璃（`rgba(22,22,23,.8)` + saturate(180%) blur(20px)），滚动超过 8px 加阴影；当前章节由 IntersectionObserver 高亮（rootMargin `-38% 0px -52%`）。字号参照 DrWork 演示系统：品牌 15px/600、导航链接 14px（内边距 6px 13px）、下载按钮 14px；≤1068px 时链接内边距收窄为 6px 9px，≤734px 隐藏站内导航。
 - 图片：只用真实照片（头像 `public/avatar.jpg`，圆形裁切、`object-position` 已按人脸调好）。不要生成图、不要用网络图、不要用 emoji 当图标。
 
 ## 5. 动效规则（核心，不要跑偏）
@@ -57,7 +58,7 @@
 
 ## 6. 交互组件规则
 
-- **展示窗标签**（dcdr-agent 五个功能）：`initTabs()` 的选择器必须限定 `.showcase-zone [role="tab"]`，滑块指示层用弹簧（520ms）；6 秒自动轮播，悬停/聚焦/页面隐藏时暂停；键盘左右键循环、Home/End 到首尾。新增 `role="tab"` 的组件必须在自己的 init 里限定作用域，**绝不能**用全局 `[role="tab"]` 查询（两个标签组会互相干扰，这是改过的坑）。
+- **展示窗标签**（DrWork 五个功能）：`initTabs()` 的选择器必须限定 `.showcase-zone [role="tab"]`，滑块指示层用弹簧（520ms）；6 秒自动轮播，悬停/聚焦/页面隐藏时暂停；键盘左右键循环、Home/End 到首尾。新增 `role="tab"` 的组件必须在自己的 init 里限定作用域，**绝不能**用全局 `[role="tab"]` 查询（两个标签组会互相干扰，这是改过的坑）。
 - **多项目横向切换**：`initProjects()`，轨道 flex 横滑 `translateX(-index*100%)`，过渡 680ms `--ease-spring`；标签在 `.project-tabs` 上（roving tabindex，键盘左右键循环），左右箭头到头禁用，计数 `01 / 02` 与进度线 `scaleX` 同步；触摸横滑仅认触摸指针、水平位移 >56px 且横向为主，不拦截纵向滚动。非当前页必须 `inert` + `aria-hidden`（滑出可视区后不得能 Tab 到）。打印时轨道取消 transform、所有项目纵向展开。
 - **弹窗统一契约**（感谢窗、证书查看器共用）：打开时锁定滚动（`body.thanks-locked` / `body.cert-locked`）、焦点移入关闭按钮、Esc 关闭、点背景关闭、Tab 焦点陷阱、关闭后焦点回触发元素；**每个关闭触发器必须挂 `data-thanks-close` / `data-cert-close`**，处理逻辑只认这个属性做委托（× 按钮漏挂属性导致点击无效，是已踩过的坑）；有关闭动画的弹窗关闭走 260ms 淡出类，reduced-motion 时立即关闭。
 - **感谢弹窗触发**：页脚进入视口（threshold 0.2）且已真实滚动（`scrollY > 0.5*innerHeight`）后延迟 450ms 弹出，本次加载只弹一次。任何「读到终点」类弹窗都要带滚动守卫 + 一次性标记，防止大视口开页即弹或反复骚扰。
@@ -83,7 +84,7 @@
 ## 10. 已知占位与待办（不要当成已完成）
 
 - `public/resume.pdf` **还是占位文件**：把 Word 简历导出 PDF 后放到 `public/resume.pdf` 覆盖，页面按钮才能真下载。
-- dcdr-agent「项目演示站」链接指向 `localhost:5174`，部署后改 `content.js` 对应 `links` 的 `href`。公司内部项目（物联网平台）无公开演示，保持「内部项目 · 代码不公开」禁用态 + 产品站链接，不要伪造演示链接。
+- DrWork「项目演示站」链接指向 `localhost:5174`，部署后改 `content.js` 对应 `links` 的 `href`。公司内部项目（物联网平台）无公开演示，保持「内部项目 · 代码不公开」禁用态 + 产品站链接，不要伪造演示链接。
 - 证书图片尚未放入，`honors[].image` 都为空，查看器显示详情占位（对外文案是「证书图片整理中，稍后补充」，不要把操作说明写进访客可见文案）。
 - 手机号与邮箱已按正式简历公开在页面上；**不要**再往仓库里加身份证号等敏感信息。简历 PDF 若含敏感信息，不要提交进公开仓库。
 

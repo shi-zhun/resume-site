@@ -16,17 +16,21 @@
 export const RESUME = {
   profile: {
     name: '石准',
-    role: 'Java 后端 / AI 应用开发',
-    eyebrow: '石准 · Java 后端 / AI 应用开发',
+    brandTag: 'JAVA · AI',
+    role: 'Agent应用开发 / AI 应用开发 / 全栈开发 / Java 后端开发',
+    intentLabel: '求职意向',
     metaDescription:
-      '石准的个人简历官网 —— Java 后端 / AI 应用开发，4.5 年经验。独立设计、开发并维护开源项目 dcdr-agent（多模态 AI Agent 工作台）：520+ Java 类、1201 条自动化测试；现就职于深圳某物联网科技公司，负责物联网设备管理平台后端。',
+      '石准的个人简历官网 —— Agent应用开发 / AI 应用开发 / 全栈开发 / Java 后端开发，4.5 年经验。独立设计、开发并维护开源项目 DrWork（一人公司多模态 AI 助手工作台）：520+ Java 类、1201 条自动化测试；现就职于深圳某物联网科技公司，负责物联网设备管理平台后端。',
     city: '深圳',
     email: 'shi_zhun@foxmail.com',
     phone: '***',
     phoneNote: '***（微信同号）',
-    github: 'https://github.com/shi2096684321',
-    githubText: 'github.com/shi2096684321',
-    githubHandle: '@shi2096684321',
+    github: 'https://github.com/shi-zhun',
+    githubText: 'github.com/shi-zhun',
+    githubHandle: '@shi-zhun',
+    gitee: 'https://gitee.com/shi-zhun',
+    giteeText: 'gitee.com/shi-zhun',
+    giteeHandle: '@shi-zhun',
     avatar: 'avatar.jpg',
     avatarAlt: '石准个人照片',
   },
@@ -38,11 +42,11 @@ export const RESUME = {
   },
 
   hero: {
-    lead:
-      '独立设计、开发并维护开源项目 dcdr-agent —— 一个生产级多模态 AI Agent 工作台，覆盖对话编排、RAG、工作流 DAG、沙箱命令执行与成本治理；注重自动化测试、文档沉淀与「安全能力默认关闭」的工程纪律。',
+    leadHtml:
+      '大家好，我是软件开发时长四年半的IT练习生<strong>石准</strong>，喜欢AI应用、Agent、全栈、Java后端开发。',
     // 档案速览卡: valueHtml 里的 <br/> 是换行
     quickFacts: [
-      { label: '经验', valueHtml: '4.5 年<br/>Java 后端 · AI 应用' },
+      { label: '经验', valueHtml: '4.5 年<br/>Java 后端开发工程师' },
       { label: '学历', valueHtml: '怀化学院<br/>计算机科学与技术 · 本科' },
       { label: '状态', valueHtml: '在职<br/>深圳某物联网科技公司' },
     ],
@@ -58,7 +62,7 @@ export const RESUME = {
     statement:
       '独立开发者，专注 Java 后端与 AI 应用工程：从架构设计、响应式后端、AI 编排到前端与自动化测试，能独立完成全流程开发，并把每一次设计决策沉淀为可追溯的文档。',
     body:
-      '代表作 dcdr-agent（2026-07 至今持续迭代）：双模式会话、知识库 RAG、工作流 DAG、沙箱执行与成本治理齐全；真实运行截图与演示站均可在线查看，项目里的每一处数字都有仓库扫描口径与测试实测兜底。',
+      '代表作 DrWork（2026-07 至今持续迭代）：双模式会话、知识库 RAG、工作流 DAG、沙箱执行与成本治理齐全；真实运行截图与演示站均可在线查看，项目里的每一处数字都有仓库扫描口径与测试实测兜底。',
     highlights: [
       { icon: 'rocket', color: 'blue', title: '独立交付开源 Agent 平台', text: '从 0 到 V4 持续迭代；双模式会话、RAG、工作流、沙箱执行齐全。' },
       { icon: 'flask', color: 'violet', title: '1201 条自动化测试 0 失败', text: '另有 51 条真实 HTTP 回归用例与前端全量门禁，发布均有实测口径。', delay: 100 },
@@ -100,16 +104,16 @@ export const RESUME = {
 
   // 项目列表(横向切换的标签和页码计数按这个数组自动生成)。
   // links: { label, href, icon, primary?, iconAfter?, title? }; 无 href 的渲染为灰色禁用态。
-  // 作品演示就是这里的跳转链接: 演示站部署到公网后把 href 换成正式地址即可(现在 dcdr 的还是本地 localhost)。
+  // 作品演示就是这里的跳转链接: 演示站部署到公网后把 href 换成正式地址即可(现在 DrWork 的还是本地 localhost)。
   // notes: 项目页底部的两栏说明, tags/linkLabel/linkHref 按需填写。
   projects: [
     {
-      id: 'dcdr',
-      tabLabel: 'dcdr-agent',
-      title: 'dcdr-agent',
-      meta: '多模态 AI 助手工作台 · 个人开源 · 2026-07 至今 · 146 次提交',
+      id: 'drwork',
+      tabLabel: 'DrWork',
+      title: 'DrWork',
+      meta: '一人公司多模态 AI 助手工作台 · 个人开源 · 2026-07 至今 · 146 次提交',
       links: [
-        { label: 'GitHub 仓库', href: 'https://github.com/shi2096684321/dcdr-agent', icon: 'github' },
+        { label: 'GitHub 仓库', href: 'https://github.com/shi-zhun/DrWork', icon: 'github' },
         { label: '项目演示站', href: 'http://localhost:5174', icon: 'arrow-up-right', primary: true, iconAfter: true },
       ],
       notes: [
@@ -122,7 +126,7 @@ export const RESUME = {
           title: '规模与质量',
           text: '520+ Java 类、37 个 REST 控制器、24 个前端页面、53 篇项目文档（数字为仓库实时扫描口径）；1201 条后端测试、51 条真实 HTTP 回归、前端 Lint 与包体积预算门禁。',
           linkLabel: '去仓库看真实代码',
-          linkHref: 'https://github.com/shi2096684321/dcdr-agent',
+          linkHref: 'https://github.com/shi-zhun/DrWork',
         },
       ],
     },
@@ -170,7 +174,7 @@ export const RESUME = {
     },
   ],
 
-  // dcdr-agent 展示窗五个功能面板的文案(面板右侧的模拟界面在 index.html 里, 是纯展示装饰, 基本不用改)。
+  // DrWork 展示窗五个功能面板的文案(面板右侧的模拟界面在 index.html 里, 是纯展示装饰, 基本不用改)。
   showcase: {
     chat: {
       tab: '对话编排',

@@ -18,6 +18,7 @@ uniform vec2 u_res;
 uniform float u_time;
 uniform vec2 u_mouse;
 uniform float u_gain;
+uniform float u_light; // 0 = 深色章节（近黑底 + 蓝紫光），1 = 浅色章节（影棚白 + 极淡暖光）
 
 float hash(vec2 p) {
   return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
@@ -63,19 +64,27 @@ void main() {
   );
   float f = fbm(p + 2.2 * r);
 
-  // 深邃近黑底色，蓝与紫只在高光处微微透出
-  vec3 col = mix(vec3(0.012, 0.012, 0.026), vec3(0.035, 0.045, 0.105), smoothstep(0.0, 0.9, f));
-  col += vec3(0.10, 0.24, 0.62) * pow(max(f - 0.42, 0.0), 2.2) * 1.35;   // 主蓝光
-  col += vec3(0.34, 0.20, 0.58) * pow(max(q.x - 0.48, 0.0), 3.0) * 0.55;  // 紫色边缘晕
-  col += vec3(0.05, 0.30, 0.34) * pow(max(r.y - 0.55, 0.0), 3.0) * 0.34;  // 青色点缀
-
-  // 鼠标引力辉光：光标附近的光流被轻轻吸亮
   float d = distance(uv, m);
-  col += vec3(0.16, 0.28, 0.58) * exp(-d * 4.5) * 0.30;
-
-  // 暗角收边，让画面沉下去
   float vig = smoothstep(1.25, 0.35, distance(v_uv, vec2(0.5, 0.42)));
-  col *= mix(0.55, 1.0, vig);
+
+  // —— 深色章节：近黑底色，蓝与紫只在高光处微微透出 ——
+  vec3 dark = mix(vec3(0.012, 0.012, 0.026), vec3(0.035, 0.045, 0.105), smoothstep(0.0, 0.9, f));
+  dark += vec3(0.10, 0.24, 0.62) * pow(max(f - 0.42, 0.0), 2.2) * 1.35;   // 主蓝光
+  dark += vec3(0.34, 0.20, 0.58) * pow(max(q.x - 0.48, 0.0), 3.0) * 0.55;  // 紫色边缘晕
+  dark += vec3(0.05, 0.30, 0.34) * pow(max(r.y - 0.55, 0.0), 3.0) * 0.34;  // 青色点缀
+  dark += vec3(0.16, 0.28, 0.58) * exp(-d * 4.5) * 0.30;                  // 鼠标引力辉光
+  dark *= mix(0.55, 1.0, vig);
+
+  // —— 浅色章节：影棚白墙面，光只做极缓的明暗流动，不抢人物 ——
+  // 色值对齐人物视频的墙面采样（#d4d2d3 ~ #e6e1dc），换段时人物与背景同色
+  vec3 light = mix(vec3(0.820, 0.818, 0.820), vec3(0.868, 0.864, 0.860), smoothstep(0.0, 0.92, f));
+  light += vec3(0.030, 0.023, 0.011) * smoothstep(0.26, 1.0, v_uv.x);     // 右侧暖补光（视频右上是暖白）
+  light -= vec3(0.016, 0.015, 0.012) * smoothstep(0.42, 0.0, v_uv.x);     // 左侧冷灰墙面
+  light += vec3(0.036, 0.035, 0.033) * pow(max(f - 0.52, 0.0), 1.7);      // 极淡的高光流动
+  light += vec3(0.022, 0.021, 0.019) * exp(-d * 3.2);                     // 光标处的微光
+  light *= mix(0.972, 1.0, vig);
+
+  vec3 col = mix(dark, light, u_light);
 
   col *= u_gain;
   // 抖动消色带
@@ -130,7 +139,10 @@ function createFluid(canvas) {
   const uTime = gl.getUniformLocation(prog, 'u_time');
   const uMouse = gl.getUniformLocation(prog, 'u_mouse');
   const uGain = gl.getUniformLocation(prog, 'u_gain');
+  const uLight = gl.getUniformLocation(prog, 'u_light');
   gl.uniform1f(uGain, parseFloat(canvas.dataset.gain || '1'));
+  const isLight = canvas.dataset.theme === 'light';
+  gl.uniform1f(uLight, isLight ? 1 : 0);
 
   let mouse = [0.5, 0.55];
   let mouseTarget = [0.5, 0.55];

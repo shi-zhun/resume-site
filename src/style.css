@@ -161,19 +161,21 @@ a:hover { text-decoration: underline; }
 .site-header.scrolled { box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 32px rgba(0, 0, 0, 0.35); }
 .header-inner { display: flex; align-items: center; height: 100%; gap: 8px; }
 .brand {
-  display: inline-flex; align-items: center; gap: 8px;
-  color: #f5f5f7; font-size: 15px; font-weight: 600; letter-spacing: 0.01em;
-  margin-right: auto;
+  display: inline-flex; flex-direction: column; align-items: flex-start; gap: 3px;
+  color: #f5f5f7; margin-right: auto; padding: 4px 2px; line-height: 1;
 }
 .brand:hover { text-decoration: none; }
-.brand-mark {
-  width: 26px; height: 26px; border-radius: 50%;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  display: inline-flex; align-items: center; justify-content: center;
-  color: #f5f5f7;
+.brand-name {
+  font-size: 16px; font-weight: 650; letter-spacing: 0.08em;
+  color: #f5f5f7; transition: color 200ms ease;
 }
-.brand-mark .icon { width: 14px; height: 14px; }
+.brand-tag {
+  font-size: 9.5px; font-weight: 600; letter-spacing: 0.18em;
+  color: rgba(245, 245, 247, 0.56); white-space: nowrap;
+  transition: color 200ms ease;
+}
+.brand:hover .brand-name { color: #fff; }
+.brand:hover .brand-tag { color: #6aa9ff; }
 .site-nav { display: flex; gap: 2px; }
 .site-nav a {
   color: rgba(245, 245, 247, 0.82); font-size: 14px; letter-spacing: 0.01em;
@@ -222,36 +224,55 @@ a:hover { text-decoration: underline; }
 .link-chevron:hover .icon { transform: translateX(3px); }
 
 /* ==========================================================================
-   Hero（黑色大片 · WebGL 液态光影）
+   Hero（影棚白 · 液态微光）
+   背景色直接取自人物视频的影棚墙面/地板采样，视频边缘羽化后与页面同色，
+   人物看起来是"站在这张页面上"，而不是卡在一张深色底片里的浅色方块。
    ========================================================================== */
 .hero {
   position: relative; overflow: hidden;
+  /* 与重打光后的人物影棚背景同色：以 #fbfbfd 为底的极淡暖白影棚（左/下极浅冷灰 → 右上微暖白） */
   background:
-    radial-gradient(1000px 560px at 50% -12%, rgba(0, 113, 227, 0.22), transparent 62%),
-    radial-gradient(760px 480px at 88% 108%, rgba(120, 70, 220, 0.16), transparent 60%),
-    #000;
-  color: var(--dark-text-1);
-  padding: calc(var(--nav-h) + 84px) 0 0;
+    radial-gradient(58% 54% at 92% 4%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 64%),
+    linear-gradient(102deg, #f9f8fb 0%, #faf9fc 48%, #fafafc 100%),
+    #faf9fc;
+  color: var(--text-1);
+  padding: calc(var(--nav-h) + 76px) 0 0;
   text-align: center;
 }
 .fluid-canvas {
   position: absolute; inset: -6% 0; width: 100%; height: 112%;
   pointer-events: none;
 }
-.hero-inner { position: relative; z-index: 2; will-change: transform, opacity; }
+/* 底部收进下一节的白：影棚灰渐隐到 #fbfbfd，章节之间没有硬边 */
+.hero::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 108px; z-index: 1;
+  background: linear-gradient(180deg, rgba(251, 251, 253, 0) 0%, rgba(251, 251, 253, 0.72) 58%, #fbfbfd 100%);
+  pointer-events: none;
+}
+/* 左文右人：文字一栏占主导，人物一栏略窄，垂直居中 */
+.hero-inner {
+  position: relative; z-index: 2; will-change: transform, opacity;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.66fr);
+  align-items: center; gap: clamp(26px, 4.6vw, 64px);
+  text-align: left;
+}
+.hero-copy { min-width: 0; }
+.hero-visual { position: relative; display: flex; justify-content: center; }
 .hero-eyebrow {
   display: inline-flex; align-items: center; gap: 8px;
   font-size: 14px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
-  color: var(--link-dark); margin: 0 0 26px;
+  color: var(--link); margin: 0 0 22px;
 }
-.hero-eyebrow .icon { color: var(--link-dark); }
+.hero-eyebrow .icon { color: var(--link); }
+.hero-eyebrow-sep { width: 1px; height: 13px; background: currentColor; opacity: 0.35; }
 .hero h1 {
-  font-size: clamp(48px, 8.6vw, 104px);
-  font-weight: 700; line-height: 1.04; letter-spacing: -0.032em;
-  margin: 0 auto 28px; max-width: 12.5em;
+  font-size: clamp(38px, 4.9vw, 68px);
+  font-weight: 700; line-height: 1.05; letter-spacing: -0.034em;
+  margin: 0 0 24px; max-width: 11em;
+  color: #141416;
 }
 .hero h1 .grad-line {
-  background: linear-gradient(180deg, #ffffff 0%, #b9b9c0 58%, #e6e6ea 100%);
+  background: linear-gradient(178deg, #1d1d1f 0%, #4a4a52 56%, #7c7c86 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .hero h1 .stack-line { display: block; }
@@ -265,86 +286,185 @@ a:hover { text-decoration: underline; }
 @keyframes lineUp { to { transform: translateY(0); } }
 
 .hero-lead {
-  font-size: clamp(17px, 2.2vw, 21px); line-height: 1.55;
-  color: var(--dark-text-2); max-width: 34em; margin: 0 auto 30px;
+  font-size: clamp(16px, 1.3vw, 18.5px); line-height: 1.6;
+  color: #56565d; max-width: 32em; margin: 0 0 26px;
 }
+.hero-lead strong { font-weight: 650; color: #1d1d1f; }
 .contact-chips {
-  display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
-  list-style: none; margin: 0 0 36px; padding: 0;
+  display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 9px;
+  list-style: none; margin: 0 0 30px; padding: 0;
 }
 .contact-chips li {
   display: inline-flex; align-items: center; gap: 8px;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid var(--dark-border);
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(0, 0, 0, 0.08);
   border-radius: 980px; padding: 7px 16px;
-  font-size: 13.5px; color: var(--dark-text-2);
+  font-size: 13.5px; color: #4c4c53;
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
 }
-.contact-chips .icon { color: var(--dark-text-2); }
-.contact-chips a { color: var(--dark-text-1); }
-.contact-chips a:hover { color: #fff; }
+.contact-chips .icon { color: #6e6e73; }
+.contact-chips a { color: #1d1d1f; }
+.contact-chips a:hover { color: #000; }
+/* GitHub / Gitee：整颗胶囊可点，蓝色描边 + 外链箭头，悬停整体反色，和不可点的信息标签明确区分 */
+.contact-chips li.chip-link {
+  padding: 0;
+  background: rgba(0, 102, 204, 0.07);
+  border-color: rgba(0, 102, 204, 0.22);
+  transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+.contact-chips li.chip-link > a {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 7px 11px 7px 14px; border-radius: 980px;
+  color: #0066cc; font-weight: 550;
+}
+.contact-chips li.chip-link .icon { color: #0066cc; transition: color 180ms ease, opacity 180ms ease, transform 180ms ease; }
+.contact-chips li.chip-link .chip-handle { color: #456a99; font-weight: 500; transition: color 180ms ease; }
+.contact-chips li.chip-link .chip-ext { width: 13px; height: 13px; opacity: 0.72; }
+.contact-chips li.chip-link:hover {
+  background: #0066cc; border-color: #0066cc;
+  box-shadow: 0 6px 16px rgba(0, 102, 204, 0.22);
+  transform: translateY(-1px);
+}
+.contact-chips li.chip-link:hover > a,
+.contact-chips li.chip-link:hover .icon,
+.contact-chips li.chip-link:hover .chip-handle { color: #fff; }
+.contact-chips li.chip-link:hover .icon { opacity: 1; }
+.contact-chips li.chip-link > a:hover .chip-ext { transform: translate(1px, -1px); }
+.contact-chips li.chip-link:active { transform: translateY(0); box-shadow: 0 3px 10px rgba(0, 102, 204, 0.18); }
 .chip-copy {
-  background: none; border: 0; font: inherit; color: var(--dark-text-1);
+  background: none; border: 0; font: inherit; color: #1d1d1f;
   padding: 0; display: inline-flex; align-items: center; gap: 6px;
 }
-.chip-copy:hover { color: #fff; text-decoration: underline; }
+.chip-copy:hover { color: #000; text-decoration: underline; }
 
-.hero-actions { display: flex; justify-content: center; align-items: center; gap: 26px; flex-wrap: wrap; margin-bottom: 54px; }
+.hero-actions { display: flex; justify-content: flex-start; align-items: center; gap: 26px; flex-wrap: wrap; margin-bottom: 40px; }
 
-/* 玻璃档案卡（3D 倾斜 + 聚光灯，弹簧物理由 JS 驱动） */
+/* 档案卡（浅色玻璃 + 3D 倾斜 + 聚光灯，弹簧物理由 JS 驱动） */
 .profile-card {
   position: relative; overflow: hidden;
   max-width: 720px; margin: 0 auto;
   display: flex; align-items: center; gap: 26px; text-align: left;
-  background: rgba(255, 255, 255, 0.055);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.66);
+  border: 1px solid rgba(0, 0, 0, 0.07);
   border-radius: var(--radius-card);
   padding: 24px 30px;
-  -webkit-backdrop-filter: saturate(160%) blur(18px);
-  backdrop-filter: saturate(160%) blur(18px);
+  box-shadow: 0 18px 44px rgba(80, 66, 56, 0.10);
+  -webkit-backdrop-filter: saturate(150%) blur(18px);
+  backdrop-filter: saturate(150%) blur(18px);
   transform-style: preserve-3d; will-change: transform;
 }
 .avatar-ring {
-  width: 96px; height: 96px; flex: none; border-radius: 50%;
-  border: 1.5px dashed rgba(255, 255, 255, 0.35);
-  background: rgba(255, 255, 255, 0.05);
+  width: 84px; height: 84px; flex: none; border-radius: 50%;
+  border: 1.5px dashed rgba(0, 0, 0, 0.18);
+  background: rgba(255, 255, 255, 0.7);
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-  color: var(--dark-text-2); font-size: 10.5px; text-align: center; padding: 8px;
+  color: #6e6e73; font-size: 10.5px; text-align: center; padding: 8px;
   transform: translateZ(28px);
 }
-.avatar-ring .icon { width: 26px; height: 26px; color: rgba(255, 255, 255, 0.55); }
+.avatar-ring .icon { width: 26px; height: 26px; color: rgba(0, 0, 0, 0.4); }
 .avatar-ring img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border-style: solid; }
-.quick-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; flex: 1; margin: 0; transform: translateZ(20px); }
+.quick-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; flex: 1; margin: 0; transform: translateZ(20px); }
 .quick-facts dt {
-  font-size: 11.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
-  color: var(--dark-text-3); margin-bottom: 4px;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+  color: #86868b; margin-bottom: 4px;
 }
-.quick-facts dd { margin: 0; font-size: 15px; font-weight: 600; color: #fff; line-height: 1.4; }
+.quick-facts dd { margin: 0; font-size: 13.5px; font-weight: 600; color: #1d1d1f; line-height: 1.42; overflow-wrap: break-word; }
+
+/* 引导人物（Hero 右栏）：招呼视频 → 眼神追踪视频
+   两段视频同角色、同构图（已按人物高度对齐），切换时只有动作在变。
+   舞台去掉圆角/边框/投影，改用 mask 把视频四边羽化掉，让人物的影棚背景
+   直接融进页面背景 —— 视觉上人是"站在页面上"，而不是卡在一个浅色方块里。 */
+.hero-visual { isolation: isolate; }
+.character-dock { position: relative; z-index: 1; width: clamp(232px, 23.5vw, 330px); margin: 0; text-align: center; }
+/* 人物背景晕图：中心 560×996 与视频帧 1:1 对齐（取素材真实影棚背景），四周平滑外扩 170px 后羽化到页面
+   背景，舞台羽化边缘露出的就是视频自己的背景，不存在矩形边界 */
+.character-dock::before {
+  content: ""; position: absolute; z-index: 0;
+  left: 50%; top: 0;
+  width: calc(900 / 560 * 100%);
+  aspect-ratio: 900 / 1336;
+  transform: translate(-50%, -12.725%);
+  background: url('/character/studio-halo.jpg') center / 100% 100% no-repeat;
+  -webkit-mask-image: radial-gradient(closest-side, #000 76%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 76%, transparent 100%);
+  pointer-events: none;
+}
+.character-bubble {
+  position: absolute; top: -48px; left: 50%; transform: translateX(-50%);
+  width: max-content; max-width: 250px; margin: 0; z-index: 3;
+  background: #fff; color: var(--text-1); font-size: 13px; font-weight: 600; line-height: 1.45;
+  padding: 9px 14px; border-radius: 15px;
+  box-shadow: 0 10px 28px rgba(92, 74, 60, 0.18), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+  animation: bubbleFloat 3.2s var(--ease-out) infinite;
+}
+.character-bubble::after {
+  content: ""; position: absolute; left: 50%; bottom: -5px; width: 11px; height: 11px;
+  margin-left: -5.5px; background: #fff; transform: rotate(45deg); border-radius: 2px;
+}
+@keyframes bubbleFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -4px; } }
+
+.character-stage {
+  position: relative; z-index: 1; aspect-ratio: 560 / 996; overflow: hidden; cursor: pointer;
+  background: transparent;
+  /* 纵向羽化：让人物的头顶和脚下的地板淡进页面背景 */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 7%, #000 97.5%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 7%, #000 97.5%, transparent 100%);
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+}
+/* 横向羽化单独一层：两层 mask 相乘，比 mask-composite 在各浏览器上稳 */
+.character-mask {
+  position: absolute; inset: 0;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 14%, #000 87%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 14%, #000 87%, transparent 100%);
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+}
+.character-video {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 50%;
+  opacity: 0; transition: opacity 340ms var(--ease-out); z-index: 1;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+  /* 不再压暗素材：页面与人物共用同一张影棚底图，保持原始背景色完全一致 */
+}
+/* 新的一段压在上面淡入 */
+.character-video.is-active { opacity: 1; z-index: 2; }
+/* 旧的一段垫在下面保持满不透明，等新的一段盖严了再撤 ——
+   两层同时「各降到半透明」会让背景从中间透出来，那才是切换时闪一下的原因 */
+.character-video.is-held { opacity: 1; transition: none; z-index: 1; }
+/* 跨接缝硬切瞬间盖上的旧帧快照，淡出后露出新帧（由 index.js 动态创建） */
+.character-xfade {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 50%;
+  pointer-events: none; z-index: 3; opacity: 0; display: none;
+  backface-visibility: hidden;
+}
 
 .hero-stats {
   position: relative; z-index: 2;
   display: grid; grid-template-columns: repeat(4, 1fr);
-  max-width: 880px; margin: 64px auto 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  max-width: 880px; margin: 56px auto 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.10);
   padding: 30px 0 44px;
 }
 .hero-stats .stat { text-align: center; }
 .hero-stats .stat b {
   display: block; font-size: clamp(30px, 4.4vw, 44px); font-weight: 700;
-  letter-spacing: -0.024em; line-height: 1.1; color: #fff;
+  letter-spacing: -0.024em; line-height: 1.1; color: #1d1d1f;
   font-variant-numeric: tabular-nums;
 }
-.hero-stats .stat span { font-size: 13px; color: var(--dark-text-3); }
+.hero-stats .stat span { font-size: 13px; color: #6e6e73; }
 
 .scroll-cue {
   position: relative; z-index: 2;
   display: flex; flex-direction: column; align-items: center; gap: 8px;
-  font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dark-text-3);
+  font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #86868b;
   padding-bottom: 26px;
 }
 .scroll-cue .cue-line {
   width: 1px; height: 44px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.65), transparent);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.32), transparent);
   transform-origin: top; animation: cueDrop 2.2s var(--ease-out) infinite;
 }
 @keyframes cueDrop {
@@ -356,7 +476,7 @@ a:hover { text-decoration: underline; }
 /* 技术关键词跑马灯（react-bits 同类：无缝循环，悬停暂停） */
 .marquee {
   position: relative; z-index: 2;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
   padding: 18px 0; overflow: hidden;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
@@ -370,7 +490,7 @@ a:hover { text-decoration: underline; }
 .marquee-track span {
   display: inline-flex; align-items: center; gap: 28px; padding-right: 28px;
   font-size: 15px; font-weight: 600; letter-spacing: 0.08em; white-space: nowrap;
-  color: rgba(245, 245, 247, 0.66);
+  color: rgba(29, 29, 31, 0.52);
 }
 .marquee-track i { width: 5px; height: 5px; border-radius: 50%; background: var(--blue); flex: none; }
 
@@ -414,6 +534,7 @@ a:hover { text-decoration: underline; }
    技能 Bento（Apple 标志性的大圆角拼贴网格）
    ========================================================================== */
 .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; }
+#skills .bento { margin-top: 32px; }
 .bento-card {
   position: relative; overflow: hidden;
   display: flex; flex-direction: column;
@@ -764,8 +885,8 @@ a:hover { text-decoration: underline; }
 .contact-inner { position: relative; z-index: 2; }
 .contact-inner .section-lead { margin-left: auto; margin-right: auto; }
 .contact-cards {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
-  max-width: 920px; margin: 46px auto 40px; text-align: left;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;
+  max-width: 1120px; margin: 46px auto 40px; text-align: left;
 }
 .contact-card {
   position: relative; overflow: hidden;
@@ -1028,6 +1149,19 @@ body.cursor-labeled .cursor-tag { opacity: 1; }
   .project-note { grid-template-columns: 1fr; }
   .bento-3 { grid-column: span 6; }
   .bento-2 { grid-column: span 3; }
+  /* Hero 回到单栏：文字居中，人物移到「按钮之后、档案卡之前」，手机上更早看到互动 */
+  .hero-inner {
+    display: flex; flex-direction: column; align-items: center;
+    gap: 40px; text-align: center;
+  }
+  .hero-copy { display: contents; }
+  .hero-visual { order: 2; }
+  .profile-card { order: 3; }
+  .hero h1 { max-width: 12em; margin-inline: auto; }
+  .hero-lead { margin-inline: auto; max-width: min(32em, 100%); }
+  .contact-chips, .hero-actions { justify-content: center; }
+  .contact-cards { grid-template-columns: repeat(2, 1fr); }
+  .hero-visual::before { inset: 0 -8% 4% -8%; }
 }
 @media (max-width: 734px) {
   body { font-size: 16px; }
@@ -1037,6 +1171,7 @@ body.cursor-labeled .cursor-tag { opacity: 1; }
   .bento-3, .bento-2 { grid-column: span 6; }
   .hero-stats { grid-template-columns: repeat(2, 1fr); gap: 24px 10px; }
   .profile-card { flex-direction: column; text-align: center; padding: 26px 22px; }
+  .character-bubble { top: -42px; max-width: 210px; font-size: 12.5px; }
   .quick-facts { width: 100%; }
   .quick-facts dd { font-size: 14px; }
   .segmented { margin-left: -24px; margin-right: -24px; border-radius: 0; border-left: 0; border-right: 0; }
@@ -1076,9 +1211,12 @@ body.cursor-labeled .cursor-tag { opacity: 1; }
   .thanks-eyebrow, .thanks-title, .thanks-desc, .thanks-actions,
   .cert-card, .cert-backdrop { animation: none !important; }
   .thanks-spark { display: none !important; }
+  .character-bubble { animation: none; }
+  .character-switch { display: none; }
   .thanks-close:hover { transform: none; }
   .spot-card::before, .spot-card::after { display: none; }
-  .tags li:hover, .link-chevron:hover .icon { transform: none; }
+  .tags li:hover, .link-chevron:hover .icon,
+  .contact-chips li.chip-link:hover, .contact-chips li.chip-link > a:hover .chip-ext { transform: none; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }
 }
 
@@ -1087,7 +1225,7 @@ body.cursor-labeled .cursor-tag { opacity: 1; }
    ========================================================================== */
 @media print {
   .site-header, .site-footer, .btn, .skip-link, .fluid-canvas, .marquee,
-  .cursor-glow, .cursor-tag, .cursor-ripple, .scroll-cue, .segmented, .hero-actions,
+  .cursor-glow, .cursor-tag, .cursor-ripple, .scroll-cue, .segmented, .hero-actions, .character-dock,
   .thanks-overlay, .cert-overlay, .projects-switcher, .projects-progress,
   .award-action { display: none !important; }
   body { background: #fff; color: #1d1d1f; font-size: 12pt; }
