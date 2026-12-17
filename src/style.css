@@ -294,7 +294,7 @@ a:hover { text-decoration: underline; }
   color: #56565d; max-width: 32em; margin: 0 0 26px;
 }
 .hero-lead strong { font-weight: 650; color: #1d1d1f; }
-/* 信息胶囊分两行：第一行 身份 / 城市 / 电话，第二行 邮箱 / GitHub / Gitee，避免自然换行出现 4+2 的参差 */
+/* 信息胶囊分两行：第一行 城市，第二行 邮箱 / GitHub / Gitee，固定分组避免自然换行参差 */
 .contact-chips {
   display: flex; flex-direction: column; align-items: flex-start; gap: 9px;
   margin: 0 0 30px;
@@ -311,10 +311,6 @@ a:hover { text-decoration: underline; }
   border-radius: 980px; padding: 7px 13px;
   font-size: 13px; color: #4c4c53;
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-}
-.contact-chips li.chip-phone { gap: 6px; }
-.contact-chips .chip-note {
-  font-size: 11.5px; font-weight: 500; color: #7a7a80; letter-spacing: 0.02em;
 }
 .contact-chips .icon { color: #6e6e73; }
 .contact-chips a { color: #1d1d1f; }
@@ -909,8 +905,12 @@ a:hover { text-decoration: underline; }
 .contact-hero .fluid-canvas { height: 120%; inset: -10% 0; }
 .contact-inner { position: relative; z-index: 2; }
 .contact-inner .section-lead { margin-left: auto; margin-right: auto; }
+.contact-note {
+  margin: 16px auto 0; max-width: 36em;
+  font-size: 13px; line-height: 1.65; color: var(--dark-text-3); letter-spacing: 0.01em;
+}
 .contact-cards {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
   max-width: 1120px; margin: 46px auto 40px; text-align: left;
 }
 .contact-card {
@@ -926,14 +926,6 @@ a:hover { text-decoration: underline; }
 .contact-card .value { font-size: 16.5px; font-weight: 600; color: #fff; margin: 0 0 14px; word-break: break-all; line-height: 1.45; }
 .contact-card .value a { color: #fff; }
 .contact-card .value a:hover { color: var(--link-dark); }
-/* 电话卡：号码 + 「微信同号」注释同行单行排布，避免在 4 列窄卡里被 break-all 拆断 */
-.contact-card .value.contact-phone {
-  display: flex; align-items: baseline; flex-wrap: nowrap; gap: 8px;
-  white-space: nowrap; word-break: normal;
-}
-.contact-card .value-note {
-  font-size: 12.5px; font-weight: 500; color: var(--dark-text-2); letter-spacing: 0.02em;
-}
 
 .site-footer {
   background: #000; color: var(--dark-text-3);
@@ -1204,7 +1196,7 @@ body.cursor-labeled .cursor-tag { opacity: 1; }
   .hero-lead { margin-inline: auto; max-width: min(32em, 100%); }
   .contact-chips { align-items: center; }
   .chip-row, .hero-actions { justify-content: center; }
-  .contact-cards { grid-template-columns: repeat(2, 1fr); }
+  .contact-cards { grid-template-columns: repeat(3, 1fr); }
   .hero-visual::before { inset: 0 -8% 4% -8%; }
 }
 @media (max-width: 734px) {
@@ -1281,7 +1273,7 @@ body.cursor-labeled .cursor-tag { opacity: 1; }
   .contact-card .value, .contact-card .value a, .mock .doc-row b { color: #1d1d1f !important; -webkit-text-fill-color: #1d1d1f; }
   .stats-band { border-color: #ccc !important; }
   .stats-band .stat span { color: #444 !important; }
-  .hero-lead, .section-lead, .about-body, .highlight-card p, .bento-card .bento-sub,
+  .hero-lead, .section-lead, .contact-note, .about-body, .highlight-card p, .bento-card .bento-sub,
   .showcase-copy p, .showcase-points li, .timeline p, .timeline ul,
   .contact-card h3, .info-card ul, .project-note p { color: #444 !important; }
   .hero-eyebrow, .eyebrow, .tl-time { color: #0066cc !important; }

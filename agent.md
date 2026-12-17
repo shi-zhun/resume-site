@@ -20,12 +20,13 @@
 | `src/shader.js` | WebGL 液态光影背景 | 只微调颜色/强度，不换实现路线 |
 | `src/character/config.js` | **人物追踪/交互/气泡文案的唯一配置入口**（`LOOK_CONFIG` / `INTERACTION_CONFIG` / `CHARACTER_UI_CONFIG`） | 改方向环、回正、阻尼、气泡文字只改这里；`index.html` 里的 `#character-bubble` 只留空节点，禁止再写一份文案 |
 | `public/avatar.jpg` | 头像照片 | 替换文件即可 |
-| `public/resume.pdf` | 「下载简历 PDF」指向的文件 | **仍是占位文件**，放正式 PDF 覆盖（见第 10 节） |
+| `public/resume.pdf` | 「下载脱敏版 PDF」指向的文件（文案在 `content.js` 的 `labels.downloadShort` / `labels.downloadResume`） | 只放**脱敏版**（不含手机号）；带手机号的正式 PDF 作为邮件/聊天附件单独投递，不进 `public/`。**当前仍是占位文件**（见第 10 节） |
 | `public/certificates/` | 证书图片（`content.js` 里 `honors[].image` 填相对路径） | 见第 7 节证书查看器 |
 
 ## 3. 内容编辑规则（最高优先）
 
 - **改简历内容只改 `src/content.js`**，不要直接改 `index.html` 里的文字（骨架里的文字多为空占位，运行时由数据填充）。包括：个人信息、联系方式、经验数字、技能卡片、项目文案/链接、展示窗五面板文案、工作经历、教育荣誉、感谢弹窗文案。
+- **手机号不进仓库与页面**：对外联系方式只保留 `profile.email` + GitHub / Gitee；`content.js` 不设 `phone` / `phoneNote` 字段，`index.html` 不放电话 chip、电话卡片或 `i-phone` 图标，`style.css` 不保留电话样式。手机号只体现在对外投递的正式简历 PDF 附件里；不要以「临时显示」「点击显示」等理由把手机号加回来（细节见第 10 节与 README 隐私提醒）。
 - 字段名带 `Html` 的（`pointsHtml`、`titleHtml`、`terminalHtml`、`valueHtml`）可写简单 HTML（`<strong>`、`<br/>`）；其余字段一律纯文本，渲染时转义，不要假设能写标签。
 - 加工作经历往 `experience` 加一项；加技能往 `skills.cards` 加一项或给现有卡片 `tags` 加一行。
 - 加项目：`projects` 数组加一项（标签、页码自动生成），并在 `index.html` 复制一份项目 02 的 `.project-slide` 骨架、把 `id` 改为 `project-<该项 id>`，非首个页加 `inert` + `aria-hidden="true"`。骨架内的 `.p-title/.p-meta/.p-links/.p-copy-*/.p-terminal/.p-gates/.p-note` 钩子不要改名。
@@ -83,10 +84,12 @@
 
 ## 10. 已知占位与待办（不要当成已完成）
 
-- `public/resume.pdf` **还是占位文件**：把 Word 简历导出 PDF 后放到 `public/resume.pdf` 覆盖，页面按钮才能真下载。
+- `public/resume.pdf` **还是占位文件**：导出 PDF 后，脱敏版放到 `public/resume.pdf` 覆盖，页面按钮才能真下载；带手机号的正式 PDF 不放这里，作为邮件 / 聊天 / 招聘平台附件单独投递。站内四处下载按钮（导航 / Hero / 联系区 / 感谢弹窗）统一走 `labels.downloadShort`（「脱敏版简历」）与 `labels.downloadResume`（「下载脱敏版 PDF」），不要改回「下载简历」造成完整版误导。
 - DrWork「项目演示站」链接指向 `localhost:5174`，部署后改 `content.js` 对应 `links` 的 `href`。公司内部项目（物联网平台）无公开演示，保持「内部项目 · 代码不公开」禁用态 + 产品站链接，不要伪造演示链接。
 - 证书图片尚未放入，`honors[].image` 都为空，查看器显示详情占位（对外文案是「证书图片整理中，稍后补充」，不要把操作说明写进访客可见文案）。
-- 手机号与邮箱已按正式简历公开在页面上；**不要**再往仓库里加身份证号等敏感信息。简历 PDF 若含敏感信息，不要提交进公开仓库。
+- **手机号不公开**：页面与仓库里都不存放手机号（`src/content.js` 无 `phone` 字段、`index.html` 无电话条目/图标），对外联系方式只有邮箱、GitHub、Gitee；联系区下载按钮下方保留 `contactNote` 小字提示「电话与微信不在页面公开，会在回复的简历附件中提供（站内下载为脱敏版）」，不要删掉或改写成带号码的文案；**不要**把手机号加回 `content.js`、`index.html` 或 `public/` 下任何文件（截图、文档也不要有）。
+- 邮箱已公开；身份证号等更敏感信息一律不进仓库。**手机号可以且应当体现在正式简历 PDF 里**，以邮件附件 / 聊天附件 / 招聘平台附件单独投递；但带手机号的 PDF 不要提交进公开仓库的 `public/`（会随站点公网可下载），`public/resume.pdf` 只放脱敏版或保持占位。脱敏版必须真正删除号码文本（不是遮盖图层）并清理 PDF 元数据；站内下载是公开 URL，邮件附件是定向发送，两者不要混用。
+- git 历史旧提交里仍留有手机号，只删当前文件不够：推送到公开托管前先重写历史清掉该号码（或从干净状态重建仓库），详见 README「隐私提醒」。
 
 ## 11. 改动顺序与验证清单
 

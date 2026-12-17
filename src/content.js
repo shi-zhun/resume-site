@@ -10,7 +10,7 @@
 //   顶部切换标签会自动生成。
 // - 字段名带 Html 的可以用简单 HTML(如 <strong>、<br/>); 其余字段按纯文本写入。
 // - 头像照片在 public/avatar.jpg(换文件即可, 路径在 profile.avatar)。
-// - 下载按钮指向的 PDF 在 public/resume.pdf(把正式简历 PDF 放这里覆盖)。
+// - 下载按钮指向的 PDF 在 public/resume.pdf(只放脱敏版, 不含手机号; 带手机号的正式版只作邮件附件)。
 // ==========================================================================
 
 export const RESUME = {
@@ -23,9 +23,8 @@ export const RESUME = {
     metaDescription:
       '石准的个人简历官网 —— AI Agent 开发 / AI 应用开发 / 全栈开发 / Java 后端开发，4.5 年经验。独立设计、开发并维护开源项目 DrWork（一人公司多模态 AI 助手工作台）：520+ Java 类、1234+ 条自动化测试；现就职于深圳某物联网科技公司，负责物联网设备管理平台后端。',
     city: '深圳',
+    // 手机号不进入仓库与页面：对外联系方式只保留邮箱与 GitHub / Gitee（见 README 隐私提醒）
     email: 'shi_zhun@foxmail.com',
-    phone: '***',
-    phoneNote: '微信同号',
     github: 'https://github.com/shi-zhun',
     githubText: 'github.com/shi-zhun',
     githubHandle: '@shi-zhun',
@@ -37,8 +36,8 @@ export const RESUME = {
   },
 
   labels: {
-    downloadShort: '下载简历',
-    downloadResume: '下载简历 PDF',
+    downloadShort: '脱敏版简历',
+    downloadResume: '下载脱敏版 PDF',
     thanksClose: '知道了，谢谢',
   },
 
@@ -273,11 +272,12 @@ export const RESUME = {
     ],
   },
 
-  contactLead: '如果您的团队正在找 AI Agent 开发、AI 应用开发、全栈开发或 Java 后端开发方向的伙伴，欢迎通过邮箱或电话联系我；想先看看代码和项目，也可以直接去我的 GitHub。',
+  contactLead: '如果您的团队正在找 AI Agent 开发、AI 应用开发、全栈开发或 Java 后端开发方向的伙伴，欢迎通过邮箱联系我；想先看看代码和项目，也可以直接去我的 GitHub。',
+  contactNote: '电话与微信不在页面公开，会在回复的简历附件中提供（站内下载为脱敏版）。',
 
   thanks: {
     eyebrow: 'Thank you for reading',
     title: '谢谢您读到这里。',
-    desc: '我知道您每天要看很多简历，时间很宝贵。愿意在这页多停留几分钟，对我来说已经是很好的鼓励。这里写的每个项目、每个数字，都是我真真切切做过的事。如果您手上有合适的机会，或者只是想聊聊技术，都欢迎直接发邮件、加我微信，我看到了都会认真回，谢谢！',
+    desc: '我知道您每天要看很多简历，时间很宝贵。愿意在这页多停留几分钟，对我来说已经是很好的鼓励。这里写的每个项目、每个数字，都是我真真切切做过的事。如果您手上有合适的机会，或者只是想聊聊技术，都欢迎直接发邮件，我看到了都会认真回，谢谢！',
   },
 };
