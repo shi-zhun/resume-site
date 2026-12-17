@@ -17,14 +17,15 @@ export const RESUME = {
   profile: {
     name: '石准',
     brandTag: 'JAVA · AI',
-    role: 'Agent应用开发 / AI 应用开发 / 全栈开发 / Java 后端开发',
+    role: 'Java 后端开发 / AI 应用开发（开源项目实践） / 全栈开发',
+    title: 'Java 后端 / AI 应用开发',
     intentLabel: '求职意向',
     metaDescription:
-      '石准的个人简历官网 —— Agent应用开发 / AI 应用开发 / 全栈开发 / Java 后端开发，4.5 年经验。独立设计、开发并维护开源项目 DrWork（一人公司多模态 AI 助手工作台）：520+ Java 类、1201 条自动化测试；现就职于深圳某物联网科技公司，负责物联网设备管理平台后端。',
+      '石准的个人简历官网 —— Java 后端开发 / AI 应用开发（开源项目实践）/ 全栈开发，4.5 年经验。独立设计、开发并维护开源项目 DrWork（一人公司多模态 AI 助手工作台）：520+ Java 类、1234+ 条自动化测试；现就职于深圳某物联网科技公司，负责物联网设备管理平台后端。',
     city: '深圳',
     email: 'shi_zhun@foxmail.com',
     phone: '***',
-    phoneNote: '***（微信同号）',
+    phoneNote: '微信同号',
     github: 'https://github.com/shi-zhun',
     githubText: 'github.com/shi-zhun',
     githubHandle: '@shi-zhun',
@@ -46,32 +47,31 @@ export const RESUME = {
       '大家好，我是软件开发时长四年半的IT练习生<strong>石准</strong>，喜欢AI应用、Agent、全栈、Java后端开发。',
     // 档案速览卡: valueHtml 里的 <br/> 是换行
     quickFacts: [
-      { label: '经验', valueHtml: '4.5 年<br/>Java 后端开发工程师' },
+      { label: '经验', valueHtml: '4.5 年<br/>Java 开发工程师' },
       { label: '学历', valueHtml: '怀化学院<br/>计算机科学与技术 · 本科' },
       { label: '状态', valueHtml: '在职<br/>深圳某物联网科技公司' },
     ],
     stats: [
-      { value: 146, suffix: '', label: '独立提交 · 持续迭代中' },
-      { value: 1201, suffix: '', label: '后端自动化测试 · 0 失败' },
+      { value: 294, suffix: '+', label: '独立提交 · 持续迭代中' },
+      { value: 1234, suffix: '+', label: '后端自动化测试 · 单元与装配' },
       { value: 520, suffix: '+', label: 'Java 类 · 真实代码规模' },
-      { value: 37, suffix: '', label: 'REST 控制器 · 24 个前端页面' },
+      { value: 37, suffix: '+', label: 'REST 控制器 · 24+ 个前端页面' },
     ],
   },
 
   about: {
     statement:
-      '独立开发者，专注 Java 后端与 AI 应用工程：从架构设计、响应式后端、AI 编排到前端与自动化测试，能独立完成全流程开发，并把每一次设计决策沉淀为可追溯的文档。',
+      '做一个扎实的行动派',
     body:
-      '代表作 DrWork（2026-07 至今持续迭代）：双模式会话、知识库 RAG、工作流 DAG、沙箱执行与成本治理齐全；真实运行截图与演示站均可在线查看，项目里的每一处数字都有仓库扫描口径与测试实测兜底。',
+      '在创作时，定好大致方向，先行动起来，避免空想：先搭起能跑通的主干，再在真实反馈里一轮轮校准细节。\n\n接手明确的工作时，先把目标和边界对齐再推进，进展主动同步，答应的事有回音、经手的事有闭环；遇到问题不只治标，先挖根因，再顺着同一个成因排查别处会不会也踩坑，最后固化成规则、测试或文档。日常把 AI 当作结对搭档：写代码、查资料、做初稿都让它上，但验证、判断和最终取舍始终自己来——让 AI 提效，而不是替自己思考。',
     highlights: [
-      { icon: 'rocket', color: 'blue', title: '独立交付开源 Agent 平台', text: '从 0 到 V4 持续迭代；双模式会话、RAG、工作流、沙箱执行齐全。' },
-      { icon: 'flask', color: 'violet', title: '1201 条自动化测试 0 失败', text: '另有 51 条真实 HTTP 回归用例与前端全量门禁，发布均有实测口径。', delay: 100 },
-      { icon: 'shield-check', color: 'green', title: '安全默认关闭的设计纪律', text: '命令执行七道闸 + 逐条审批、沙箱零特权、密钥缺失拒绝启动。', delay: 200 },
+      { icon: 'rocket', color: 'blue', title: '做事自驱，主动推进', text: '不用别人催，也不等不靠，主动推进，有始有终。' },
+      { icon: 'workflow', color: 'violet', title: '事事有回音，件件有闭环', text: '先对齐目标再动手，进展主动同步；经手的问题查到底，做完写复盘。', delay: 100 },
+      { icon: 'flask', color: 'green', title: '治标，更要治本', text: '遇到问题先挖根因，再顺着同一成因排查别处会不会也踩坑。', delay: 200 },
     ],
   },
 
   skills: {
-    lead: 'Java 后端与响应式、AI 应用工程、中间件与存储、工程化质量 —— 四条线都在真实项目里用过。',
     // span: bento-3(大卡, 一行两张) / bento-2(小卡, 一行三张); decor: code=代码片段装饰, chat=对话气泡装饰, 不填=无
     cards: [
       {
@@ -87,17 +87,17 @@ export const RESUME = {
       {
         span: 'bento-2', tilt: 6, icon: 'database', color: 'orange',
         title: '中间件与存储', subtitle: '设备接入 · 缓存检索 · 时序数据',
-        tags: ['Redis（Lua / 限流 / 租约锁）', 'PostgreSQL + pgvector', 'Elasticsearch', 'Kafka', 'EMQX / MQTT', 'TDengine'],
+        tags: ['Redis', 'Lua / 限流 / 租约锁', 'PostgreSQL', 'pgvector', 'Elasticsearch', 'Kafka', 'EMQX / MQTT', 'TDengine'],
       },
       {
         span: 'bento-2', tilt: 6, icon: 'flask', color: 'green', delay: 100,
         title: '工程化与质量', subtitle: '测试先行 · 全链路可观测',
-        tags: ['JUnit 5 / Mockito / Testcontainers', '接口回归测试', 'Micrometer Tracing / Zipkin', 'Prometheus + Actuator', 'Linux / Shell', 'Docker Compose'],
+        tags: ['JUnit 5 / Mockito', 'Testcontainers', '接口回归测试', 'Micrometer', 'Zipkin', 'Prometheus', 'Linux / Shell', 'Docker Compose'],
       },
       {
         span: 'bento-2', tilt: 6, icon: 'wrench', color: 'teal', delay: 200,
         title: '工具与协作', subtitle: 'Git 工作流 · AI 协作 · 文档沉淀',
-        tags: ['Git（GitHub / Gitee）', 'Maven / Postman', 'AI 编程代理常态使用', '需求 / 设计 / 复盘文档'],
+        tags: ['Git 工作流', 'GitHub / Gitee', 'Maven / Postman', 'AI 编程代理', '需求 / 设计 / 复盘', '文档沉淀'],
       },
     ],
   },
@@ -111,20 +111,21 @@ export const RESUME = {
       id: 'drwork',
       tabLabel: 'DrWork',
       title: 'DrWork',
-      meta: '一人公司多模态 AI 助手工作台 · 个人开源 · 2026-07 至今 · 146 次提交',
+      meta: '一人公司多模态 AI 助手工作台 · 个人开源 · 2026-07 至今 · 294+ 次提交',
       links: [
         { label: 'GitHub 仓库', href: 'https://github.com/shi-zhun/DrWork', icon: 'github' },
+        { label: 'Gitee 仓库', href: 'https://gitee.com/shi-zhun/DrWork', icon: 'gitee' },
         { label: '项目演示站', href: 'http://localhost:5174', icon: 'arrow-up-right', primary: true, iconAfter: true },
       ],
       notes: [
         {
-          title: '代表攻坚：疑难问题定位',
-          text: '「白名单导致自定义模型列表为空」「pgvector 维度与 embedding 模型不匹配」「Boot 3.3 Zipkin 键名静默失效」等疑难问题，均留有版本化复盘文档 —— 定位过程可追溯，结论可复用。',
-          tags: ['Java 17', 'Spring Boot / WebFlux', 'LangChain4j', 'PostgreSQL + pgvector', 'Vue 3', 'Docker'],
+          title: '代表攻坚：核心功能问题解决',
+          text: '围绕 Agent 模式的核心难题做系统性设计：Token 消耗可控——上下文占用可视化与摘要压缩、分模式轮次预算 + 单会话 token 上限、按会话 / 模型 / 任务记账与超限熔断；安全边界——工具按模式三态注入、命令执行七道闸 + 逐条审批、沙箱零特权执行，能力默认关闭；工作循环有始有终——轮次预算到顶明确收尾、任务清单落库、审批挂起可续跑；产物交付闭环——present_files 显式声明、产物面板与导出。',
+          tags: ['Java 17', 'Spring Boot / WebFlux', 'LangChain4j', 'PostgreSQL + pgvector', 'SSE 流式输出', 'Docker'],
         },
         {
           title: '规模与质量',
-          text: '520+ Java 类、37 个 REST 控制器、24 个前端页面、53 篇项目文档（数字为仓库实时扫描口径）；1201 条后端测试、51 条真实 HTTP 回归、前端 Lint 与包体积预算门禁。',
+          text: '520+ Java 类、37+ 个 REST 控制器、24+ 个前端页面、54+ 篇项目文档（数字为仓库实时扫描口径）；1234+ 条后端测试、58+ 条真实 HTTP 回归、前端 Lint 与包体积预算门禁。',
           linkLabel: '去仓库看真实代码',
           linkHref: 'https://github.com/shi-zhun/DrWork',
         },
@@ -141,10 +142,11 @@ export const RESUME = {
       ],
       copy: {
         titleHtml: '设备在天涯海角，<br/>云端照样管得住。',
-        desc: '面向全系列物联网通讯产品的统一设备管理平台，覆盖设备接入、状态监控、远程运维、故障告警与报表统计；基于 WebFlux + Reactor + R2DBC 响应式架构支撑海量设备长连接与高频时序写入。主导远程控制、运营商物联网卡管理、数据采集核心模块从设计到上线。',
+        desc: '基于 JetLinks Cloud 物联网平台二次开发的统一设备管理平台，面向全系列物联网通讯产品，覆盖设备接入、状态监控、远程运维、故障告警与报表统计；基于 WebFlux + Reactor + R2DBC 响应式架构支撑海量设备长连接与高频时序写入。主导远程控制、运营商物联网卡管理、套餐订购与数据采集核心模块从设计到上线。',
         pointsHtml: [
           '<strong>远程控制通道：</strong>WebSSH + N2N 虚拟二层网络，设备无公网 IP 也能被云端访问，替代现场运维上门。',
           '<strong>运营商卡管理：</strong>适配器模式可插拔实现，卡同步、套餐查询、停复机续费与卡设备绑定一站完成。',
+          '<strong>套餐订购与支付：</strong>套餐配额建模 + 业务解耦的通用支付组件（支付单 / 业务快照 / 履约处理器），统一渠道适配层接入微信支付 APIv3（Native / JSAPI）、支付宝、云闪付，回调验签解密 + CAS 状态机幂等，定时任务兜底关单补单与履约重试。',
           '<strong>数据配额防超卖：</strong>Redis Lua 原子「判满 + 入队」+ Caffeine 多级缓存，采集链路不再直查数据库。',
         ],
       },
@@ -157,18 +159,23 @@ export const RESUME = {
       ],
       gatesHtml: [
         '<b>三网卡抽象</b> · 移动 / 联通 / 电信适配器可插拔',
+        '<b>套餐订购</b> · 下单 → 微信支付 APIv3 支付回调 → 配额生效',
         '<b>配额校验</b> · 新增点位与消息落库两个强制点',
         '<b>同步减压</b> · 定时同步 + 本地缓存 / ES 检索',
       ],
       notes: [
         {
           title: '代表攻坚：ES 索引爆炸致服务假死',
-          text: '核心服务线程大面积阻塞、接口超时，清空积压后当日复发。以 arthas thread -b 定位到 45 个业务线程排队等同一把写锁——单节点承载 997 个分片、缓冲文件积压 1.2G。处置：删除历史索引、队列设上限、接入 ILM 自动清理、长期数据下沉时序库，至今未复发。',
+          text: '现象：核心服务线程大面积阻塞、接口超时，清空积压后当日复发。\n定位：以 arthas thread -b 定位到 45 个业务线程排队等同一把写锁——单节点承载 997 个分片、缓冲文件积压 1.2G。\n处置：删除历史索引、队列设上限、接入 ILM 自动清理、长期数据下沉时序库，至今未复发。',
+        },
+        {
+          title: '代表攻坚：缓存一致性缺陷导致越权',
+          text: '现象：全链路日志没有任何报错，但用户账号出现越权。\n定位：先从用户操作日志确认操作链路闭环，再顺着日志链路定位到代码执行过程。\n根因：创建未配置权限的角色并绑定用户时会生成「用户与权限快照」，重新设置角色权限时未清理该快照，导致数据权限未配置、逻辑按全量放行，用户可见全部数据。\n处置：授权变更与角色绑定时统一触发用户与权限快照缓存清理。',
         },
         {
           title: '技术栈',
           text: '全链路「设备上行 → 事件总线 → 解析组装 → 配额校验 → 落库」，敏感信息加密、接口限流与失败重试。',
-          tags: ['Spring Boot + Spring Cloud', 'WebFlux + Reactor', 'R2DBC', 'Elasticsearch', 'Redis', 'Kafka', 'EMQX / MQTT', 'PostgreSQL'],
+          tags: ['JetLinks Cloud', 'Spring Cloud', 'WebFlux · Reactor', 'Netty · R2DBC', 'PostgreSQL', 'Elasticsearch', 'Redis · Kafka', 'EMQX / MQTT', 'TDengine', 'N2N · WebSSH'],
         },
       ],
     },
@@ -227,16 +234,17 @@ export const RESUME = {
     {
       time: '2025.03 — 至今',
       title: '深圳某物联网科技公司 · Java 开发工程师',
-      summary: '自研物联网设备管理平台后端研发（20-99 人 · 深圳），覆盖设备接入、数据处理、远程运维与物联卡管理。',
+      summary: '基于 JetLinks Cloud 二次开发的物联网设备管理平台后端研发（深圳），覆盖设备接入、数据处理、远程运维与物联卡管理。',
       bullets: [
-        '主导远程控制（WebSSH + N2N 虚拟网络）、运营商物联网卡管理、数据采集核心模块从设计到上线',
-        '定位并处置 ES 分片爆炸致服务假死的生产事故（单节点 997 分片、缓冲积压 1.2G），至今未复发',
+        '主导远程控制（WebSSH + N2N 虚拟网络）、运营商物联网卡管理、套餐订购、数据采集核心模块从设计到上线',
+        '设计并实现业务解耦的通用支付组件，以统一渠道适配层封装微信支付、支付宝、云闪付，支撑数采套餐在线订购 / 续费与物联卡套餐充值',
+        '独立负责官网、公众号等一些小项目'
       ],
     },
     {
       time: '2022.06 — 2025.03',
       title: '北京智奇科技有限公司 · Java 开发工程师',
-      summary: '智能健身行业 SaaS 平台后端（100-499 人 · 长沙），服务门店运营与会员全链路业务。',
+      summary: '智能健身行业 SaaS 平台后端（长沙），服务门店运营与会员全链路业务。',
       bullets: [
         '覆盖会员、卡券、储值订单、课程预约、商城与场馆运营、在线微信 / 支付宝支付',
         '配套会员微信小程序与门店智能设备接入',
@@ -245,7 +253,7 @@ export const RESUME = {
     {
       time: '2021.07 — 2022.03',
       title: '深圳市赢时胜信息技术股份有限公司 · Java 开发实习生',
-      summary: '银行估值系统与报表开发（1000-9999 人 · 长沙）。',
+      summary: '银行估值系统与报表开发（长沙）。',
       bullets: ['完成估值取数与报表导出，熟悉净值计算、份额对账等金融业务场景'],
     },
   ],
@@ -265,11 +273,11 @@ export const RESUME = {
     ],
   },
 
-  contactLead: '对 Java 后端 / AI 应用方向岗位感兴趣，欢迎通过邮箱或 GitHub 联系我。',
+  contactLead: '如果您的团队正在找 Java 后端 / AI 应用方向的开发，欢迎通过邮箱或电话联系我；想先看看代码和项目，也可以直接去我的 GitHub。',
 
   thanks: {
     eyebrow: 'Thank you for reading',
-    title: '感谢您读到这里。',
-    desc: '感谢您抽出时间，认真看完这份简历。若您对 Java 后端 / AI 应用方向感兴趣，欢迎随时通过邮箱或 GitHub 联系我，我会尽快回复 —— 期待与您进一步沟通。',
+    title: '谢谢您读到这里。',
+    desc: '我知道您每天要看很多简历，时间很宝贵。愿意在这页多停留几分钟，对我来说已经是很好的鼓励。这里写的每个项目、每个数字，都是我真真切切做过的事。如果您手上有合适的机会，或者只是想聊聊技术，都欢迎直接发邮件、加我微信，我看到了都会认真回，谢谢！',
   },
 };

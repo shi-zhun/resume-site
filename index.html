@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="个人简历官网 —— Java 后端 / AI 应用开发。独立设计、开发并维护开源项目 DrWork（一人公司多模态 AI 助手工作台）：520+ Java 类、1201 条自动化测试。" />
+    <meta name="description" content="个人简历官网 —— Java 后端 / AI 应用开发。独立设计、开发并维护开源项目 DrWork（一人公司多模态 AI 助手工作台）：520+ Java 类、1234+ 条自动化测试。" />
     <meta name="color-scheme" content="light dark" />
     <title>石准 · Java 后端 / AI 应用开发</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
@@ -35,6 +35,7 @@
         <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
         <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
         <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></symbol>
+        <symbol id="i-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.794a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></symbol>
         <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 4H6v7a6 6 0 0 0 12 0V4Z"/></symbol>
         <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
         <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
@@ -70,10 +71,10 @@
           <span class="brand-tag" data-bind="profile.brandTag"></span>
         </a>
         <nav class="site-nav" aria-label="站内导航">
-          <a href="#about">关于我</a>
-          <a href="#skills">核心技能</a>
           <a href="#projects">项目经历</a>
           <a href="#experience">工作经历</a>
+          <a href="#skills">核心技能</a>
+          <a href="#about">关于我</a>
           <a href="#education">教育背景</a>
           <a href="#contact">联系我</a>
         </nav>
@@ -99,42 +100,46 @@
               <span class="line-mask"><span class="line-inner grad-line">IT练习生</span></span>
             </h1>
             <p class="hero-lead" data-bind-html="hero.leadHtml"></p>
-            <ul class="contact-chips" aria-label="联系方式">
-              <li><svg class="icon icon-sm"><use href="#i-map-pin"/></svg><span data-bind="profile.city"></span></li>
-              <li>
-                <svg class="icon icon-sm"><use href="#i-mail"/></svg>
-                <button type="button" class="chip-copy" id="copy-email" data-email="shi_zhun@foxmail.com" title="点击复制邮箱">
-                  <span class="btn-label" data-bind="profile.email"></span>
-                </button>
-              </li>
-              <li><svg class="icon icon-sm"><use href="#i-phone"/></svg><span data-bind="profile.phone"></span></li>
-              <li class="chip-link">
-                <a href="https://github.com/shi-zhun" target="_blank" rel="noopener" data-github-link title="在新窗口打开 GitHub 主页">
-                  <svg class="icon icon-sm" aria-hidden="true"><use href="#i-github"/></svg>
-                  <span>GitHub <span class="chip-handle" data-bind="profile.githubHandle"></span></span>
-                  <svg class="icon chip-ext" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
-                </a>
-              </li>
-              <li class="chip-link">
-                <a href="https://gitee.com/shi-zhun" target="_blank" rel="noopener" data-gitee-link title="在新窗口打开 Gitee 主页">
-                  <svg class="icon icon-sm" aria-hidden="true"><use href="#i-gitee"/></svg>
-                  <span>Gitee <span class="chip-handle" data-bind="profile.giteeHandle"></span></span>
-                  <svg class="icon chip-ext" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
-                </a>
-              </li>
-            </ul>
-            <div class="hero-actions">
-              <a class="btn btn-primary btn-lg magnetic" href="resume.pdf" download>
-                <svg class="icon"><use href="#i-download"/></svg><span class="btn-label" data-bind="labels.downloadResume"></span>
-              </a>
-              <a class="link-chevron magnetic" href="#projects">看我的项目<svg class="icon"><use href="#i-chevron-right"/></svg></a>
-            </div>
-
             <div class="profile-card tilt spot-card spot-dark reveal" data-tilt="5" aria-label="个人档案速览">
               <div class="avatar-ring">
                 <img id="avatar-img" src="avatar.jpg" alt="石准个人照片" style="object-position:center 22%" />
               </div>
               <dl class="quick-facts" id="quick-facts"></dl>
+            </div>
+
+            <div class="contact-chips" aria-label="个人信息与联系方式">
+              <ul class="chip-row">
+                <li><svg class="icon icon-sm"><use href="#i-map-pin"/></svg><span data-bind="profile.city"></span></li>
+                <li class="chip-phone"><svg class="icon icon-sm"><use href="#i-phone"/></svg><span data-bind="profile.phone"></span><span class="chip-note" data-bind="profile.phoneNote"></span></li>
+              </ul>
+              <ul class="chip-row">
+                <li>
+                  <svg class="icon icon-sm"><use href="#i-mail"/></svg>
+                  <button type="button" class="chip-copy" id="copy-email" data-email="shi_zhun@foxmail.com" title="点击复制邮箱">
+                    <span class="btn-label" data-bind="profile.email"></span>
+                  </button>
+                </li>
+                <li class="chip-link">
+                  <a href="https://github.com/shi-zhun" target="_blank" rel="noopener" data-github-link title="在新窗口打开 GitHub 主页">
+                    <svg class="icon icon-sm" aria-hidden="true"><use href="#i-github"/></svg>
+                    <span>GitHub <span class="chip-handle" data-bind="profile.githubHandle"></span></span>
+                    <svg class="icon chip-ext" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+                  </a>
+                </li>
+                <li class="chip-link">
+                  <a href="https://gitee.com/shi-zhun" target="_blank" rel="noopener" data-gitee-link title="在新窗口打开 Gitee 主页">
+                    <svg class="icon icon-sm" aria-hidden="true"><use href="#i-gitee"/></svg>
+                    <span>Gitee <span class="chip-handle" data-bind="profile.giteeHandle"></span></span>
+                    <svg class="icon chip-ext" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+                  </a>
+                </li>
+              </ul>
+            </div>
+            <div class="hero-actions">
+              <a class="btn btn-primary btn-lg magnetic" href="resume.pdf" download>
+                <svg class="icon"><use href="#i-download"/></svg><span class="btn-label" data-bind="labels.downloadResume"></span>
+              </a>
+              <a class="link-chevron magnetic" href="#projects">看我的项目<svg class="icon"><use href="#i-chevron-right"/></svg></a>
             </div>
           </div>
 
@@ -155,39 +160,7 @@
           </div>
         </div>
 
-        <div class="container">
-          <div class="hero-stats" id="hero-stats" aria-label="代表作关键数字"></div>
-        </div>
-
         <div class="scroll-cue" aria-hidden="true"><span>向下探索</span><span class="cue-line"></span></div>
-
-        <div class="marquee" aria-hidden="true">
-          <div class="marquee-track">
-            <span>Spring Boot / WebFlux<i></i>LangChain4j<i></i>RAG 混合检索<i></i>Agent 编排<i></i>PostgreSQL + pgvector<i></i>SSE 流式输出<i></i>工作流 DAG<i></i>沙箱执行<i></i>MCP 工具接入<i></i>成本治理<i></i></span>
-            <span>Spring Boot / WebFlux<i></i>LangChain4j<i></i>RAG 混合检索<i></i>Agent 编排<i></i>PostgreSQL + pgvector<i></i>SSE 流式输出<i></i>工作流 DAG<i></i>沙箱执行<i></i>MCP 工具接入<i></i>成本治理<i></i></span>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============ 关于我（亮白 · 滚动点亮） ============ -->
-      <section id="about" class="section">
-        <div class="container">
-          <p class="eyebrow reveal">关于我 · About</p>
-          <h2 class="display reveal">独立交付，<br/><em>全程负责到底。</em></h2>
-          <p class="scrub-text" id="about-statement" data-bind="about.statement"></p>
-          <p class="about-body reveal" data-bind="about.body"></p>
-          <div class="highlight-grid" id="highlights-grid"></div>
-        </div>
-      </section>
-
-      <!-- ============ 核心技能（Apple Bento） ============ -->
-      <section id="skills" class="section section-gray">
-        <div class="container">
-          <p class="eyebrow reveal">核心技能 · Capabilities</p>
-          <p class="section-lead reveal" data-bind="skills.lead"></p>
-
-          <div class="bento" id="skills-bento"></div>
-        </div>
       </section>
 
       <!-- ============ 项目经历（黑色大片 · 可交互展示窗） ============ -->
@@ -251,7 +224,7 @@
                 <p class="rise rise-1" data-bind="showcase.chat.desc"></p>
                 <ul class="showcase-points" id="panel-chat-points"></ul>
               </div>
-              <div class="mock tilt spot-card spot-dark rise rise-1" data-tilt="4" data-cursor="可拖动视角">
+              <div class="mock tilt spot-card spot-dark rise rise-1" data-tilt="4">
                 <div class="mock-bar"><i></i><i></i><i></i><span class="mock-title">DrWork · 对话空间</span></div>
                 <div class="chat">
                   <div class="bubble user">查一下上周的部署记录，顺便看看有没有异常</div>
@@ -271,7 +244,7 @@
                 <p class="rise rise-1" data-bind="showcase.rag.desc"></p>
                 <ul class="showcase-points" id="panel-rag-points"></ul>
               </div>
-              <div class="mock tilt spot-card spot-dark rise rise-1" data-tilt="4" data-cursor="可拖动视角">
+              <div class="mock tilt spot-card spot-dark rise rise-1" data-tilt="4">
                 <div class="mock-bar"><i></i><i></i><i></i><span class="mock-title">DrWork · 知识库 / 混合检索</span></div>
                 <div class="doc-row">
                   <svg class="icon"><use href="#i-file-text"/></svg>
@@ -298,7 +271,7 @@
                 <p class="rise rise-1" data-bind="showcase.flow.desc"></p>
                 <ul class="showcase-points" id="panel-flow-points"></ul>
               </div>
-              <div class="mock tilt spot-card spot-dark rise rise-1" data-tilt="4" data-cursor="可拖动视角">
+              <div class="mock tilt spot-card spot-dark rise rise-1" data-tilt="4">
                 <div class="mock-bar"><i></i><i></i><i></i><span class="mock-title">DrWork · 工作流 DAG</span></div>
                 <div class="dag">
                   <div class="dag-node done"><svg class="icon"><use href="#i-database"/></svg><b>检索</b><small>0.84s</small></div>
@@ -325,7 +298,7 @@
                 <p class="rise rise-1" data-bind="showcase.sandbox.desc"></p>
                 <ul class="showcase-points" id="panel-sandbox-points"></ul>
               </div>
-              <div class="mock tilt spot-card spot-dark rise rise-1" data-tilt="4" data-cursor="可拖动视角">
+              <div class="mock tilt spot-card spot-dark rise rise-1" data-tilt="4">
                 <div class="mock-bar"><i></i><i></i><i></i><span class="mock-title">DrWork · 沙箱 / 执行闸门</span></div>
                 <div class="terminal">
                   <div><span class="cmd">$ sandbox exec -- ls /workspace/reports</span></div>
@@ -347,7 +320,7 @@
                 <p class="rise rise-1" data-bind="showcase.cost.desc"></p>
                 <ul class="showcase-points" id="panel-cost-points"></ul>
               </div>
-              <div class="mock tilt spot-card spot-dark rise rise-1" data-tilt="4" data-cursor="可拖动视角">
+              <div class="mock tilt spot-card spot-dark rise rise-1" data-tilt="4">
                 <div class="mock-bar"><i></i><i></i><i></i><span class="mock-title">DrWork · 成本治理</span></div>
                 <div class="cost-bars">
                   <div class="col"><span class="v">¥12</span><div class="bar" style="height:38%"></div></div>
@@ -376,6 +349,16 @@
             </div>
           </div>
 
+          <!-- DrWork 关键数字与技术关键词条（原在首页 Hero，放在项目下更有上下文） -->
+          <div class="stats-band" id="project-stats" aria-label="DrWork 项目关键数字"></div>
+
+          <div class="marquee" aria-hidden="true">
+            <div class="marquee-track">
+              <span>Spring Boot / WebFlux<i></i>LangChain4j<i></i>RAG 混合检索<i></i>Agent 编排<i></i>PostgreSQL + pgvector<i></i>SSE 流式输出<i></i>工作流 DAG<i></i>沙箱执行<i></i>MCP 工具接入<i></i>成本治理<i></i></span>
+              <span>Spring Boot / WebFlux<i></i>LangChain4j<i></i>RAG 混合检索<i></i>Agent 编排<i></i>PostgreSQL + pgvector<i></i>SSE 流式输出<i></i>工作流 DAG<i></i>沙箱执行<i></i>MCP 工具接入<i></i>成本治理<i></i></span>
+            </div>
+          </div>
+
             </div><!-- /项目 01：DrWork -->
 
             <!-- 项目 02：物联网设备管理平台（公司项目，代码不公开） -->
@@ -401,7 +384,13 @@
                 </div>
               </div>
 
-              <div class="project-note">
+              <div class="project-note project-note--three">
+                <div class="p-note">
+                  <h4 class="p-note-title"></h4>
+                  <p class="p-note-text"></p>
+                  <ul class="tags dark-tags p-note-tags"></ul>
+                  <a class="link-chevron magnetic p-note-link" href="#" target="_blank" rel="noopener"><span class="p-note-link-label"></span><svg class="icon"><use href="#i-arrow-up-right"/></svg></a>
+                </div>
                 <div class="p-note">
                   <h4 class="p-note-title"></h4>
                   <p class="p-note-text"></p>
@@ -426,10 +415,30 @@
       <section id="experience" class="section">
         <div class="container">
           <p class="eyebrow reveal">工作经历 · Experience</p>
-          <h2 class="display reveal">一步一步，<br/><em>把事情做成。</em></h2>
           <ol class="timeline" id="experience-timeline">
             <span class="timeline-progress" aria-hidden="true"></span>
           </ol>
+        </div>
+      </section>
+
+      <!-- ============ 核心技能（Apple Bento） ============ -->
+      <section id="skills" class="section section-gray">
+        <div class="container">
+          <p class="eyebrow reveal">核心技能 · Capabilities</p>
+          <p class="section-lead reveal" data-bind="skills.lead"></p>
+
+          <div class="bento" id="skills-bento"></div>
+        </div>
+      </section>
+
+      <!-- ============ 关于我（亮白 · 滚动点亮） ============ -->
+      <section id="about" class="section">
+        <div class="container">
+          <p class="eyebrow reveal">关于我 · About</p>
+          <h2 class="display reveal">先行其言，而后从之</h2>
+          <p class="scrub-text" id="about-statement" data-bind="about.statement"></p>
+          <p class="about-body reveal" data-bind="about.body"></p>
+          <div class="highlight-grid" id="highlights-grid"></div>
         </div>
       </section>
 
@@ -437,7 +446,6 @@
       <section id="education" class="section section-gray">
         <div class="container">
           <p class="eyebrow reveal">教育背景 · Education</p>
-          <h2 class="display reveal">学院派的根，<br/><em>工程派的手。</em></h2>
           <div class="dual-grid">
             <article class="info-card spot-card tilt reveal" data-tilt="5">
               <div class="icon-tile blue" style="margin-bottom:18px"><svg class="icon"><use href="#i-graduation-cap"/></svg></div>
@@ -452,7 +460,6 @@
               <ul>
                 <li><svg class="icon"><use href="#i-github"/></svg><span>GitHub：<a href="https://github.com/shi-zhun" target="_blank" rel="noopener" data-github-link><span data-bind="profile.githubText"></span></a></span></li>
                 <li><svg class="icon"><use href="#i-gitee"/></svg><span>Gitee（同步镜像）：<a href="https://gitee.com/shi-zhun" target="_blank" rel="noopener" data-gitee-link><span data-bind="profile.giteeText"></span></a></span></li>
-                <li><svg class="icon"><use href="#i-book-open"/></svg><span>技术博客：暂无公开博客，技术沉淀在项目文档与演示站中</span></li>
                 <li><svg class="icon"><use href="#i-rocket"/></svg><span>代表作 DrWork：见上方项目经历（仓库与演示站均已链接）</span></li>
               </ul>
             </article>
@@ -480,8 +487,7 @@
             <article class="contact-card tilt spot-card spot-dark reveal" data-tilt="7" style="--rd:100ms">
               <div class="icon-tile"><svg class="icon"><use href="#i-phone"/></svg></div>
               <h3>电话</h3>
-              <p class="value" data-bind="profile.phoneNote"></p>
-              <p style="margin:0;font-size:13.5px;color:var(--dark-text-3)">建议先通过邮箱联系，电话随约随到</p>
+              <p class="value contact-phone"><span data-bind="profile.phone"></span><span class="value-note" data-bind="profile.phoneNote"></span></p>
             </article>
             <article class="contact-card tilt spot-card spot-dark reveal" data-tilt="7" style="--rd:200ms">
               <div class="icon-tile"><svg class="icon"><use href="#i-github"/></svg></div>

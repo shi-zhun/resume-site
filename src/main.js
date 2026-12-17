@@ -31,7 +31,7 @@ function projectLinkHtml(link) {
 function renderContent() {
   const { profile } = RESUME;
 
-  document.title = `${profile.name} · ${profile.role}`;
+  document.title = `${profile.name} · ${profile.title || profile.role}`;
   document.querySelector('meta[name="description"]')?.setAttribute('content', profile.metaDescription);
 
   document.querySelectorAll('[data-bind]').forEach((el) => {
@@ -62,7 +62,7 @@ function renderContent() {
 
   setHtml('quick-facts', RESUME.hero.quickFacts.map((f) =>
     `<div><dt>${escHtml(f.label)}</dt><dd>${f.valueHtml}</dd></div>`).join(''));
-  setHtml('hero-stats', RESUME.hero.stats.map((s, i) =>
+  setHtml('project-stats', RESUME.hero.stats.map((s, i) =>
     `<div class="stat reveal"${delayStyle(i * 80)}><b data-count="${s.value}"${s.suffix ? ` data-suffix="${escHtml(s.suffix)}"` : ''}>0</b><span>${escHtml(s.label)}</span></div>`).join(''));
   setHtml('highlights-grid', RESUME.about.highlights.map((h) =>
     `<article class="highlight-card spot-card tilt reveal" data-tilt="6"${delayStyle(h.delay)}><div class="icon-tile ${h.color}">${iconSvg(h.icon)}</div><h3>${escHtml(h.title)}</h3><p>${escHtml(h.text)}</p></article>`).join(''));
