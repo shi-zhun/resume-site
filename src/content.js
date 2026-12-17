@@ -17,11 +17,11 @@ export const RESUME = {
   profile: {
     name: '石准',
     brandTag: 'JAVA · AI',
-    role: 'Java 后端开发 / AI 应用开发（开源项目实践） / 全栈开发',
-    title: 'Java 后端 / AI 应用开发',
+    role: 'AI Agent 开发 / AI 应用开发 / 全栈开发 / Java 后端开发',
+    title: 'AI Agent 开发 / AI 应用开发 / 全栈开发 / Java 后端开发',
     intentLabel: '求职意向',
     metaDescription:
-      '石准的个人简历官网 —— Java 后端开发 / AI 应用开发（开源项目实践）/ 全栈开发，4.5 年经验。独立设计、开发并维护开源项目 DrWork（一人公司多模态 AI 助手工作台）：520+ Java 类、1234+ 条自动化测试；现就职于深圳某物联网科技公司，负责物联网设备管理平台后端。',
+      '石准的个人简历官网 —— AI Agent 开发 / AI 应用开发 / 全栈开发 / Java 后端开发，4.5 年经验。独立设计、开发并维护开源项目 DrWork（一人公司多模态 AI 助手工作台）：520+ Java 类、1234+ 条自动化测试；现就职于深圳某物联网科技公司，负责物联网设备管理平台后端。',
     city: '深圳',
     email: 'shi_zhun@foxmail.com',
     phone: '***',
@@ -44,7 +44,7 @@ export const RESUME = {
 
   hero: {
     leadHtml:
-      '大家好，我是软件开发时长四年半的IT练习生<strong>石准</strong>，喜欢AI应用、Agent、全栈、Java后端开发。',
+      '大家好，我是软件开发时长四年半的IT练习生<strong>石准</strong>，喜欢 AI Agent 开发、AI 应用开发、全栈开发和 Java 后端开发。',
     // 档案速览卡: valueHtml 里的 <br/> 是换行
     quickFacts: [
       { label: '经验', valueHtml: '4.5 年<br/>Java 开发工程师' },
@@ -273,7 +273,7 @@ export const RESUME = {
     ],
   },
 
-  contactLead: '如果您的团队正在找 Java 后端 / AI 应用方向的开发，欢迎通过邮箱或电话联系我；想先看看代码和项目，也可以直接去我的 GitHub。',
+  contactLead: '如果您的团队正在找 AI Agent 开发、AI 应用开发、全栈开发或 Java 后端开发方向的伙伴，欢迎通过邮箱或电话联系我；想先看看代码和项目，也可以直接去我的 GitHub。',
 
   thanks: {
     eyebrow: 'Thank you for reading',
