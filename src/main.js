@@ -45,12 +45,10 @@ function renderContent() {
   document.querySelectorAll('[data-github-link]').forEach((a) => a.setAttribute('href', profile.github));
   document.querySelectorAll('[data-gitee-link]').forEach((a) => a.setAttribute('href', profile.gitee));
 
-  // 所有邮箱地址统一渲染成 mailto: 链接（点击直接唤起邮件客户端），源只有 profile.email
+  // 所有邮箱地址统一渲染成 mailto: 链接（写邮件按钮、选项菜单、文本入口共用 profile.email）
   document.querySelectorAll('[data-mailto]').forEach((a) => {
     a.setAttribute('href', `mailto:${profile.email}`);
   });
-  // 文本类邮箱入口（Hero chip、联系区地址，不含 .btn）：点击时同时复制邮箱并轻提示。
-  // 这样系统没配邮件客户端、mailto 没反应时，地址已经在剪贴板里，直接粘贴即可发信。
   const mailToast = document.getElementById('mail-toast');
   let mailToastTimer = 0;
   const showMailToast = (msg) => {
@@ -60,14 +58,90 @@ function renderContent() {
     clearTimeout(mailToastTimer);
     mailToastTimer = setTimeout(() => mailToast.classList.remove('show'), 3600);
   };
-  document.querySelectorAll('[data-mailto]:not(.btn)').forEach((a) => {
-    a.addEventListener('click', () => {
-      const copied = navigator.clipboard?.writeText(profile.email).then(() => true, () => false);
-      copied?.then((ok) => showMailToast(ok
-        ? '正在打开邮件应用；邮箱也已复制，未弹出时可直接粘贴发信'
-        : '正在打开邮件应用，若未弹出请手动复制邮箱'));
+  // 文本类邮箱入口（Hero chip、联系区地址、下载提示窗地址，不含 .btn）：点击先弹出选项菜单，
+  // 不直接唤起邮件客户端；选「写邮件」才走 mailto，选「复制邮箱」写入剪贴板并提示。
+  const mailMenu = document.getElementById('mail-menu');
+  const composeItem = document.getElementById('mail-menu-compose');
+  const copyItem = document.getElementById('mail-menu-copy');
+  if (mailMenu && composeItem && copyItem) {
+    composeItem.href = `mailto:${profile.email}`;
+    let activeTrigger = null;
+    const closeMailMenu = (restoreFocus) => {
+      if (mailMenu.hidden) return;
+      mailMenu.hidden = true;
+      activeTrigger?.setAttribute('aria-expanded', 'false');
+      if (restoreFocus) activeTrigger?.focus?.({ preventScroll: true });
+      activeTrigger = null;
+    };
+    const openMailMenu = (trigger) => {
+      if (activeTrigger === trigger && !mailMenu.hidden) {
+        closeMailMenu(true);
+        return;
+      }
+      activeTrigger?.setAttribute('aria-expanded', 'false');
+      activeTrigger = trigger;
+      trigger.setAttribute('aria-expanded', 'true');
+      mailMenu.hidden = false;
+      const r = trigger.getBoundingClientRect();
+      const mw = mailMenu.offsetWidth;
+      const mh = mailMenu.offsetHeight;
+      const vw = document.documentElement.clientWidth;
+      const vh = window.innerHeight;
+      const left = Math.min(Math.max(12, r.left), Math.max(12, vw - mw - 12));
+      let top = r.bottom + 8;
+      if (top + mh > vh - 12) top = Math.max(12, r.top - mh - 8);
+      mailMenu.style.left = `${left}px`;
+      mailMenu.style.top = `${top}px`;
+      composeItem.focus({ preventScroll: true });
+    };
+    document.querySelectorAll('[data-mailto]:not(.btn)').forEach((trigger) => {
+      trigger.setAttribute('aria-haspopup', 'menu');
+      trigger.setAttribute('aria-controls', 'mail-menu');
+      trigger.setAttribute('aria-expanded', 'false');
+      if (!trigger.title) trigger.title = '点击选择：写邮件 / 复制邮箱';
+      trigger.addEventListener('click', (e) => {
+        e.preventDefault();
+        openMailMenu(trigger);
+      });
     });
-  });
+    composeItem.addEventListener('click', () => {
+      closeMailMenu(false);
+      showMailToast('正在打开邮件应用；若未弹出，可再次点击邮箱并选择「复制邮箱」');
+    });
+    copyItem.addEventListener('click', () => {
+      const copied = navigator.clipboard?.writeText(profile.email).then(() => true, () => false);
+      closeMailMenu(true);
+      copied?.then((ok) => showMailToast(ok
+        ? `邮箱已复制：${profile.email}`
+        : '复制失败，请手动选择邮箱地址复制'));
+    });
+    document.addEventListener('click', (e) => {
+      if (mailMenu.hidden) return;
+      if (e.target.closest('#mail-menu') || e.target.closest('[data-mailto]:not(.btn)')) return;
+      closeMailMenu(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (mailMenu.hidden) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeMailMenu(true);
+        return;
+      }
+      if (e.key === 'Tab') {
+        closeMailMenu(true);
+        return;
+      }
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        const items = [composeItem, copyItem];
+        const i = items.indexOf(document.activeElement);
+        const next = e.key === 'ArrowDown' ? (i + 1) % items.length : (i - 1 + items.length) % items.length;
+        items[next].focus();
+      }
+    });
+    window.addEventListener('scroll', () => closeMailMenu(false), { passive: true });
+    window.addEventListener('resize', () => closeMailMenu(false));
+  }
   const avatar = document.getElementById('avatar-img');
   if (avatar) {
     avatar.src = profile.avatar;

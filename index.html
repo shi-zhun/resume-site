@@ -111,14 +111,14 @@
             <div class="contact-chips" aria-label="个人信息与联系方式">
               <ul class="chip-row">
                 <li><svg class="icon icon-sm"><use href="#i-map-pin"/></svg><span data-bind="profile.city"></span></li>
-              </ul>
-              <ul class="chip-row">
-                <li>
+                <li class="chip-mail">
                   <svg class="icon icon-sm"><use href="#i-mail"/></svg>
-                  <a class="chip-copy" href="mailto:" data-mailto title="点击写邮件">
+                  <a class="chip-copy" href="mailto:" data-mailto title="点击选择：写邮件 / 复制邮箱">
                     <span data-bind="profile.email"></span>
                   </a>
                 </li>
+              </ul>
+              <ul class="chip-row">
                 <li class="chip-link">
                   <a href="https://github.com/shi-zhun" target="_blank" rel="noopener" data-github-link title="在新窗口打开 GitHub 主页">
                     <svg class="icon icon-sm" aria-hidden="true"><use href="#i-github"/></svg>
@@ -602,7 +602,17 @@
     <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
     <div class="cursor-tag" id="cursor-tag" aria-hidden="true"><span></span></div>
 
-    <!-- 邮箱点击轻提示：尝试唤起邮件应用的同时自动复制邮箱（未配置客户端时可粘贴） -->
+    <!-- 邮箱选项浮层：点文本邮箱先弹出选择（写邮件 / 复制邮箱），不直接唤起邮件客户端 -->
+    <div class="mail-menu" id="mail-menu" role="menu" aria-label="邮箱操作" hidden>
+      <a class="mail-menu-item" id="mail-menu-compose" role="menuitem" href="mailto:">
+        <svg class="icon icon-sm" aria-hidden="true"><use href="#i-mail"/></svg><span>写邮件</span>
+      </a>
+      <button type="button" class="mail-menu-item" id="mail-menu-copy" role="menuitem">
+        <svg class="icon icon-sm" aria-hidden="true"><use href="#i-copy"/></svg><span>复制邮箱</span>
+      </button>
+    </div>
+
+    <!-- 邮箱操作轻提示：复制成功 / 提醒可改选复制，role=status 供读屏播报 -->
     <div class="mail-toast" id="mail-toast" role="status" aria-live="polite"></div>
 
     <script type="module" src="/src/main.js"></script>

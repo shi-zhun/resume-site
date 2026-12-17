@@ -927,7 +927,32 @@ a:hover { text-decoration: underline; }
 .contact-card .value a { color: #fff; }
 .contact-card .value a:hover { color: var(--link-dark); }
 .contact-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-/* 邮箱点击轻提示：固定底部居中，自动淡出；role=status 播报，不拦截指针 */
+/* 邮箱选项浮层：点文本邮箱后固定在锚点旁（写邮件 / 复制邮箱），不直接打开客户端 */
+.mail-menu {
+  position: fixed; z-index: 80; left: 0; top: 0; min-width: 172px; padding: 6px;
+  display: flex; flex-direction: column; gap: 2px;
+  background: rgba(255, 255, 255, 0.94); color: #1d1d1f;
+  border: 1px solid rgba(0, 0, 0, 0.08); border-radius: 14px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.18), 0 2px 6px rgba(0, 0, 0, 0.08);
+  -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%);
+  animation: mailMenuIn 160ms var(--ease-out) both;
+}
+.mail-menu[hidden] { display: none; }
+@keyframes mailMenuIn {
+  from { opacity: 0; transform: translateY(-4px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+.mail-menu-item {
+  display: flex; align-items: center; gap: 9px; width: 100%;
+  padding: 9px 12px; border: 0; border-radius: 9px; background: none;
+  font: inherit; font-size: 13px; color: #1d1d1f; text-align: left; white-space: nowrap;
+  text-decoration: none; cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+.mail-menu-item:hover, .mail-menu-item:focus-visible { background: rgba(0, 0, 0, 0.06); color: #000; text-decoration: none; }
+.mail-menu-item:active { background: rgba(0, 0, 0, 0.10); }
+.mail-menu-item .icon { color: #6e6e73; }
+/* 邮箱操作轻提示：固定底部居中，自动淡出；role=status 播报，不拦截指针 */
 .mail-toast {
   position: fixed; left: 50%; bottom: 28px; z-index: 60;
   max-width: min(92vw, 460px); padding: 10px 18px; border-radius: 980px;
@@ -1279,7 +1304,7 @@ body.cursor-labeled .cursor-tag { opacity: 1; }
   .cursor-glow, .cursor-tag, .cursor-ripple { display: none !important; }
   .thanks-card, .thanks-backdrop, .thanks-icon-wrap, .thanks-beat,
   .thanks-eyebrow, .thanks-title, .thanks-desc, .thanks-actions,
-  .cert-card, .cert-backdrop { animation: none !important; }
+  .cert-card, .cert-backdrop, .mail-menu { animation: none !important; }
   .thanks-spark { display: none !important; }
   .character-bubble { animation: none; }
   .character-switch { display: none; }
@@ -1296,7 +1321,7 @@ body.cursor-labeled .cursor-tag { opacity: 1; }
 @media print {
   .site-header, .site-footer, .btn, .skip-link, .fluid-canvas, .marquee,
   .cursor-glow, .cursor-tag, .cursor-ripple, .scroll-cue, .segmented, .hero-actions, .character-dock,
-  .thanks-overlay, .cert-overlay, .projects-switcher, .projects-progress, .mail-toast,
+  .thanks-overlay, .cert-overlay, .projects-switcher, .projects-progress, .mail-toast, .mail-menu,
   .award-action { display: none !important; }
   body { background: #fff; color: #1d1d1f; font-size: 12pt; }
   .hero, .section-dark, .contact-hero { background: #fff !important; color: #1d1d1f !important; padding-top: 20px; }
