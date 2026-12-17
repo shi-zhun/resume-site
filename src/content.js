@@ -36,9 +36,20 @@ export const RESUME = {
   },
 
   labels: {
-    downloadShort: '脱敏版简历',
-    downloadResume: '下载脱敏版 PDF',
+    downloadShort: '简历下载',
+    downloadResume: '简历下载',
     thanksClose: '知道了，谢谢',
+  },
+
+  // 点击「简历下载」时弹出的提示：先说明站内下载的是去敏版，完整版通过邮箱发送获取
+  downloadTip: {
+    eyebrow: 'Resume Download',
+    title: '站内下载的是去敏版简历',
+    desc: '为保护个人隐私，下载的 PDF 已去除手机号等敏感信息。如需带完整联系方式的正式版，请发送邮件至下方邮箱获取，我会尽快回复。',
+    confirm: '继续下载去敏版',
+    email: '发邮件获取完整版',
+    cancel: '取消',
+    mailSubject: '申请获取完整版简历',
   },
 
   hero: {
