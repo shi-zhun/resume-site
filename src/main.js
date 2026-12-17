@@ -49,6 +49,25 @@ function renderContent() {
   document.querySelectorAll('[data-mailto]').forEach((a) => {
     a.setAttribute('href', `mailto:${profile.email}`);
   });
+  // 文本类邮箱入口（Hero chip、联系区地址，不含 .btn）：点击时同时复制邮箱并轻提示。
+  // 这样系统没配邮件客户端、mailto 没反应时，地址已经在剪贴板里，直接粘贴即可发信。
+  const mailToast = document.getElementById('mail-toast');
+  let mailToastTimer = 0;
+  const showMailToast = (msg) => {
+    if (!mailToast) return;
+    mailToast.textContent = msg;
+    mailToast.classList.add('show');
+    clearTimeout(mailToastTimer);
+    mailToastTimer = setTimeout(() => mailToast.classList.remove('show'), 3600);
+  };
+  document.querySelectorAll('[data-mailto]:not(.btn)').forEach((a) => {
+    a.addEventListener('click', () => {
+      const copied = navigator.clipboard?.writeText(profile.email).then(() => true, () => false);
+      copied?.then((ok) => showMailToast(ok
+        ? '正在打开邮件应用；邮箱也已复制，未弹出时可直接粘贴发信'
+        : '正在打开邮件应用，若未弹出请手动复制邮箱'));
+    });
+  });
   const avatar = document.getElementById('avatar-img');
   if (avatar) {
     avatar.src = profile.avatar;
@@ -853,6 +872,104 @@ function initThanksModal() {
   }
 }
 
+// ---------- 简历下载提示：所有「简历下载」入口先弹提示（去敏版 / 完整版走邮箱），确认后才真正下载 ----------
+function initDownloadTip() {
+  const overlay = document.getElementById('download-overlay');
+  if (!overlay) return;
+  const card = overlay.querySelector('.download-card');
+  const closeBtn = document.getElementById('download-close');
+  const confirmBtn = document.getElementById('download-confirm');
+  const mailBtn = document.getElementById('download-mail-btn');
+  const { profile, downloadTip } = RESUME;
+  if (mailBtn) {
+    mailBtn.href = `mailto:${profile.email}?subject=${encodeURIComponent(downloadTip.mailSubject)}`;
+  }
+  let open = false;
+  let lastFocus = null;
+  let pendingHref = 'resume.pdf';
+  let closeTimer = null;
+
+  const focusables = () =>
+    [...card.querySelectorAll('a[href], button:not([disabled])')].filter((el) => el.offsetParent !== null);
+
+  function finishClose() {
+    clearTimeout(closeTimer);
+    overlay.hidden = true;
+    overlay.classList.remove('closing');
+    document.body.classList.remove('download-locked');
+    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus({ preventScroll: true });
+  }
+
+  function openTip(href) {
+    pendingHref = href || 'resume.pdf';
+    if (open) return;
+    open = true;
+    lastFocus = document.activeElement;
+    overlay.hidden = false;
+    document.body.classList.add('download-locked');
+    (confirmBtn || card)?.focus?.({ preventScroll: true });
+  }
+
+  function closeTip() {
+    if (!open) return;
+    open = false;
+    if (REDUCED) {
+      finishClose();
+      return;
+    }
+    overlay.classList.add('closing');
+    closeTimer = setTimeout(finishClose, 280);
+  }
+
+  function startDownload() {
+    const a = document.createElement('a');
+    a.href = pendingHref;
+    a.download = '';
+    a.rel = 'noopener';
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+
+  // 拦截页面上所有指向简历 PDF 的下载链接（导航 / Hero / 联系区 / 感谢弹窗）
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href$="resume.pdf"][download]');
+    if (!link) return;
+    e.preventDefault();
+    openTip(link.getAttribute('href'));
+  });
+
+  confirmBtn?.addEventListener('click', () => {
+    startDownload();
+    closeTip();
+  });
+
+  overlay.addEventListener('click', (e) => {
+    if (e.target.closest('[data-download-close]')) closeTip();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (!open) return;
+    if (e.key === 'Escape') {
+      closeTip();
+      return;
+    }
+    if (e.key !== 'Tab') return;
+    const items = focusables();
+    if (!items.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  });
+}
+
 initReveal();
 initCounters();
 initTabs();
@@ -862,4 +979,5 @@ initNav();
 initScrollFx();
 initTimelineDots();
 initThanksModal();
+initDownloadTip();
 initCharacter();

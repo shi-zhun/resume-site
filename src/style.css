@@ -927,6 +927,17 @@ a:hover { text-decoration: underline; }
 .contact-card .value a { color: #fff; }
 .contact-card .value a:hover { color: var(--link-dark); }
 .contact-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+/* 邮箱点击轻提示：固定底部居中，自动淡出；role=status 播报，不拦截指针 */
+.mail-toast {
+  position: fixed; left: 50%; bottom: 28px; z-index: 60;
+  max-width: min(92vw, 460px); padding: 10px 18px; border-radius: 980px;
+  background: rgba(22, 22, 23, 0.86); color: #f5f5f7;
+  font-size: 13px; line-height: 1.45; text-align: center;
+  -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%);
+  transform: translate(-50%, 8px); opacity: 0; pointer-events: none;
+  transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out);
+}
+.mail-toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 .site-footer {
   background: #000; color: var(--dark-text-3);
@@ -937,6 +948,28 @@ a:hover { text-decoration: underline; }
 .site-footer p { margin: 0; }
 .site-footer a { color: var(--dark-text-2); }
 .site-footer a:hover { color: #fff; }
+
+/* 简历下载提示：复用感谢弹窗外观，仅补充图标、邮箱行与层级 */
+.thanks-overlay.download-overlay { z-index: 420; }
+body.download-locked { overflow: hidden; }
+.download-icon-tile {
+  display: flex; align-items: center; justify-content: center;
+  width: 66px; height: 66px; border-radius: 50%;
+  background: linear-gradient(180deg, #2997ff, #0066cc); color: #fff;
+  box-shadow: 0 14px 34px rgba(0, 113, 227, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.download-icon-tile .icon { width: 30px; height: 30px; }
+.download-mail {
+  margin: 18px 0 0; font-size: 15px; color: var(--dark-text-2);
+  animation: thanksRise 550ms var(--ease-out) 360ms backwards;
+}
+.download-mail-link {
+  color: var(--link-dark); font-weight: 600; text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 200ms ease;
+}
+.download-mail-link:hover { color: #fff; }
+.download-actions { margin-top: 24px; }
 
 /* ==========================================================================
    感谢弹窗（滚到底才出现；弹出为弹簧动画，关闭为淡出，JS 见 main.js）
@@ -1111,7 +1144,7 @@ body.thanks-locked, body.cert-locked { overflow: hidden; }
    ========================================================================== */
 /* 可点击元素统一小手指针（<button> 默认是箭头，需显式声明）；禁用态用 not-allowed */
 a[href], button:not(:disabled), [role='tab'], summary, select,
-.award-item, .chip-copy, .character-stage, [data-thanks-close], [data-cert-close] { cursor: pointer; }
+.award-item, .chip-copy, .character-stage, [data-thanks-close], [data-cert-close], [data-download-close] { cursor: pointer; }
 button:disabled, .projects-arrow:disabled, .btn[aria-disabled='true'] { cursor: not-allowed; }
 
 /* 自定义指针：统一 Apple 蓝白配色（白描边、蓝填充），热点对准前端尖点。
@@ -1263,7 +1296,7 @@ body.cursor-labeled .cursor-tag { opacity: 1; }
 @media print {
   .site-header, .site-footer, .btn, .skip-link, .fluid-canvas, .marquee,
   .cursor-glow, .cursor-tag, .cursor-ripple, .scroll-cue, .segmented, .hero-actions, .character-dock,
-  .thanks-overlay, .cert-overlay, .projects-switcher, .projects-progress,
+  .thanks-overlay, .cert-overlay, .projects-switcher, .projects-progress, .mail-toast,
   .award-action { display: none !important; }
   body { background: #fff; color: #1d1d1f; font-size: 12pt; }
   .hero, .section-dark, .contact-hero { background: #fff !important; color: #1d1d1f !important; padding-top: 20px; }

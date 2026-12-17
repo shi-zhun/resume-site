@@ -20,7 +20,7 @@
 | `src/shader.js` | WebGL 液态光影背景 | 只微调颜色/强度，不换实现路线 |
 | `src/character/config.js` | **人物追踪/交互/气泡文案的唯一配置入口**（`LOOK_CONFIG` / `INTERACTION_CONFIG` / `CHARACTER_UI_CONFIG`） | 改方向环、回正、阻尼、气泡文字只改这里；`index.html` 里的 `#character-bubble` 只留空节点，禁止再写一份文案 |
 | `public/avatar.jpg` | 头像照片 | 替换文件即可 |
-| `public/resume.pdf` | 「下载脱敏版 PDF」指向的文件（文案在 `content.js` 的 `labels.downloadShort` / `labels.downloadResume`） | 只放**脱敏版**（不含手机号）；带手机号的正式 PDF 作为邮件/聊天附件单独投递，不进 `public/`。**当前仍是占位文件**（见第 10 节） |
+| `public/resume.pdf` | 「简历下载」按钮指向的文件（文案在 `content.js` 的 `labels.downloadShort` / `labels.downloadResume`；点击先弹 `downloadTip` 去敏版提示） | 只放**脱敏版**（不含手机号）；带手机号的正式 PDF 作为邮件/聊天附件单独投递，不进 `public/`。**当前仍是占位文件**（见第 10 节） |
 | `public/certificates/` | 证书图片（`content.js` 里 `honors[].image` 填相对路径） | 见第 7 节证书查看器 |
 
 ## 3. 内容编辑规则（最高优先）
@@ -63,7 +63,7 @@
 - **多项目横向切换**：`initProjects()`，轨道 flex 横滑 `translateX(-index*100%)`，过渡 680ms `--ease-spring`；标签在 `.project-tabs` 上（roving tabindex，键盘左右键循环），左右箭头到头禁用，计数 `01 / 02` 与进度线 `scaleX` 同步；触摸横滑仅认触摸指针、水平位移 >56px 且横向为主，不拦截纵向滚动。非当前页必须 `inert` + `aria-hidden`（滑出可视区后不得能 Tab 到）。打印时轨道取消 transform、所有项目纵向展开。
 - **弹窗统一契约**（感谢窗、证书查看器共用）：打开时锁定滚动（`body.thanks-locked` / `body.cert-locked`）、焦点移入关闭按钮、Esc 关闭、点背景关闭、Tab 焦点陷阱、关闭后焦点回触发元素；**每个关闭触发器必须挂 `data-thanks-close` / `data-cert-close`**，处理逻辑只认这个属性做委托（× 按钮漏挂属性导致点击无效，是已踩过的坑）；有关闭动画的弹窗关闭走 260ms 淡出类，reduced-motion 时立即关闭。
 - **感谢弹窗触发**：页脚进入视口（threshold 0.2）且已真实滚动（`scrollY > 0.5*innerHeight`）后延迟 450ms 弹出，本次加载只弹一次。任何「读到终点」类弹窗都要带滚动守卫 + 一次性标记，防止大视口开页即弹或反复骚扰。
-- **邮箱联系入口**：`profile.email` 是唯一数据源。Hero 邮箱 chip、联系区邮箱地址与「写邮件」按钮都带 `data-mailto`，`renderContent()` 统一设为 `mailto:` 链接，点击直接唤起邮件客户端；联系区另有「复制邮箱」按钮走 `navigator.clipboard`，失败时把明文写进按钮标签提示。不要在 HTML 里写死邮箱文本、`data-email` 或单独维护 `mailto:` 地址。
+- **邮箱联系入口**：`profile.email` 是唯一数据源。Hero 邮箱 chip、联系区邮箱地址与「写邮件」按钮都带 `data-mailto`，`renderContent()` 统一设为 `mailto:` 链接，点击直接唤起邮件客户端；联系区另有「复制邮箱」按钮走 `navigator.clipboard`，失败时把明文写进按钮标签提示。文本类邮箱入口（不含 `.btn`）点击时还会同时把邮箱写入剪贴板，并用 `#mail-toast`（`.mail-toast`，`role="status"`）提示「未弹出时可直接粘贴发信」，避免没装邮件客户端时点击无反应；按钮类入口保持各自单一语义（写邮件只唤起、复制邮箱只复制）。不要在 HTML 里写死邮箱文本、`data-email` 或单独维护 `mailto:` 地址。
 - **证书查看器**：数据在 `content.js` 的 `education.honors[]`，每项 `{icon, color, title, meta, image}`；`image` 为空显示详情占位、加载失败自动回退占位；左右按钮/方向键循环切换并同步计数。
 
 ## 7. 图标规则
@@ -84,7 +84,7 @@
 
 ## 10. 已知占位与待办（不要当成已完成）
 
-- `public/resume.pdf` **还是占位文件**：导出 PDF 后，脱敏版放到 `public/resume.pdf` 覆盖，页面按钮才能真下载；带手机号的正式 PDF 不放这里，作为邮件 / 聊天 / 招聘平台附件单独投递。站内四处下载按钮（导航 / Hero / 联系区 / 感谢弹窗）统一走 `labels.downloadShort`（「脱敏版简历」）与 `labels.downloadResume`（「下载脱敏版 PDF」），不要改回「下载简历」造成完整版误导。
+- `public/resume.pdf` **还是占位文件**：导出 PDF 后，脱敏版放到 `public/resume.pdf` 覆盖，页面按钮才能真下载；带手机号的正式 PDF 不放这里，作为邮件 / 聊天 / 招聘平台附件单独投递。站内四处下载按钮（导航 / Hero / 联系区 / 感谢弹窗）文案统一为「简历下载」（`labels.downloadShort` 与 `labels.downloadResume`），由 `initDownloadTip` 拦截点击并弹出 `#download-overlay` 提示：说明站内下载为去敏版，完整版可发邮件至公开邮箱获取；用户点「继续下载去敏版」确认后才真正触发下载，点「发邮件获取完整版」走带主题的 mailto。提示文案在 `content.js` 的 `downloadTip`，不要删掉拦截逻辑让按钮直接下载。
 - DrWork「项目演示站」链接指向 `localhost:5174`，部署后改 `content.js` 对应 `links` 的 `href`。公司内部项目（物联网平台）无公开演示，保持「内部项目 · 代码不公开」禁用态 + 产品站链接，不要伪造演示链接。
 - 证书图片尚未放入，`honors[].image` 都为空，查看器显示详情占位（对外文案是「证书图片整理中，稍后补充」，不要把操作说明写进访客可见文案）。
 - **手机号不公开**：页面与仓库里都不存放手机号（`src/content.js` 无 `phone` 字段、`index.html` 无电话条目/图标），对外联系方式只有邮箱、GitHub、Gitee；联系区下载按钮下方保留 `contactNote` 小字提示「电话与微信不在页面公开，会在回复的简历附件中提供（站内下载为脱敏版）」，不要删掉或改写成带号码的文案；**不要**把手机号加回 `content.js`、`index.html` 或 `public/` 下任何文件（截图、文档也不要有）。

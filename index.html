@@ -550,6 +550,34 @@
       </div>
     </div>
 
+    <!-- ============ 简历下载提示（点任意「简历下载」先弹：说明去敏版，完整版可发邮箱获取） ============ -->
+    <div class="thanks-overlay download-overlay" id="download-overlay" hidden>
+      <div class="thanks-backdrop" data-download-close aria-hidden="true"></div>
+      <div class="thanks-card download-card" role="dialog" aria-modal="true" aria-labelledby="download-title" aria-describedby="download-desc">
+        <button type="button" class="thanks-close" id="download-close" data-download-close aria-label="关闭下载提示">
+          <svg class="icon"><use href="#i-x"/></svg>
+        </button>
+        <div class="thanks-icon-wrap" aria-hidden="true">
+          <span class="download-icon-tile"><svg class="icon"><use href="#i-shield-check"/></svg></span>
+        </div>
+        <p class="thanks-eyebrow" data-bind="downloadTip.eyebrow"></p>
+        <h2 class="thanks-title" id="download-title" data-bind="downloadTip.title"></h2>
+        <p class="thanks-desc" id="download-desc" data-bind="downloadTip.desc"></p>
+        <p class="download-mail">完整版获取邮箱：<a class="download-mail-link" data-mailto><span data-bind="profile.email"></span></a></p>
+        <div class="thanks-actions download-actions">
+          <button type="button" class="btn btn-primary magnetic" id="download-confirm">
+            <svg class="icon"><use href="#i-download"/></svg><span class="btn-label" data-bind="downloadTip.confirm"></span>
+          </button>
+          <a class="btn btn-ghost-dark magnetic" id="download-mail-btn">
+            <svg class="icon"><use href="#i-mail"/></svg><span class="btn-label" data-bind="downloadTip.email"></span>
+          </a>
+          <button type="button" class="btn btn-ghost-dark magnetic" data-download-close>
+            <span class="btn-label" data-bind="downloadTip.cancel"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
     <!-- ============ 证书查看器（点教育背景里的获奖条目打开；图片未填时显示详情面板） ============ -->
     <div class="cert-overlay" id="cert-overlay" hidden>
       <div class="cert-backdrop" data-cert-close aria-hidden="true"></div>
@@ -573,6 +601,9 @@
     <!-- 光标氛围层：慢速光晕 + 上下文标签（原生光标保留） -->
     <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
     <div class="cursor-tag" id="cursor-tag" aria-hidden="true"><span></span></div>
+
+    <!-- 邮箱点击轻提示：尝试唤起邮件应用的同时自动复制邮箱（未配置客户端时可粘贴） -->
+    <div class="mail-toast" id="mail-toast" role="status" aria-live="polite"></div>
 
     <script type="module" src="/src/main.js"></script>
   </body>
