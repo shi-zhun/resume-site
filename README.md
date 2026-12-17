@@ -96,7 +96,8 @@ npm run preview    # 预览构建产物
 1. **只改 `src/content.js`**：姓名、联系方式、技能、项目、工作/教育经历等全在
    `RESUME` 对象里。加工作经历往 `experience` 数组加一项，加技能往 `skills.cards`
    加一项或给现有卡片 `tags` 加一行；字段名带 `Html` 的可以写简单 HTML。
-   邮箱只在 `profile.email` 写一次（Hero chip、复制值、联系章节三处自动同步）；
+   邮箱只在 `profile.email` 写一次（Hero 邮箱入口、联系区地址与「写邮件」按钮都走
+   `data-mailto` 统一生成 `mailto:`，复制按钮取同一字段，HTML 里不写死邮箱文本）；
    **手机号不写入此文件**（无 `phone` / `phoneNote` 字段），联系方式只保留邮箱、
    GitHub、Gitee，详见下方「隐私提醒」。
 2. **头像**：已使用 `public/avatar.jpg`（正式简历证件照，圆形裁切），更换照片时

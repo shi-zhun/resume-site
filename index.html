@@ -115,9 +115,9 @@
               <ul class="chip-row">
                 <li>
                   <svg class="icon icon-sm"><use href="#i-mail"/></svg>
-                  <button type="button" class="chip-copy" id="copy-email" data-email="shi_zhun@foxmail.com" title="点击复制邮箱">
-                    <span class="btn-label" data-bind="profile.email"></span>
-                  </button>
+                  <a class="chip-copy" href="mailto:" data-mailto title="点击写邮件">
+                    <span data-bind="profile.email"></span>
+                  </a>
                 </li>
                 <li class="chip-link">
                   <a href="https://github.com/shi-zhun" target="_blank" rel="noopener" data-github-link title="在新窗口打开 GitHub 主页">
@@ -479,10 +479,15 @@
             <article class="contact-card tilt spot-card spot-dark reveal" data-tilt="7">
               <div class="icon-tile"><svg class="icon"><use href="#i-mail"/></svg></div>
               <h3>邮箱</h3>
-              <p class="value" id="email-value"></p>
-              <button type="button" class="btn btn-ghost-dark btn-sm magnetic" id="copy-email-2">
-                <svg class="icon icon-sm"><use href="#i-copy"/></svg><span class="btn-label">复制邮箱</span>
-              </button>
+              <p class="value"><a href="mailto:" data-mailto data-bind="profile.email"></a></p>
+              <div class="contact-actions">
+                <a class="btn btn-primary btn-sm magnetic" href="mailto:" data-mailto>
+                  <svg class="icon icon-sm"><use href="#i-mail"/></svg><span class="btn-label">写邮件</span>
+                </a>
+                <button type="button" class="btn btn-ghost-dark btn-sm magnetic" id="copy-email-2">
+                  <svg class="icon icon-sm"><use href="#i-copy"/></svg><span class="btn-label">复制邮箱</span>
+                </button>
+              </div>
             </article>
             <article class="contact-card tilt spot-card spot-dark reveal" data-tilt="7" style="--rd:200ms">
               <div class="icon-tile"><svg class="icon"><use href="#i-github"/></svg></div>

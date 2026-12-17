@@ -63,7 +63,7 @@
 - **多项目横向切换**：`initProjects()`，轨道 flex 横滑 `translateX(-index*100%)`，过渡 680ms `--ease-spring`；标签在 `.project-tabs` 上（roving tabindex，键盘左右键循环），左右箭头到头禁用，计数 `01 / 02` 与进度线 `scaleX` 同步；触摸横滑仅认触摸指针、水平位移 >56px 且横向为主，不拦截纵向滚动。非当前页必须 `inert` + `aria-hidden`（滑出可视区后不得能 Tab 到）。打印时轨道取消 transform、所有项目纵向展开。
 - **弹窗统一契约**（感谢窗、证书查看器共用）：打开时锁定滚动（`body.thanks-locked` / `body.cert-locked`）、焦点移入关闭按钮、Esc 关闭、点背景关闭、Tab 焦点陷阱、关闭后焦点回触发元素；**每个关闭触发器必须挂 `data-thanks-close` / `data-cert-close`**，处理逻辑只认这个属性做委托（× 按钮漏挂属性导致点击无效，是已踩过的坑）；有关闭动画的弹窗关闭走 260ms 淡出类，reduced-motion 时立即关闭。
 - **感谢弹窗触发**：页脚进入视口（threshold 0.2）且已真实滚动（`scrollY > 0.5*innerHeight`）后延迟 450ms 弹出，本次加载只弹一次。任何「读到终点」类弹窗都要带滚动守卫 + 一次性标记，防止大视口开页即弹或反复骚扰。
-- **复制邮箱**：`navigator.clipboard`，失败时把明文写进按钮标签提示；邮箱只有一个数据源（`content.js` 的 `profile.email`，渲染时同步三处），不要在 HTML 里再写一份邮箱文本。
+- **邮箱联系入口**：`profile.email` 是唯一数据源。Hero 邮箱 chip、联系区邮箱地址与「写邮件」按钮都带 `data-mailto`，`renderContent()` 统一设为 `mailto:` 链接，点击直接唤起邮件客户端；联系区另有「复制邮箱」按钮走 `navigator.clipboard`，失败时把明文写进按钮标签提示。不要在 HTML 里写死邮箱文本、`data-email` 或单独维护 `mailto:` 地址。
 - **证书查看器**：数据在 `content.js` 的 `education.honors[]`，每项 `{icon, color, title, meta, image}`；`image` 为空显示详情占位、加载失败自动回退占位；左右按钮/方向键循环切换并同步计数。
 
 ## 7. 图标规则

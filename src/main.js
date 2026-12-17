@@ -45,10 +45,10 @@ function renderContent() {
   document.querySelectorAll('[data-github-link]').forEach((a) => a.setAttribute('href', profile.github));
   document.querySelectorAll('[data-gitee-link]').forEach((a) => a.setAttribute('href', profile.gitee));
 
-  const copyEmail = document.getElementById('copy-email');
-  if (copyEmail) copyEmail.dataset.email = profile.email;
-  const emailValue = document.getElementById('email-value');
-  if (emailValue) emailValue.textContent = profile.email;
+  // 所有邮箱地址统一渲染成 mailto: 链接（点击直接唤起邮件客户端），源只有 profile.email
+  document.querySelectorAll('[data-mailto]').forEach((a) => {
+    a.setAttribute('href', `mailto:${profile.email}`);
+  });
   const avatar = document.getElementById('avatar-img');
   if (avatar) {
     avatar.src = profile.avatar;
@@ -146,7 +146,7 @@ renderContent();
 // ---------- 液态光影背景 ----------
 initFluidCanvases();
 
-// ---------- 复制邮箱（Hero chip 与联系我区块各一个入口） ----------
+// ---------- 复制邮箱（联系区「复制邮箱」按钮，作为未配置邮件客户端时的兜底） ----------
 async function copyText(text, btn) {
   const label = btn.querySelector('.btn-label') || btn;
   const original = label.textContent;
@@ -159,11 +159,6 @@ async function copyText(text, btn) {
   setTimeout(() => { label.textContent = original; }, 1800);
 }
 
-const emailChip = document.getElementById('copy-email');
-if (emailChip) {
-  emailChip.addEventListener('click', () =>
-    copyText(emailChip.dataset.email || emailChip.textContent.trim(), emailChip));
-}
 const emailBtn = document.getElementById('copy-email-2');
 if (emailBtn) {
   emailBtn.addEventListener('click', () => {
