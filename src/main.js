@@ -111,9 +111,9 @@ function renderContent() {
       showMailToast('正在打开邮件应用；若未弹出，可再次点击邮箱并选择「复制邮箱」');
     });
     copyItem.addEventListener('click', () => {
-      const copied = navigator.clipboard?.writeText(profile.email).then(() => true, () => false);
+      const copied = writeClipboard(profile.email);
       closeMailMenu(true);
-      copied?.then((ok) => showMailToast(ok
+      copied.then((ok) => showMailToast(ok
         ? `邮箱已复制：${profile.email}`
         : '复制失败，请手动选择邮箱地址复制'));
     });
@@ -273,17 +273,51 @@ renderContent();
 // ---------- 液态光影背景 ----------
 initFluidCanvases();
 
+// 写入剪贴板：安全上下文（HTTPS / localhost）优先用异步 Clipboard API；
+// HTTP 这类非安全上下文里 navigator.clipboard 不存在或会被拒，回退到临时 textarea +
+// execCommand('copy')——它必须在点击事件里同步执行才被浏览器放行。
+function writeClipboard(text) {
+  if (window.isSecureContext && navigator.clipboard?.writeText) {
+    return navigator.clipboard.writeText(text).then(() => true, () => writeClipboardFallback(text));
+  }
+  return Promise.resolve(writeClipboardFallback(text));
+}
+
+function writeClipboardFallback(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.setAttribute('aria-hidden', 'true');
+  ta.tabIndex = -1;
+  ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;margin:0;padding:0;border:0;opacity:0;font-size:16px;';
+  const active = document.activeElement;
+  const sel = document.getSelection();
+  const ranges = [];
+  if (sel) for (let i = 0; i < sel.rangeCount; i += 1) ranges.push(sel.getRangeAt(i));
+  document.body.appendChild(ta);
+  ta.focus({ preventScroll: true });
+  ta.select();
+  ta.setSelectionRange(0, ta.value.length);
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch { ok = false; }
+  ta.remove();
+  if (sel) {
+    sel.removeAllRanges();
+    ranges.forEach((r) => sel.addRange(r));
+  }
+  if (active instanceof HTMLElement && active !== document.body) active.focus({ preventScroll: true });
+  return ok;
+}
+
 // ---------- 复制邮箱（联系区「复制邮箱」按钮，作为未配置邮件客户端时的兜底） ----------
 async function copyText(text, btn) {
   const label = btn.querySelector('.btn-label') || btn;
-  const original = label.textContent;
-  try {
-    await navigator.clipboard.writeText(text);
-    label.textContent = '已复制 ✓';
-  } catch {
-    label.textContent = '复制失败：' + text;
-  }
-  setTimeout(() => { label.textContent = original; }, 1800);
+  const original = btn.dataset.copyLabel || label.textContent;
+  btn.dataset.copyLabel = original;
+  const ok = await writeClipboard(text);
+  label.textContent = ok ? '已复制 ✓' : '复制失败：' + text;
+  clearTimeout(btn._copyTimer);
+  btn._copyTimer = setTimeout(() => { label.textContent = original; }, 2200);
 }
 
 const emailBtn = document.getElementById('copy-email-2');
@@ -777,13 +811,19 @@ function initScrollFx() {
     queued = false;
     const vh = innerHeight;
 
-    // Hero 内容随滚动缓降并淡出（Apple 大片的 scrub 式离场）
+    // Hero 内容随滚动缓降并淡出（Apple 大片的 scrub 式离场）。
+    // 只在 Hero 基本能在一屏内放下时启用：≤1068px 堆叠布局里人物、档案卡（头像）也在 hero-inner 里，
+    // 若继续按滚动比例淡出，人物和照片会像蒙了一层白雾（滚到档案卡时 opacity 只剩约 0.65）。
     if (!REDUCED && heroInner && hero) {
       const hr = hero.getBoundingClientRect();
-      if (hr.bottom > 0) {
+      const singleScreen = hr.height <= vh * 1.15;
+      if (singleScreen && hr.bottom > 0) {
         const p = Math.min(1, Math.max(0, -hr.top / hr.height));
         heroInner.style.transform = `translateY(${(p * 90).toFixed(1)}px) scale(${(1 - p * 0.045).toFixed(4)})`;
         heroInner.style.opacity = String(1 - p * 0.55);
+      } else {
+        heroInner.style.transform = '';
+        heroInner.style.opacity = '';
       }
     }
 

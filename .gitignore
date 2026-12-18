@@ -9,3 +9,6 @@ dist/
 
 # WorkBuddy 预览生成的临时索引文件
 *.miora
+
+# 访问日志只留本机，不要提交
+access*.log

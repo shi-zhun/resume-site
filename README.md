@@ -103,6 +103,40 @@ npm run build      # 生成 dist/（静态产物）
 npm run preview    # 预览构建产物
 ```
 
+## 访问记录（自己看）
+
+站点不接第三方统计、不放公开计数器、不写 Cookie；访问记录由**你自己机器上的 Caddy** 记在本地日志里，
+只在本机，网页上看不到、也不对外提供。
+
+- **记录在哪**：宿主机 `D:\program\app\resume-web\logs\access.log`（JSON 行，Caddy 访问日志，
+  10MB 自动轮转最多保留 5 份；日志目录挂进 `resume-web` 容器的 `/var/log/caddy`）。
+- **真实访客 IP**：公网入口是 frp TCP 隧道，Caddy 本来只能看到 frpc 容器内网 IP；`frpc.toml` 的
+  `resume-site-tcp` 已加 `transport.proxyProtocolVersion = "v2"`，`resume-web` 的 Caddyfile
+  `servers :8080 → listener_wrappers → proxy_protocol`（`allow 172.20.0.0/16`）解析 PROXY 头，
+  日志里的 `remote_ip` 就是访客真实公网 IP。改这两处要同步，否则连接对不上。
+- **看记录**（只读、离线，不联网）：
+
+  ```bash
+  python scripts/visits.py                 # 最近 7 天：页面访问 + 关键动作 + 概览统计
+  python scripts/visits.py --days 1        # 只看今天
+  python scripts/visits.py --all --limit 0 # 全部记录
+  python scripts/visits.py --all-requests  # 连图片/脚本/404 一起看
+  python scripts/visits.py --include-bots  # 把爬虫/脚本/服务商探活也算进来
+  python scripts/visits.py --json          # 输出 JSON 方便自己再加工
+  python scripts/visits.py --log PATH      # 指定其它日志路径（或环境变量 RESUME_VISIT_LOG）
+  ```
+
+  默认按「打开页面 / 下载简历 / 查看微信二维码 / 查看证书」提炼；资源请求、404、常见爬虫/脚本
+  （`curl`、`python-requests`、`HeadlessChrome` 等）、服务商探活（`frps-monitor-probe`、
+  `http-keyword-daemon`）与内网/本机请求不计入顶部统计。表格里能看到时间、类型、IP、设备
+  （桌面/手机/平板/机器人）、环境（系统 · 浏览器）与来源（Referer 域名，空为直接访问）。
+- **别外传**：访问日志含访客 IP，属于个人信息，只留本机；不要提交进仓库、不要放进 `public/`
+  或 `dist/`、不要上传到任何地方。清空记录：先 `docker stop resume-web`，删除
+  `D:\program\app\resume-web\logs\` 下的 `access*.log`，再 `docker start resume-web`
+  （别在容器运行时原地截断日志，写入偏移会留下空洞）。
+- 这套记录依赖本机自托管（Caddy + frp）；以后若改部署到 GitHub Pages / 对象存储等纯静态托管，
+  就没有服务端日志了。
+
 ## 改内容（不用动页面结构）
 
 1. **只改 `src/content.js`**：姓名、联系方式、技能、项目、工作/教育经历等全在
@@ -112,7 +146,11 @@ npm run preview    # 预览构建产物
    「写邮件」按钮都走 `data-mailto` / 同一字段，HTML 里不写死邮箱文本）。点文本邮箱
    不会直接打开邮件客户端，而是弹出 `#mail-menu` 选项浮层：选「写邮件」才走 `mailto:`
    并轻提示可改用复制，选「复制邮箱」写入剪贴板并提示地址；联系区另有显式的
-   「写邮件」「复制邮箱」两个按钮。Hero 胶囊分两行：第一行 城市 / 邮箱，
+   「写邮件」「复制邮箱」两个按钮。公网是 HTTP（`IP:端口`）属于非安全上下文，
+   `navigator.clipboard` 不存在，复制统一走 `main.js` 的 `writeClipboard()`：
+   HTTPS / localhost 用 Clipboard API，HTTP 自动回退临时 textarea + `execCommand('copy')`
+   （在点击事件内同步执行），复制成功提示「邮箱已复制：地址」/ 按钮变「已复制 ✓」。
+   Hero 胶囊分两行：第一行 城市 / 邮箱，
    第二行 GitHub / Gitee / 微信（点击弹二维码，与联系区「微信」按钮共用同一弹窗）。
    **手机号不写入此文件**（无 `phone` / `phoneNote` 字段），联系方式为邮箱、GitHub、Gitee
    与微信二维码，详见下方「隐私提醒」。
