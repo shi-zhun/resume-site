@@ -14,7 +14,7 @@
 | 文件 | 职责 | 改动纪律 |
 |---|---|---|
 | `src/content.js` | **简历内容的唯一编辑入口**（`RESUME` 对象） | 改文案/经历/项目只改这里 |
-| `index.html` | 页面骨架、章节结构、图标精灵、纯 CSS 模拟界面（展示窗 mock） | 结构性改动才动；新文字区块优先给容器加 id 交给 content.js 渲染 |
+| `index.html` | 页面骨架、章节结构、图标精灵、纯 CSS 模拟界面（展示窗 mock）、首屏加载层 `#page-loader` 及其内联关键样式/兜底脚本 | 结构性改动才动；新文字区块优先给容器加 id 交给 content.js 渲染；加载层必须保持内联（不能等打包 CSS/JS） |
 | `src/main.js` | 内容渲染 + 全部交互/动效（弹簧、滚动叙事、标签页、弹窗） | 见第 5–7 节规则 |
 | `src/style.css` | 设计令牌（`:root`）+ 全部样式 | 换肤只改令牌；新样式必须进对应区块并补响应式/减动效/打印 |
 | `src/shader.js` | WebGL 液态光影背景 | 只微调颜色/强度，不换实现路线 |
@@ -52,6 +52,7 @@
 原则：原生实现、弹簧优先、快起慢收、克制。任何新动效必须同时考虑 `prefers-reduced-motion`（见第 8 节）。
 
 - 曲线令牌只有两条：`--ease-out: cubic-bezier(0.22,1,0.36,1)`（快起慢收）、`--ease-spring: cubic-bezier(0.34,1.4,0.64,1)`（略微过冲的回弹）。位移/缩放类动效用弹簧曲线，淡入淡出可用 ease-out；不要发明新的 cubic-bezier 或用 linear 做入场。
+- **首屏加载层**（`index.html` 的 `#page-loader` + `#boot-style` + 9s 内联兜底，`src/main.js` 末尾 `revealPage()`）：首帧只显示加载层（`html:not(.page-ready) body > *:not(#page-loader){visibility:hidden}`、`html` 锁滚动），`load` + `document.fonts.ready`（限时 1.4s）+ 最短展示 420ms 后加 `html.page-ready` 与 `html.app-ready`，派发 `page:ready`、调用 `initReveal()` 并淡出移除加载层。**入场动画必须等 `.page-ready`**：Hero 标题 `animation-play-state: paused` 到 `html.page-ready` 才运行；`initReveal()` 只在 `revealPage()` 里调用（不要在加载层期间先观察，否则入场在遮罩后空放）；引导人物 `greet` 的 `loadeddata` 等 `page:ready` 再 `startGreet()`。新增首屏关键资源若需参与等待，接进 `Promise.all([pageLoaded, fontsReady, ...])`；不要删掉内联兜底与 `:not(.app-ready)` 可见性回溯规则（脚本加载失败时仍能露出静态内容）。
 - 滚动入场 `.reveal`：初始 `opacity:0; translateY(30px)`，进入视口（IntersectionObserver，threshold 0.10、rootMargin 底部 -6%）加 `.in` 后过渡 900ms ease-out，延迟用 CSS 变量 `--rd`；入场结束 JS 加 `.settled` 摘掉 transition，让倾斜弹簧接管 `transform`——**不要改这套交接逻辑**，否则卡片 transform 会打架。
 - 弹簧物理在 `main.js`：磁吸按钮（刚度 0.16、阻尼 0.72、上限 14px）、3D 倾斜卡片（perspective 900px、刚度 0.11、阻尼 0.80，角度由 `data-tilt` 给）均走 `springLoop` 的速度+阻尼回弹并带轻微过冲停稳；只对 `pointer:fine` 且非 reduced-motion 启用。聚光灯用 `--mx/--my` 变量驱动 `.spot-card::before/::after`，新卡片要聚光就加 `spot-card` 类（暗底加 `spot-dark`）。
 - 数字计数：`data-count`/`data-suffix`，1600ms easeOutQuart，千分位格式；文案逐字点亮（`.scrub-text .w`，文案上沿越过视口 82% 开始、45% 时全亮）；时间线进度线 `scaleY` 随滚动绘制；Hero 内容离场视差（下移 90px + 轻微缩放淡出），均由 `initScrollFx` 的 rAF 节流主循环驱动，不要再另起一个 scroll 监听做同类事。
@@ -67,7 +68,7 @@
 - **微信二维码弹窗**：首屏胶囊里的微信 chip 与联系区 `.wechat-trigger`（均为 `[data-wechat-open]`，`aria-haspopup="dialog"`、`aria-controls="wechat-overlay"`；首屏微信 chip 是 `.chip-link > button`，与 GitHub / Gitee 胶囊同款蓝描边悬停反色）点击调用 `initWechatModal`（在 `initThanksModal` 之后、`initDownloadTip` 之前初始化，自动收集全部 `[data-wechat-open]`）；弹窗 `#wechat-overlay` 复用 `.thanks-overlay` / `.thanks-card` 结构与动画，加 `.wechat-overlay` / `.wechat-card` 修饰；图片 `[data-wechat-qr]` 的 `src/alt` 由 `renderContent()` 从 `profile.wechatQr` / `profile.wechatQrAlt` 写入，文案走 `wechat.*` 字段；关闭走 `[data-wechat-close]` 属性委托（× / 底部关闭 / 背景），Esc 关闭，关闭后焦点回到触发的微信入口。二维码图片「点击才加载」靠 `loading="lazy"`，别改回内联 base64 或写死路径。
 - **感谢弹窗触发**：页脚进入视口（threshold 0.2）且已真实滚动（`scrollY > 0.5*innerHeight`）后延迟 `THANKS_DELAY = 1200ms` 弹出（`initThanksModal` 顶部常量，可按体感微调；无 IntersectionObserver 的滚动兜底分支同样延迟），本次加载只弹一次。任何「读到终点」类弹窗都要带滚动守卫 + 一次性标记，防止大视口开页即弹或反复骚扰。
 - **邮箱联系入口**：`profile.email` 是唯一数据源。Hero 邮箱 chip（第一行：城市 / 邮箱；第二行：GitHub / Gitee / 微信）、联系区邮箱地址、下载提示窗地址与联系区「写邮件」按钮都带 `data-mailto`，`renderContent()` 统一设为 `mailto:` 地址。**文本类入口（`[data-mailto]:not(.btn)`）点击不直接打开客户端**，而是 `preventDefault()` 后把 `#mail-menu`（`.mail-menu`，`role="menu"`）定位到触发元素附近并聚焦首项：两项依次是「写邮件」（`#mail-menu-compose`，点击才走 `mailto:`，`#mail-toast` 提示可改写邮件为复制）与「复制邮箱」（`#mail-menu-copy`，写剪贴板并提示地址）；菜单支持 Esc 关闭并回焦点、Tab 关闭回触发元素、上下方向键循环、点外部/滚动/缩放关闭，`aria-haspopup/aria-expanded/aria-controls` 同步。联系区显式「写邮件」`a.btn` 直接走 mailto、「复制邮箱」按钮走 `navigator.clipboard` 兜底。不要在 HTML 里写死邮箱文本、`data-email` 或单独维护 `mailto:` 地址。
-- **证书查看器**：数据在 `content.js` 的 `education.honors[]`，每项 `{group, icon, color, title, meta, certs:[{image, meta}]}`；同赛事多奖项合并为一条、`certs` 放该条目的多张证书（兼容旧单张 `image` 字段）。卡片标题+汇总副标题，点开查看器在**当前条目的 certs 内**循环切换（`n / 总数`），单张时隐藏 `.cert-controls`；加载失败/无图回退详情占位。分组由 `education.honorGroups`（`id/label/metric/en`）控制，列表是两列紧凑网格，组标题带条目数与证书张数。
+- **证书查看器**：数据在 `content.js` 的 `education.honors[]`，每项 `{group, icon, color, title, meta, certs:[{image, meta}]}`；同赛事多奖项合并为一条、`certs` 放该条目的多张证书（兼容旧单张 `image` 字段）。卡片标题+汇总副标题，点开查看器在**当前条目的 certs 内**循环切换（`n / 总数`），单张时隐藏 `.cert-controls`；加载失败/无图回退详情占位。分组由 `education.honorGroups`（`id/label/metric/en`）控制，列表是两列紧凑网格，组标题带条目数与证书张数。**滑动切换**：`.cert-card` 上 pointerdown/move/up（触屏横滑 + 鼠标拖拽）切证书：忽略起点在 `button` 上的按下，单张条目不接管；先判方向（`|dx| > |dy|*1.2` 才算横向，纵向直接放弃把滚动留给卡片内滚），`|dx| ≥ 48px` 才切换；`.cert-card` 设 `touch-action: pan-y`，证书 `img` `draggable="false"` + `-webkit-user-drag:none`；按钮与 ←/→ 方向键保留。**滑动动效**：`render(i, dir)` 第二参数 `dir`（1 下一张从右滑入 / -1 上一张从左滑入 / 0 初始不播），新内容套 `.cert-media.slide-next` 或 `.slide-prev`（子元素 `certSlideInNext/Prev` 340ms `--ease-out`，`both` 填充）；拖拽中横向时 JS 把 `#cert-media` 按 `dx*0.38` 限幅 ±72px 跟手位移、透明度最低 0.72、内联 `transition:none`，松手未达阈值清掉内联值由 `.cert-media` 自身 `transition: transform 260ms, opacity 200ms` 弹回；达到阈值先瞬清偏移再 `render(certIndex + dir, dir)`。所有按钮/方向键/拖拽切换都必须传方向；`prefers-reduced-motion` 下不加方向类且不做拖拽位移（`.cert-media > *` 已进 reduce 动画屏蔽名单）。
 
 ## 7. 图标规则
 
@@ -105,6 +106,7 @@
 3. 项目经历：切换到第二个项目再切回，计数/箭头禁用态正确；展示窗五个标签可切换、自动轮播正常。
 4. 滑到底：感谢弹窗出现（× / 背景 / Esc 都能关，关掉后不再弹）；点一条获奖：证书查看器打开、能切换、× 能关。
 5. 首屏胶囊：点第二行的「微信 二维码」打开二维码弹窗，Esc / 背景 / × / 底部关闭都能关且焦点回到该胶囊；联系区点「微信 · 查看二维码」同样打开弹窗，关闭后滚动解锁、焦点回到「微信」按钮。
+6. 首屏加载：弱网/清缓存刷新时先只看到 `#page-loader`（无未套样式的骨架），就绪后淡出并正常播放入场动画与人物招呼；证书查看器点下一张/上一张有方向滑入动画，拖拽跟手、小位移弹回。
 5. 改动涉及样式时，顺带看一眼 ≤734px 的移动布局和打印预览（Ctrl+P）。
 
 ## 12. 一句话总结

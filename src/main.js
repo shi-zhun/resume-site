@@ -868,18 +868,28 @@ function initCertLightbox() {
   }
 
   // 同一奖项条目可含多张证书：只在当前条目的证书之间循环切换
-  function render(i = certIndex) {
+  // dir：0 首次渲染；1 下一张（从右滑入）；-1 上一张（从左滑入）
+  function render(i = certIndex, dir = 0) {
     const h = honors[entryIndex];
     const certs = honorCerts(h);
     certIndex = certs.length ? (i + certs.length) % certs.length : 0;
     const cert = certs[certIndex];
+    media.style.transition = '';
+    media.style.transform = '';
+    media.style.opacity = '';
     if (cert?.image) {
-      media.innerHTML = `<img src="${escHtml(cert.image)}" alt="${escHtml(`${h.title} · ${cert.meta || ''}证书`)}" />`;
+      media.innerHTML = `<img src="${escHtml(cert.image)}" alt="${escHtml(`${h.title} · ${cert.meta || ''}证书`)}" draggable="false" />`;
       media.querySelector('img')?.addEventListener('error', () => {
         media.innerHTML = placeholderHtml(h, true);
+        media.classList.remove('slide-next', 'slide-prev');
       }, { once: true });
     } else {
       media.innerHTML = placeholderHtml(h);
+    }
+    media.classList.remove('slide-next', 'slide-prev');
+    if (dir && !REDUCED) {
+      // 新节点套上方向类名即滑入；连续点击/切换也会重新播放
+      media.classList.add(dir > 0 ? 'slide-next' : 'slide-prev');
     }
     if (titleEl) titleEl.textContent = h.title;
     if (metaEl) metaEl.textContent = cert?.meta || h.meta || '';
@@ -929,8 +939,73 @@ function initCertLightbox() {
   overlay.addEventListener('click', (e) => {
     if (e.target.closest('[data-cert-close]')) closeCert();
   });
-  prevBtn?.addEventListener('click', () => render(certIndex - 1));
-  nextBtn?.addEventListener('click', () => render(certIndex + 1));
+  prevBtn?.addEventListener('click', () => render(certIndex - 1, -1));
+  nextBtn?.addEventListener('click', () => render(certIndex + 1, 1));
+
+  // 滑动切换：触屏横滑 / 鼠标拖拽当前条目的证书（纵向手势留给 .cert-card 内滚动）
+  // 拖动时画面跟手位移并略微变淡；松手达到阈值按方向滑入下一张，否则弹回原位
+  const cardEl = overlay.querySelector('.cert-card');
+  if (cardEl) {
+    let drag = null;
+    const settleDrag = () => {
+      // 先恢复 CSS 过渡，再清掉跟手偏移，画面会弹回原位
+      media.style.transition = '';
+      media.style.transform = '';
+      media.style.opacity = '';
+    };
+    cardEl.addEventListener('pointerdown', (e) => {
+      if (!open || e.button > 0 || e.target.closest('button')) return;
+      if (honorCerts(honors[entryIndex]).length <= 1) return;
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, decided: false, horizontal: false };
+      try { cardEl.setPointerCapture(e.pointerId); } catch { /* noop */ }
+    });
+    cardEl.addEventListener('pointermove', (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.x;
+      const dy = e.clientY - drag.y;
+      if (!drag.decided) {
+        if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+        drag.decided = true;
+        drag.horizontal = Math.abs(dx) > Math.abs(dy) * 1.2;
+      }
+      if (!drag.horizontal) {
+        drag = null; // 纵向：不拦截，交给卡片原生滚动
+        return;
+      }
+      if (REDUCED) return;
+      const damped = Math.max(-72, Math.min(72, dx * 0.38));
+      media.style.transition = 'none';
+      media.style.transform = `translateX(${damped.toFixed(1)}px)`;
+      media.style.opacity = String(Math.max(0.72, 1 - Math.abs(damped) / 260));
+    });
+    const endDrag = (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const d = drag;
+      drag = null;
+      if (!d.decided || !d.horizontal) return;
+      const dx = e.clientX - d.x;
+      const dy = e.clientY - d.y;
+      const enough = Math.abs(dx) >= 48 && Math.abs(dx) >= Math.abs(dy) * 1.2;
+      if (enough && honorCerts(honors[entryIndex]).length > 1) {
+        // 先把拖动偏移瞬移归零，再让新内容按方向滑入，避免两段位移叠加
+        media.style.transition = 'none';
+        media.style.transform = '';
+        media.style.opacity = '';
+        void media.offsetWidth;
+        media.style.transition = '';
+        const dir = dx < 0 ? 1 : -1;
+        render(certIndex + dir, dir);
+      } else {
+        settleDrag();
+      }
+    };
+    cardEl.addEventListener('pointerup', endDrag);
+    cardEl.addEventListener('pointercancel', () => {
+      if (!drag) return;
+      drag = null;
+      settleDrag();
+    });
+  }
   document.addEventListener('keydown', (e) => {
     if (!open) return;
     if (e.key === 'Escape') {
@@ -939,11 +1014,11 @@ function initCertLightbox() {
     }
     const certCount = honorCerts(honors[entryIndex]).length;
     if (certCount > 1 && e.key === 'ArrowRight') {
-      render(certIndex + 1);
+      render(certIndex + 1, 1);
       return;
     }
     if (certCount > 1 && e.key === 'ArrowLeft') {
-      render(certIndex - 1);
+      render(certIndex - 1, -1);
       return;
     }
     if (e.key !== 'Tab') return;
@@ -1220,7 +1295,6 @@ function initDownloadTip() {
   });
 }
 
-initReveal();
 initCounters();
 initTabs();
 initProjects();
@@ -1232,3 +1306,47 @@ initThanksModal();
 initWechatModal();
 initDownloadTip();
 initCharacter();
+
+// ---------- 首屏加载层：资源就绪后再揭开页面 ----------
+// 加载层本身内联在 index.html（无外部 CSS 也能先显示）；这里在样式、字体、首屏图与脚本都就绪后
+// 给 <html> 加 .page-ready，加载层淡出同时才播放入场动画，避免先闪出未套样式/未填内容的骨架。
+const rootEl = document.documentElement;
+const bootStart = performance.now();
+const MIN_LOADER_MS = 420; // 最低展示时长：本地秒开时也保留清晰的「加载 → 揭示」过渡
+let revealStarted = false;
+
+function revealPage() {
+  if (revealStarted) return;
+  revealStarted = true;
+  clearTimeout(window.__bootFailsafe);
+  rootEl.classList.add('page-ready');
+  rootEl.classList.add('app-ready');
+  document.dispatchEvent(new Event('page:ready'));
+  initReveal();
+  const loader = document.getElementById('page-loader');
+  if (!loader) return;
+  if (REDUCED) {
+    loader.remove();
+    return;
+  }
+  // 等透明度过渡结束（420ms）再移出 DOM，期间保持 pointer-events: none
+  setTimeout(() => loader.remove(), 480);
+}
+
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const fontsReady = document.fonts?.ready
+  ? Promise.race([document.fonts.ready.catch(() => {}), wait(1400)])
+  : Promise.resolve();
+const pageLoaded = document.readyState === 'complete'
+  ? Promise.resolve()
+  : new Promise((resolve) => addEventListener('load', resolve, { once: true }));
+Promise.all([
+  pageLoaded,
+  fontsReady,
+  wait(Math.max(0, MIN_LOADER_MS - (performance.now() - bootStart))),
+]).then(revealPage);
+// 主资源异常卡住时也撤回加载层（确保任何情况下页面最终都会揭示）
+window.__bootFailsafe = setTimeout(() => {
+  if (!revealStarted) revealPage();
+  else document.getElementById('page-loader')?.remove();
+}, 9000);

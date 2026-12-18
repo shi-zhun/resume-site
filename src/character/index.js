@@ -171,10 +171,16 @@ export function initCharacter() {
     });
   }
 
+  // 首屏加载层撤掉（html.page-ready / page:ready 事件）后再开始招呼，避免动画在加载层后面空放
+  const startGreetWhenRevealed = () => {
+    if (document.documentElement.classList.contains('page-ready')) startGreet();
+    else document.addEventListener('page:ready', startGreet, { once: true });
+  };
+
   greet.addEventListener('loadeddata', () => {
     if (greetReady) return;
     greetReady = true;
-    startGreet();
+    startGreetWhenRevealed();
   });
 
   // ---------- look 素材按需加载（招呼开始后再取） ----------

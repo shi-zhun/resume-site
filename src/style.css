@@ -287,7 +287,10 @@ a:hover { text-decoration: underline; }
   display: block;
   transform: translateY(110%);
   animation: lineUp 1100ms var(--ease-out) forwards;
+  /* 等首屏加载层撤掉（html.page-ready）再播放入场，避免动画在加载层后面空放 */
+  animation-play-state: paused;
 }
+html.page-ready .hero h1 .line-inner { animation-play-state: running; }
 .hero h1 .line-mask:nth-child(2) .line-inner { animation-delay: 140ms; }
 @keyframes lineUp { to { transform: translateY(0); } }
 
@@ -1226,6 +1229,7 @@ body.thanks-locked, body.cert-locked, body.wechat-locked { overflow: hidden; }
   overflow-x: hidden; overflow-y: auto;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
+  touch-action: pan-y; /* 纵向滚动留在卡片内，横向滑动交给 js 切证书 */
   color: var(--dark-text-1);
   background: linear-gradient(180deg, rgba(38, 38, 44, 0.96), rgba(12, 12, 14, 0.98));
   border: 1px solid rgba(255, 255, 255, 0.18);
@@ -1242,8 +1246,22 @@ body.thanks-locked, body.cert-locked, body.wechat-locked { overflow: hidden; }
   border-radius: 18px; overflow: hidden;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.10);
+  /* 跟手拖拽时 JS 直接改 transform/opacity；松手清掉内联值后由这里弹回 */
+  transition: transform 260ms var(--ease-out), opacity 200ms ease;
+  will-change: transform;
 }
-.cert-media img { width: 100%; height: 100%; max-height: 60vh; object-fit: contain; background: #fff; display: block; }
+/* 滑动切换：新证书按方向滑入并淡入（下一张从右来，上一张从左来） */
+.cert-media.slide-next > * { animation: certSlideInNext 340ms var(--ease-out) both; }
+.cert-media.slide-prev > * { animation: certSlideInPrev 340ms var(--ease-out) both; }
+@keyframes certSlideInNext {
+  from { opacity: 0; transform: translateX(44px) scale(0.985); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+@keyframes certSlideInPrev {
+  from { opacity: 0; transform: translateX(-44px) scale(0.985); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+.cert-media img { width: 100%; height: 100%; max-height: 60vh; object-fit: contain; background: #fff; display: block; user-select: none; -webkit-user-select: none; -webkit-user-drag: none; }
 .cert-placeholder {
   display: flex; flex-direction: column; align-items: center; gap: 12px;
   text-align: center; color: var(--dark-text-2); padding: 52px 24px;
@@ -1442,7 +1460,7 @@ body.cursor-labeled .cursor-tag { opacity: 1; }
   .cursor-glow, .cursor-tag, .cursor-ripple { display: none !important; }
   .thanks-card, .thanks-backdrop, .thanks-icon-wrap, .thanks-beat,
   .thanks-eyebrow, .thanks-title, .thanks-desc, .thanks-actions,
-  .cert-card, .cert-backdrop, .mail-menu { animation: none !important; }
+  .cert-card, .cert-backdrop, .cert-media > *, .mail-menu { animation: none !important; }
   .thanks-spark { display: none !important; }
   .character-bubble { animation: none; }
   .character-switch { display: none; }
