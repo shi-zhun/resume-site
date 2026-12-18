@@ -1,2 +1,0 @@
-# 把证书图片放这个目录，然后在 src/content.js 的 education.honors[].image 填相对路径，
-# 例如 certificates/scholarship.jpg。教育背景里的获奖条目即可点开看大图。

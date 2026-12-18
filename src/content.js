@@ -31,6 +31,9 @@ export const RESUME = {
     gitee: 'https://gitee.com/shi-zhun',
     giteeText: 'gitee.com/shi-zhun',
     giteeHandle: '@shi-zhun',
+    // 微信二维码：public/ 下的文件名；联系区「微信」按钮点击后弹窗展示（二维码图不含手机号）
+    wechatQr: 'wechat-qr.jpg',
+    wechatQrAlt: '石准的微信二维码',
     avatar: 'avatar.jpg',
     avatarAlt: '石准个人照片',
   },
@@ -50,6 +53,14 @@ export const RESUME = {
     email: '发邮件获取完整版',
     cancel: '取消',
     mailSubject: '申请获取完整版简历',
+  },
+
+  // 点击「微信」入口弹出的二维码弹窗文案（二维码图片见 profile.wechatQr）
+  wechat: {
+    eyebrow: 'WeChat',
+    title: '微信扫码添加好友',
+    desc: '打开微信「扫一扫」，识别二维码添加好友；添加时请备注来意，仅用于招聘沟通。',
+    close: '关闭',
   },
 
   hero: {
@@ -271,20 +282,110 @@ export const RESUME = {
   education: {
     school: '怀化学院',
     meta: '计算机科学与技术 · 本科 · 2018.09 - 2022.06',
-    // 获奖/证书条目(可点开站内查看): image 填证书图片在 public/ 下的路径
-    // (如 'certificates/scholarship.jpg', 图片放 public/certificates/ 目录);
-    // 不填则点开显示详情面板。等图片放好后把 image 一填就能看原图。
+    summary: '在读期间获国家级、省级及校级计算机竞赛奖项、奖学金与文体活动荣誉，证书原件均可在下方逐一点开查看。',
+    honorsTitle: '获奖与证书',
+    honorsMeta: 'Honors & Certificates · 点击任一条查看证书大图',
+    // 获奖/证书分组（按 honors 排列顺序连续分组，列表内显示分组小标题）。
+    // 同一赛事/活动的多个奖项合并成一条（certs 数组），点开后在查看器内左右切换该条目的几张证书。
+    honorGroups: [
+      { id: 'cs', label: '计算机相关', metric: '计算机类证书', en: 'CS · COMPETITIONS' },
+      { id: 'other', label: '其他荣誉', metric: '其他证书', en: 'OTHER HONORS' },
+    ],
+    // 获奖/证书条目：title 只放赛事/荣誉名称（单行易扫读），meta 汇总该条目的奖项；
+    // certs[] 中每一项对应一张证书（image 填 public/ 下相对路径，meta 写该张证书上的具体奖项）。
     honors: [
-      { icon: 'graduation-cap', color: 'blue', title: '国家励志奖学金 ×2', meta: '2018-2019、2020-2021', image: '' },
-      { icon: 'award', color: 'violet', title: '校级甲等奖学金', meta: '2019-2020', image: '' },
-      { icon: 'trophy', color: 'green', title: '中国大学生计算机设计大赛 · 全国三等奖 / 中南赛区一等奖', meta: '2021', image: '' },
-      { icon: 'trophy', color: 'blue', title: '蓝桥杯 Java 湖南赛区二等奖 ×2', meta: '2020、2021', image: '' },
-      { icon: 'code', color: 'violet', title: '湖南省大学生计算机程序设计竞赛 · 三等奖', meta: '2020', image: '' },
+      // ---- 计算机相关：学科竞赛（国家级 / 省级） ----
+      {
+        group: 'cs', icon: 'trophy', color: 'blue', title: '中国大学生计算机设计大赛',
+        meta: '全国三等奖 · 中南地区赛一 / 二 / 三等奖',
+        certs: [
+          { image: 'certificates/ccdc-14th-national-3rd.jpg', meta: '全国三等奖 · 2021 · 第14届 · 软件应用与开发' },
+          { image: 'certificates/ccdc-14th-central-1st.jpg', meta: '中南地区赛一等奖 · 2021 · 第14届' },
+          { image: 'certificates/ccdc-14th-central-2nd.jpg', meta: '中南地区赛二等奖 · 2021 · 第14届' },
+          { image: 'certificates/ccdc-13th-central-3rd.jpg', meta: '中南地区赛三等奖 · 2020 · 第13届' },
+        ],
+      },
+      {
+        group: 'cs', icon: 'code', color: 'blue', title: '蓝桥杯全国软件和信息技术专业人才大赛',
+        meta: '湖南赛区二等奖 ×2 · 2020、2021',
+        certs: [
+          { image: 'certificates/lanqiao-12th-hunan-java-b-2nd.jpg', meta: '湖南赛区二等奖 · 2021 · 第12届 · 软件开发大学 B 组' },
+          { image: 'certificates/lanqiao-11th-hunan-java-b-2nd.jpg', meta: '湖南赛区二等奖 · 2020 · 第11届 · 软件开发大学 B 组' },
+        ],
+      },
+      {
+        group: 'cs', icon: 'code', color: 'violet', title: '湖南省大学生计算机程序设计竞赛',
+        meta: '三等奖 · 2020 · 第16届 · “强智杯”应用开发类',
+        certs: [{ image: 'certificates/hncp-16th-app-dev-3rd.jpg', meta: '三等奖 · 2020 · 第16届 · “强智杯”应用开发类' }],
+      },
+      {
+        group: 'cs', icon: 'code', color: 'green', title: '传智杯全国大学生 IT 技能大赛',
+        meta: '全国区域赛三等奖 · 2021 · 第3届 · 程序设计赛道 B 组',
+        certs: [{ image: 'certificates/chuanzhibei-3rd-regional-3rd.jpg', meta: '全国区域赛三等奖 · 2021 · 第3届 · 程序设计赛道 B 组' }],
+      },
+      {
+        group: 'cs', icon: 'code', color: 'green', title: '全国高等学校计算机能力挑战赛',
+        meta: '华中区域三等奖 · 2020 · 程序设计赛（Java）',
+        certs: [{ image: 'certificates/nc3cc-java-central-3rd.jpg', meta: '华中区域三等奖 · 2020 · 程序设计赛（Java）' }],
+      },
+      {
+        group: 'cs', icon: 'code', color: 'blue', title: '团体程序设计天梯赛',
+        meta: '全国总决赛成功参赛奖 · 2020',
+        certs: [{ image: 'certificates/gplt-2020-final-participation.jpg', meta: '全国总决赛成功参赛奖 · 2020' }],
+      },
+      {
+        group: 'cs', icon: 'code', color: 'blue', title: '怀化学院蓝桥杯校内选拔赛',
+        meta: 'Java 组一等奖 · 2020',
+        certs: [{ image: 'certificates/lanqiao-campus-selection-java-1st.jpg', meta: 'Java 组一等奖 · 2020' }],
+      },
+      // ---- 计算机相关：校内竞赛 ----
+      {
+        group: 'cs', icon: 'trophy', color: 'violet', title: '怀化学院大学生计算机设计大赛选拔赛',
+        meta: '一等奖 · 2021 / 三等奖 · 2020',
+        certs: [
+          { image: 'certificates/hhtc-10th-design-selection-1st.jpg', meta: '一等奖 · 2021 · 第10届' },
+          { image: 'certificates/hhtc-9th-design-selection-3rd.jpg', meta: '三等奖 · 2020 · 第9届' },
+        ],
+      },
+      {
+        group: 'cs', icon: 'code', color: 'violet', title: '怀化学院大学生计算机程序设计竞赛',
+        meta: '三等奖 · 2019 · 第12届',
+        certs: [{ image: 'certificates/hhtc-12th-programming-3rd.jpg', meta: '三等奖 · 2019 · 第12届' }],
+      },
+      // ---- 其他荣誉：奖学金 / 综合荣誉 / 文体活动 ----
+      {
+        group: 'other', icon: 'graduation-cap', color: 'blue', title: '国家励志奖学金 ×2',
+        meta: '2018-2019、2020-2021 学年 · 1 张证书',
+        certs: [{ image: 'certificates/national-endeavor-scholarship-2019.jpg', meta: '2018-2019 学年 · 2020-2021 学年证书图片暂缺' }],
+      },
+      {
+        group: 'other', icon: 'graduation-cap', color: 'violet', title: '怀化学院三好学生 · 甲等奖学金',
+        meta: '2019-2020 学年',
+        certs: [{ image: 'certificates/school-first-class-scholarship-2020.jpg', meta: '2019-2020 学年' }],
+      },
+      {
+        group: 'other', icon: 'star', color: 'green', title: '优秀共青团员',
+        meta: '2018-2019 年度',
+        certs: [{ image: 'certificates/outstanding-league-member-2019.jpg', meta: '2018-2019 年度' }],
+      },
+      {
+        group: 'other', icon: 'heart', color: 'violet', title: '优秀演员',
+        meta: '2018 · 建校 60 周年教学汇报演出',
+        certs: [{ image: 'certificates/outstanding-actor-2018.jpg', meta: '2018 · 建校 60 周年教学汇报演出' }],
+      },
+      {
+        group: 'other', icon: 'trophy', color: 'green', title: '怀化学院第十六届春季运动会',
+        meta: '旱地龙舟一等奖 · 板鞋迎面接力三等奖 · 2019',
+        certs: [
+          { image: 'certificates/sports-meet-dragon-boat-1st-2019.jpg', meta: '旱地龙舟一等奖 · 2019' },
+          { image: 'certificates/sports-meet-relay-3rd-2019.jpg', meta: '板鞋迎面接力三等奖 · 2019' },
+        ],
+      },
     ],
   },
 
-  contactLead: '如果您的团队正在找 AI Agent 开发、AI 应用开发、全栈开发或 Java 后端开发方向的伙伴，欢迎通过邮箱联系我；想先看看代码和项目，也可以直接去我的 GitHub。',
-  contactNote: '电话与微信不在页面公开，会在回复的简历附件中提供（站内下载为脱敏版）。',
+  contactLead: '如果您的团队正在找 AI Agent 开发、AI 应用开发、全栈开发或 Java 后端开发方向的伙伴，欢迎通过邮箱或微信联系我；想先看看代码和项目，也可以直接去我的 GitHub。',
+  contactNote: '电话不在页面公开，会在回复的简历附件中提供（站内下载为脱敏版）；微信可点击上方「微信」查看二维码添加。',
 
   thanks: {
     eyebrow: 'Thank you for reading',

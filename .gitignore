@@ -6,3 +6,6 @@ dist/
 .env
 .env.*
 !.env.example
+
+# WorkBuddy 预览生成的临时索引文件
+*.miora

@@ -20,13 +20,14 @@
 | `src/shader.js` | WebGL 液态光影背景 | 只微调颜色/强度，不换实现路线 |
 | `src/character/config.js` | **人物追踪/交互/气泡文案的唯一配置入口**（`LOOK_CONFIG` / `INTERACTION_CONFIG` / `CHARACTER_UI_CONFIG`） | 改方向环、回正、阻尼、气泡文字只改这里；`index.html` 里的 `#character-bubble` 只留空节点，禁止再写一份文案 |
 | `public/avatar.jpg` | 头像照片 | 替换文件即可 |
+| `public/wechat-qr.jpg` | 联系区「微信」入口弹窗展示的二维码（路径在 `profile.wechatQr`，弹窗文案在 `content.js` 的 `wechat`） | 只放裁掉昵称/地区/手机号的二维码本体（正方形带白边）；它是公开静态资源会被采集，换码直接覆盖此文件 |
 | `public/resume.pdf` | 「简历下载」按钮指向的文件（文案在 `content.js` 的 `labels.downloadShort` / `labels.downloadResume`；点击先弹 `downloadTip` 去敏版提示） | 只放**脱敏版**（不含手机号）；带手机号的正式 PDF 作为邮件/聊天附件单独投递，不进 `public/`。**当前仍是占位文件**（见第 10 节） |
-| `public/certificates/` | 证书图片（`content.js` 里 `honors[].image` 填相对路径） | 见第 7 节证书查看器 |
+| `public/certificates/` | 证书图片（`content.js` 里 `honors[].certs[].image` 填相对路径），**只放编号部分打码、证件号全遮且去元数据的网页版**，原图不进仓库 | 见第 7 节证书查看器、第 10 节隐私要求 |
 
 ## 3. 内容编辑规则（最高优先）
 
 - **改简历内容只改 `src/content.js`**，不要直接改 `index.html` 里的文字（骨架里的文字多为空占位，运行时由数据填充）。包括：个人信息、联系方式、经验数字、技能卡片、项目文案/链接、展示窗五面板文案、工作经历、教育荣誉、感谢弹窗文案。
-- **手机号不进仓库与页面**：对外联系方式只保留 `profile.email` + GitHub / Gitee；`content.js` 不设 `phone` / `phoneNote` 字段，`index.html` 不放电话 chip、电话卡片或 `i-phone` 图标，`style.css` 不保留电话样式。手机号只体现在对外投递的正式简历 PDF 附件里；不要以「临时显示」「点击显示」等理由把手机号加回来（细节见第 10 节与 README 隐私提醒）。
+- **手机号不进仓库与页面**：对外联系方式为 `profile.email` + GitHub / Gitee + 微信二维码（联系区「微信」按钮弹窗展示 `public/wechat-qr.jpg`，路径在 `profile.wechatQr`）；`content.js` 不设 `phone` / `phoneNote` 字段，`index.html` 不放电话 chip、电话卡片或 `i-phone` 图标，`style.css` 不保留电话样式。手机号只体现在对外投递的正式简历 PDF 附件里；不要以「临时显示」「点击显示」等理由把手机号加回来（细节见第 10 节与 README 隐私提醒）。
 - 字段名带 `Html` 的（`pointsHtml`、`titleHtml`、`terminalHtml`、`valueHtml`）可写简单 HTML（`<strong>`、`<br/>`）；其余字段一律纯文本，渲染时转义，不要假设能写标签。
 - 加工作经历往 `experience` 加一项；加技能往 `skills.cards` 加一项或给现有卡片 `tags` 加一行。
 - 加项目：`projects` 数组加一项（标签、页码自动生成），并在 `index.html` 复制一份项目 02 的 `.project-slide` 骨架、把 `id` 改为 `project-<该项 id>`，非首个页加 `inert` + `aria-hidden="true"`。骨架内的 `.p-title/.p-meta/.p-links/.p-copy-*/.p-terminal/.p-gates/.p-note` 钩子不要改名。
@@ -42,7 +43,7 @@
   - 交互：`--blue:#0071e3`、`--blue-hover:#0077ed`；圆角 `--radius-card:28px`、`--radius-inner:18px`；导航高 `--nav-h:48px`
   - 字体：系统字体栈（`-apple-system … PingFang SC … Microsoft YaHei`）；仅数字/代码/页码用 `--font-mono`（JetBrains Mono，本地 woff2）
 - 排版纪律：容器 `max-width:1024px`、左右内边距 24px；章节纵向留白 128px（≤1068px 时 96px，≤734px 时 72px）；大标题 `.display` 为 `clamp(40px,6vw,72px)`、字距收紧（约 -0.028em），其中的 `<em>` 走灰渐变文字；眉题 `.eyebrow` 14px 大写字母间距 0.14em。按钮一律胶囊形（圆角 980px），主按钮 Apple 蓝、次按钮毛玻璃描边。
-- 导航：48px 毛玻璃（`rgba(22,22,23,.8)` + saturate(180%) blur(20px)），滚动超过 8px 加阴影；当前章节由 IntersectionObserver 高亮（rootMargin `-38% 0px -52%`）。字号参照 DrWork 演示系统：品牌 15px/600、导航链接 14px（内边距 6px 13px）、下载按钮 14px；≤1068px 时链接内边距收窄为 6px 9px，≤734px 隐藏站内导航。
+- 导航：48px 毛玻璃（`rgba(22,22,23,.8)` + saturate(180%) blur(20px)），滚动超过 8px 加阴影；当前章节由 IntersectionObserver 高亮（rootMargin `-38% 0px -52%`）。字号参照 DrWork 演示系统：品牌 15px/600、导航链接 14px（内边距 6px 13px）、下载按钮 14px；≤1068px 时链接内边距收窄为 6px 9px；**≤734px 不隐藏导航**，头部变两行（`--nav-h:88px`：顶行品牌 + 下载按钮 46px，第二行横向可滑的胶囊目录 42px，`.site-nav` `overflow-x:auto` + 隐藏滚动条 + 左右 `-24px` 出血），`initNav` 在当前章节切到视口外链接时横向平滑居中该链接（reduced-motion 时 `auto`）。
 - 图片：只用真实照片（头像 `public/avatar.jpg`，圆形裁切、`object-position` 已按人脸调好）。不要生成图、不要用网络图、不要用 emoji 当图标。
 
 ## 5. 动效规则（核心，不要跑偏）
@@ -60,11 +61,12 @@
 ## 6. 交互组件规则
 
 - **展示窗标签**（DrWork 五个功能）：`initTabs()` 的选择器必须限定 `.showcase-zone [role="tab"]`，滑块指示层用弹簧（520ms）；6 秒自动轮播，悬停/聚焦/页面隐藏时暂停；键盘左右键循环、Home/End 到首尾。新增 `role="tab"` 的组件必须在自己的 init 里限定作用域，**绝不能**用全局 `[role="tab"]` 查询（两个标签组会互相干扰，这是改过的坑）。
-- **多项目横向切换**：`initProjects()`，轨道 flex 横滑 `translateX(-index*100%)`，过渡 680ms `--ease-spring`；标签在 `.project-tabs` 上（roving tabindex，键盘左右键循环），左右箭头到头禁用，计数 `01 / 02` 与进度线 `scaleX` 同步；触摸横滑仅认触摸指针、水平位移 >56px 且横向为主，不拦截纵向滚动。非当前页必须 `inert` + `aria-hidden`（滑出可视区后不得能 Tab 到）。打印时轨道取消 transform、所有项目纵向展开。
-- **弹窗统一契约**（感谢窗、下载提示窗、证书查看器共用）：打开时锁定滚动（`body.thanks-locked` / `body.download-locked` / `body.cert-locked`）、焦点移入可操作项/关闭按钮、Esc 关闭、点背景关闭、Tab 焦点陷阱、关闭后焦点回触发元素；**每个关闭触发器必须挂对应的 `data-thanks-close` / `data-download-close` / `data-cert-close`**，处理逻辑只认这个属性做委托（× 按钮漏挂属性导致点击无效，是已踩过的坑）；有关闭动画的弹窗关闭走 260ms 淡出类（`.closing`），reduced-motion 时立即关闭。下载提示窗（`#download-overlay` + `initDownloadTip`）额外拦截全站 `a[href$="resume.pdf"][download]`，确认后才创建临时链接触发下载。
-- **感谢弹窗触发**：页脚进入视口（threshold 0.2）且已真实滚动（`scrollY > 0.5*innerHeight`）后延迟 450ms 弹出，本次加载只弹一次。任何「读到终点」类弹窗都要带滚动守卫 + 一次性标记，防止大视口开页即弹或反复骚扰。
-- **邮箱联系入口**：`profile.email` 是唯一数据源。Hero 邮箱 chip（第一行：城市 / 邮箱；第二行：GitHub / Gitee）、联系区邮箱地址、下载提示窗地址与联系区「写邮件」按钮都带 `data-mailto`，`renderContent()` 统一设为 `mailto:` 地址。**文本类入口（`[data-mailto]:not(.btn)`）点击不直接打开客户端**，而是 `preventDefault()` 后把 `#mail-menu`（`.mail-menu`，`role="menu"`）定位到触发元素附近并聚焦首项：两项依次是「写邮件」（`#mail-menu-compose`，点击才走 `mailto:`，`#mail-toast` 提示可改写邮件为复制）与「复制邮箱」（`#mail-menu-copy`，写剪贴板并提示地址）；菜单支持 Esc 关闭并回焦点、Tab 关闭回触发元素、上下方向键循环、点外部/滚动/缩放关闭，`aria-haspopup/aria-expanded/aria-controls` 同步。联系区显式「写邮件」`a.btn` 直接走 mailto、「复制邮箱」按钮走 `navigator.clipboard` 兜底。不要在 HTML 里写死邮箱文本、`data-email` 或单独维护 `mailto:` 地址。
-- **证书查看器**：数据在 `content.js` 的 `education.honors[]`，每项 `{icon, color, title, meta, image}`；`image` 为空显示详情占位、加载失败自动回退占位；左右按钮/方向键循环切换并同步计数。
+- **多项目横向切换**：`initProjects()`，轨道 flex 横滑 `translateX(-index*100%)`，过渡 680ms `--ease-spring`；标签在 `.project-tabs` 上（roving tabindex，键盘左右键循环），左右箭头到头禁用，计数 `01 / 02` 与进度线 `scaleX` 同步；触摸横滑用 **touch 事件**（Chrome/Safari 原生滚动会先发 `pointercancel`，别再改回 pointerup 判定）：`touchstart` 记录单指起点，`touchmove`（passive:false）在横向意图明确时 `preventDefault()`，`touchend` 水平位移 ≥56px 且横向为主才切换；纵向手势交还页面原生滚动。起点落在 `.segmented`（展示窗标签条，原生横向滚动区）内直接忽略，不抢它的横滑。非当前页必须 `inert` + `aria-hidden`（滑出可视区后不得能 Tab 到）。打印时轨道取消 transform、所有项目纵向展开。
+- **弹窗统一契约**（感谢窗、下载提示窗、微信二维码弹窗、证书查看器共用）：打开时锁定滚动（`body.thanks-locked` / `body.download-locked` / `body.wechat-locked` / `body.cert-locked`）、焦点移入可操作项/关闭按钮、Esc 关闭、点背景关闭、Tab 焦点陷阱、关闭后焦点回触发元素；**每个关闭触发器必须挂对应的 `data-thanks-close` / `data-download-close` / `data-wechat-close` / `data-cert-close`**，处理逻辑只认这个属性做委托（× 按钮漏挂属性导致点击无效，是已踩过的坑）；有关闭动画的弹窗关闭走 260ms 淡出类（`.closing`），reduced-motion 时立即关闭。下载提示窗（`#download-overlay` + `initDownloadTip`）额外拦截全站 `a[href$="resume.pdf"][download]`，确认后才创建临时链接触发下载。**矮屏/横屏自适配**：`.thanks-card` 与 `.cert-card` 均设 `max-height: calc(100vh - 48px)` / `calc(100dvh - 48px)` + `overflow-y:auto` + `overscroll-behavior:contain`（微信弹窗同样），横屏手机（如 568×320）或 320×480 小屏上内容在卡片内滚动、底部按钮可达；不要改回 `overflow:hidden`。
+- **微信二维码弹窗**：首屏胶囊里的微信 chip 与联系区 `.wechat-trigger`（均为 `[data-wechat-open]`，`aria-haspopup="dialog"`、`aria-controls="wechat-overlay"`；首屏微信 chip 是 `.chip-link > button`，与 GitHub / Gitee 胶囊同款蓝描边悬停反色）点击调用 `initWechatModal`（在 `initThanksModal` 之后、`initDownloadTip` 之前初始化，自动收集全部 `[data-wechat-open]`）；弹窗 `#wechat-overlay` 复用 `.thanks-overlay` / `.thanks-card` 结构与动画，加 `.wechat-overlay` / `.wechat-card` 修饰；图片 `[data-wechat-qr]` 的 `src/alt` 由 `renderContent()` 从 `profile.wechatQr` / `profile.wechatQrAlt` 写入，文案走 `wechat.*` 字段；关闭走 `[data-wechat-close]` 属性委托（× / 底部关闭 / 背景），Esc 关闭，关闭后焦点回到触发的微信入口。二维码图片「点击才加载」靠 `loading="lazy"`，别改回内联 base64 或写死路径。
+- **感谢弹窗触发**：页脚进入视口（threshold 0.2）且已真实滚动（`scrollY > 0.5*innerHeight`）后延迟 `THANKS_DELAY = 1200ms` 弹出（`initThanksModal` 顶部常量，可按体感微调；无 IntersectionObserver 的滚动兜底分支同样延迟），本次加载只弹一次。任何「读到终点」类弹窗都要带滚动守卫 + 一次性标记，防止大视口开页即弹或反复骚扰。
+- **邮箱联系入口**：`profile.email` 是唯一数据源。Hero 邮箱 chip（第一行：城市 / 邮箱；第二行：GitHub / Gitee / 微信）、联系区邮箱地址、下载提示窗地址与联系区「写邮件」按钮都带 `data-mailto`，`renderContent()` 统一设为 `mailto:` 地址。**文本类入口（`[data-mailto]:not(.btn)`）点击不直接打开客户端**，而是 `preventDefault()` 后把 `#mail-menu`（`.mail-menu`，`role="menu"`）定位到触发元素附近并聚焦首项：两项依次是「写邮件」（`#mail-menu-compose`，点击才走 `mailto:`，`#mail-toast` 提示可改写邮件为复制）与「复制邮箱」（`#mail-menu-copy`，写剪贴板并提示地址）；菜单支持 Esc 关闭并回焦点、Tab 关闭回触发元素、上下方向键循环、点外部/滚动/缩放关闭，`aria-haspopup/aria-expanded/aria-controls` 同步。联系区显式「写邮件」`a.btn` 直接走 mailto、「复制邮箱」按钮走 `navigator.clipboard` 兜底。不要在 HTML 里写死邮箱文本、`data-email` 或单独维护 `mailto:` 地址。
+- **证书查看器**：数据在 `content.js` 的 `education.honors[]`，每项 `{group, icon, color, title, meta, certs:[{image, meta}]}`；同赛事多奖项合并为一条、`certs` 放该条目的多张证书（兼容旧单张 `image` 字段）。卡片标题+汇总副标题，点开查看器在**当前条目的 certs 内**循环切换（`n / 总数`），单张时隐藏 `.cert-controls`；加载失败/无图回退详情占位。分组由 `education.honorGroups`（`id/label/metric/en`）控制，列表是两列紧凑网格，组标题带条目数与证书张数。
 
 ## 7. 图标规则
 
@@ -79,15 +81,16 @@
 
 ## 9. 响应式与打印
 
-- 断点只有三档（Apple 语言）：1068px / 734px / 480px，不要新增断点。≤734px 隐藏站内导航、单列网格；标签条横向可滚但隐藏滚动条。
+- 断点只有三档（Apple 语言）：1068px / 734px / 480px，不要新增断点。≤734px 头部两行（顶行品牌 + 下载按钮，第二行横向滚动导航）、单列网格；标签条横向可滚但隐藏滚动条。`--nav-h` 在 ≤734px 变为 88px，章节 `scroll-margin-top` 与 Hero 顶部留白自动跟随。
 - 打印（Ctrl+P）：白底、隐藏导航/页脚/按钮/光标层/两个弹窗/项目切换控件，所有项目纵向展开、展示窗全部面板展开、mock 与 mini-code 隐藏。新增浮层/控件必须加入 `@media print` 的隐藏名单。
 
 ## 10. 已知占位与待办（不要当成已完成）
 
 - `public/resume.pdf` **还是占位文件**：导出 PDF 后，脱敏版放到 `public/resume.pdf` 覆盖，页面按钮才能真下载；带手机号的正式 PDF 不放这里，作为邮件 / 聊天 / 招聘平台附件单独投递。站内四处下载按钮（导航 / Hero / 联系区 / 感谢弹窗）文案统一为「简历下载」（`labels.downloadShort` 与 `labels.downloadResume`），由 `initDownloadTip` 拦截点击并弹出 `#download-overlay` 提示：说明站内下载为去敏版，完整版可发邮件至公开邮箱获取；用户点「继续下载去敏版」确认后才真正触发下载，点「发邮件获取完整版」走带主题的 mailto。提示文案在 `content.js` 的 `downloadTip`，不要删掉拦截逻辑让按钮直接下载。
 - DrWork「项目演示站」链接指向 `localhost:5174`，部署后改 `content.js` 对应 `links` 的 `href`。公司内部项目（物联网平台）无公开演示，保持「内部项目 · 代码不公开」禁用态 + 产品站链接，不要伪造演示链接。
-- 证书图片尚未放入，`honors[].image` 都为空，查看器显示详情占位（对外文案是「证书图片整理中，稍后补充」，不要把操作说明写进访客可见文案）。
-- **手机号不公开**：页面与仓库里都不存放手机号（`src/content.js` 无 `phone` 字段、`index.html` 无电话条目/图标），对外联系方式只有邮箱、GitHub、Gitee；联系区下载按钮下方保留 `contactNote` 小字提示「电话与微信不在页面公开，会在回复的简历附件中提供（站内下载为脱敏版）」，不要删掉或改写成带号码的文案；**不要**把手机号加回 `content.js`、`index.html` 或 `public/` 下任何文件（截图、文档也不要有）。
+- **证书图片已补齐**（2026-12-18）：20 张证书合并为 `education.honors` 14 条（计算机相关 9 条 / 14 张，其他荣誉 5 条 / 6 张），图片在 `public/certificates/*.jpg`（已转正、裁掉截图边框、压到长边 1600 的网页版）。站内证书必须用**打码版**：证书编号只遮中段保留首尾（如 `2021******0963`），两张蓝桥杯上的「证件号码」（身份证号）整段全遮；打码为像素级不可逆覆盖，并清除 EXIF/GPS。未打码原图只留在 `E:/图片`，不得进入 `public/` 或 git。以后新增证书照同样先打码、去元数据、转正再放进来。
+- **手机号不公开**：页面与仓库里都不存放手机号（`src/content.js` 无 `phone` 字段、`index.html` 无电话条目/图标），对外联系方式为邮箱、GitHub、Gitee 与微信二维码（`public/wechat-qr.jpg`，仅二维码本体）；联系区下载按钮下方保留 `contactNote` 小字提示「电话不在页面公开，会在回复的简历附件中提供（站内下载为脱敏版）；微信可点击上方「微信」查看二维码添加」，不要删掉或改写成带号码的文案；**不要**把手机号加回 `content.js`、`index.html` 或 `public/` 下任何文件（截图、文档也不要有）。
+- **微信二维码是公开资源**：`public/wechat-qr.jpg` 会被爬虫/截图/转发长期留存，因此只保留裁剪后的二维码本体（不带昵称、地区、备注文字、手机号/微信号文字）；换码时用新二维码覆盖该文件（正方形、带白边静区、约 560～700px），并在微信里重置旧二维码使其失效。
 - 邮箱已公开；身份证号等更敏感信息一律不进仓库。**手机号可以且应当体现在正式简历 PDF 里**，以邮件附件 / 聊天附件 / 招聘平台附件单独投递；但带手机号的 PDF 不要提交进公开仓库的 `public/`（会随站点公网可下载），`public/resume.pdf` 只放脱敏版或保持占位。脱敏版必须真正删除号码文本（不是遮盖图层）并清理 PDF 元数据；站内下载是公开 URL，邮件附件是定向发送，两者不要混用。
 - git 历史：本地 `master` 已于 2026-12-17 用 `git filter-branch` 重写，旧提交里的手机号统一替换为 `***`；备份分支 `backup/pre-phone-scrub-20261217` 与 `.workbuddy/backup/` 下的 bundle 仍含旧历史（仅本地备份，勿推送，确认后删除并 `git gc --prune=now`）。远端 Gitee 需 `git push --force origin master` 或重建仓库清除；不要在后续提交中把号码写回。
 
@@ -100,6 +103,7 @@
 2. 首屏：头像、姓名、联系 chips、档案卡数字正常；技能卡图标在方块正中。
 3. 项目经历：切换到第二个项目再切回，计数/箭头禁用态正确；展示窗五个标签可切换、自动轮播正常。
 4. 滑到底：感谢弹窗出现（× / 背景 / Esc 都能关，关掉后不再弹）；点一条获奖：证书查看器打开、能切换、× 能关。
+5. 首屏胶囊：点第二行的「微信 二维码」打开二维码弹窗，Esc / 背景 / × / 底部关闭都能关且焦点回到该胶囊；联系区点「微信 · 查看二维码」同样打开弹窗，关闭后滚动解锁、焦点回到「微信」按钮。
 5. 改动涉及样式时，顺带看一眼 ≤734px 的移动布局和打印预览（Ctrl+P）。
 
 ## 12. 一句话总结

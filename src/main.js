@@ -15,6 +15,8 @@ const escHtml = (s) =>
   String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const byPath = (obj, path) => path.split('.').reduce((o, k) => o?.[k], obj);
 const iconSvg = (name, cls = 'icon') => `<svg class="${cls}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+// 一条荣誉可包含多张证书（同赛事合并展示）；兼容旧的单张 image 字段
+const honorCerts = (h) => (Array.isArray(h.certs) && h.certs.length ? h.certs : (h.image ? [{ image: h.image, meta: h.meta }] : []));
 const delayStyle = (ms) => (ms ? ` style="--rd:${ms}ms"` : '');
 
 function projectLinkHtml(link) {
@@ -147,6 +149,11 @@ function renderContent() {
     avatar.src = profile.avatar;
     avatar.alt = profile.avatarAlt;
   }
+  // 微信二维码（联系区弹窗内展示；路径与替代文本走 profile，图片在 public/ 下）
+  document.querySelectorAll('[data-wechat-qr]').forEach((img) => {
+    if (profile.wechatQr) img.setAttribute('src', profile.wechatQr);
+    if (profile.wechatQrAlt) img.setAttribute('alt', profile.wechatQrAlt);
+  });
 
   const setHtml = (id, html) => {
     const el = document.getElementById(id);
@@ -231,8 +238,35 @@ function renderContent() {
     '<span class="timeline-progress" aria-hidden="true"></span>' +
     RESUME.experience.map((e, i) =>
       `<li class="reveal"${delayStyle(i * 120)}><span class="tl-time">${escHtml(e.time)}</span><h3>${escHtml(e.title)}</h3><p>${escHtml(e.summary)}</p><ul>${(e.bullets || []).map((b) => `<li>${escHtml(b)}</li>`).join('')}</ul></li>`).join(''));
-  setHtml('edu-honors', RESUME.education.honors.map((h, i) =>
-    `<li><button type="button" class="award-item" data-cert-index="${i}" aria-haspopup="dialog"><span class="award-icon ${h.color || 'blue'}">${iconSvg(h.icon || 'award')}</span><span class="award-text"><strong>${escHtml(h.title)}</strong><small>${escHtml(h.meta)}</small></span><span class="award-action">${h.image ? '看证书' : '详情'}${iconSvg('chevron-right', 'icon icon-sm')}</span></button></li>`).join(''));
+  const honorGroups = new Map((RESUME.education.honorGroups || []).map((g) => [g.id, g]));
+  const honors = RESUME.education.honors || [];
+  const certCount = (h) => honorCerts(h).length;
+  const totalCerts = honors.reduce((n, h) => n + certCount(h), 0);
+  setHtml('edu-honors', honors.map((h, i, arr) => {
+    const group = honorGroups.get(h.group);
+    const prev = arr[i - 1];
+    const count = certCount(h);
+    let head = '';
+    if (group && (!prev || prev.group !== h.group)) {
+      const groupHonors = arr.filter((x) => x.group === h.group);
+      const groupCerts = groupHonors.reduce((n, x) => n + certCount(x), 0);
+      head = `<li class="award-group" role="presentation"><span>${escHtml(group.label)}<em>${groupHonors.length} 项 · ${groupCerts} 张</em></span>${group.en ? `<small>${escHtml(group.en)}</small>` : ''}</li>`;
+    }
+    const action = count > 1 ? `看 ${count} 张` : (count ? '看证书' : '详情');
+    return `${head}<li><button type="button" class="award-item" data-cert-index="${i}" aria-haspopup="dialog"><span class="award-icon ${h.color || 'blue'}">${iconSvg(h.icon || 'award')}</span><span class="award-text"><strong>${escHtml(h.title)}</strong><small>${escHtml(h.meta)}</small></span><span class="award-action">${action}${iconSvg('chevron-right', 'icon icon-sm')}</span></button></li>`;
+  }).join(''));
+  const honorsCount = document.getElementById('honors-count');
+  if (honorsCount) honorsCount.textContent = `${honors.length} 项 · ${totalCerts} 张`;
+  const eduMetrics = document.getElementById('edu-metrics');
+  if (eduMetrics) {
+    eduMetrics.innerHTML = [
+      { value: totalCerts, label: '获奖证书' },
+      ...(RESUME.education.honorGroups || []).map((g) => ({
+        value: honors.filter((h) => h.group === g.id).reduce((n, h) => n + certCount(h), 0),
+        label: g.metric || g.label,
+      })),
+    ].map((m) => `<div><b>${m.value}</b><span>${escHtml(m.label)}</span></div>`).join('');
+  }
 }
 renderContent();
 
@@ -622,26 +656,71 @@ function initProjects() {
   prevBtn?.addEventListener('click', () => activate(index - 1));
   nextBtn?.addEventListener('click', () => activate(index + 1));
 
-  // 触摸横滑：水平位移超过阈值且以横向为主时切换（不拦截纵向滚动）
+  // 触摸横滑：触摸事件在 Chrome/Safari 落进原生滚动时会立刻 pointercancel，
+  // 所以改用 touch 事件；原生横向滚动区（展示窗的 .segmented 标签条）内不接管。
+  // 只有横向意图明确时才 preventDefault，纵向滚动完全留给页面。
   if (viewport) {
     let startX = 0;
     let startY = 0;
     let tracking = false;
-    viewport.addEventListener('pointerdown', (e) => {
-      if (e.pointerType !== 'touch') return;
-      tracking = true;
-      startX = e.clientX;
-      startY = e.clientY;
-    });
-    viewport.addEventListener('pointerup', (e) => {
-      if (!tracking) return;
+    let decided = false;
+    let horizontal = false;
+    let touchId = null;
+
+    const reset = () => {
       tracking = false;
-      const dx = e.clientX - startX;
-      const dy = e.clientY - startY;
-      if (Math.abs(dx) < 56 || Math.abs(dx) < Math.abs(dy) * 1.3) return;
-      activate(index + (dx < 0 ? 1 : -1));
-    });
-    viewport.addEventListener('pointercancel', () => { tracking = false; });
+      decided = false;
+      horizontal = false;
+      touchId = null;
+    };
+    const findTouch = (list) => Array.from(list).find((t) => t.identifier === touchId) || null;
+
+    viewport.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1 || e.target.closest('.segmented')) {
+        reset();
+        return;
+      }
+      const t = e.touches[0];
+      tracking = true;
+      decided = false;
+      horizontal = false;
+      touchId = t.identifier;
+      startX = t.clientX;
+      startY = t.clientY;
+    }, { passive: true });
+
+    viewport.addEventListener('touchmove', (e) => {
+      if (!tracking) return;
+      const t = findTouch(e.changedTouches) || e.touches[0];
+      if (!t) return;
+      const dx = t.clientX - startX;
+      const dy = t.clientY - startY;
+      if (!decided) {
+        if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+        decided = true;
+        horizontal = Math.abs(dx) > Math.abs(dy) * 1.1;
+        if (!horizontal) {
+          tracking = false; // 纵向：不拦截，交给页面原生滚动
+          return;
+        }
+      }
+      if (horizontal && e.cancelable) e.preventDefault();
+    }, { passive: false });
+
+    const finish = (e) => {
+      if (!tracking) {
+        reset();
+        return;
+      }
+      const t = findTouch(e.changedTouches);
+      const dx = t ? t.clientX - startX : 0;
+      const dy = t ? t.clientY - startY : 0;
+      const shouldSwitch = Math.abs(dx) >= 56 && Math.abs(dx) >= Math.abs(dy) * 1.3;
+      reset();
+      if (shouldSwitch) activate(index + (dx < 0 ? 1 : -1));
+    };
+    viewport.addEventListener('touchend', finish);
+    viewport.addEventListener('touchcancel', reset);
   }
 
   activate(0);
@@ -657,12 +736,28 @@ function initNav() {
   const links = [...document.querySelectorAll('.site-nav a')];
   const map = new Map(links.map((a) => [a.getAttribute('href')?.slice(1), a]));
   const sections = [...document.querySelectorAll('main section[id]')];
+  // 手机端导航条横向可滚：当前章节切到首屏外的链接时，把它横向居中滚进可视区
+  const nav = document.querySelector('.site-nav');
+  let activeLink = null;
+  const revealActive = (link) => {
+    if (!nav || !link || link === activeLink) return;
+    activeLink = link;
+    if (nav.scrollWidth <= nav.clientWidth + 1) return;
+    const nr = nav.getBoundingClientRect();
+    const lr = link.getBoundingClientRect();
+    const left = nav.scrollLeft + (lr.left - nr.left) - (nav.clientWidth - lr.width) / 2;
+    nav.scrollTo({ left: Math.max(0, left), behavior: REDUCED ? 'auto' : 'smooth' });
+  };
   if ('IntersectionObserver' in window && sections.length) {
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) {
         if (e.isIntersecting) {
           links.forEach((a) => a.classList.remove('active'));
-          map.get(e.target.id)?.classList.add('active');
+          const active = map.get(e.target.id);
+          if (active) {
+            active.classList.add('active');
+            revealActive(active);
+          }
         }
       }
     }, { rootMargin: '-38% 0px -52% 0px' });
@@ -755,11 +850,13 @@ function initCertLightbox() {
   const closeBtn = document.getElementById('cert-close');
   const prevBtn = document.getElementById('cert-prev');
   const nextBtn = document.getElementById('cert-next');
+  const controlsEl = prevBtn?.closest('.cert-controls');
   const honors = RESUME.education.honors;
   if (!overlay || !media || !honors?.length) return;
 
   let open = false;
-  let index = 0;
+  let entryIndex = 0;
+  let certIndex = 0;
   let lastFocus = null;
   let closeTimer = null;
 
@@ -770,11 +867,14 @@ function initCertLightbox() {
     return `<div class="cert-placeholder">${iconSvg(h.icon || 'award')}<p>${escHtml(h.title)} · ${escHtml(h.meta)}<br/>${hint}</p></div>`;
   }
 
-  function render(i) {
-    index = (i + honors.length) % honors.length;
-    const h = honors[index];
-    if (h.image) {
-      media.innerHTML = `<img src="${escHtml(h.image)}" alt="${escHtml(h.title)}证书" />`;
+  // 同一奖项条目可含多张证书：只在当前条目的证书之间循环切换
+  function render(i = certIndex) {
+    const h = honors[entryIndex];
+    const certs = honorCerts(h);
+    certIndex = certs.length ? (i + certs.length) % certs.length : 0;
+    const cert = certs[certIndex];
+    if (cert?.image) {
+      media.innerHTML = `<img src="${escHtml(cert.image)}" alt="${escHtml(`${h.title} · ${cert.meta || ''}证书`)}" />`;
       media.querySelector('img')?.addEventListener('error', () => {
         media.innerHTML = placeholderHtml(h, true);
       }, { once: true });
@@ -782,8 +882,9 @@ function initCertLightbox() {
       media.innerHTML = placeholderHtml(h);
     }
     if (titleEl) titleEl.textContent = h.title;
-    if (metaEl) metaEl.textContent = h.meta;
-    if (counterEl) counterEl.textContent = `${index + 1} / ${honors.length}`;
+    if (metaEl) metaEl.textContent = cert?.meta || h.meta || '';
+    if (counterEl) counterEl.textContent = certs.length ? `${certIndex + 1} / ${certs.length}` : '';
+    if (controlsEl) controlsEl.hidden = certs.length <= 1;
   }
 
   function finishClose() {
@@ -796,12 +897,14 @@ function initCertLightbox() {
 
   function openCert(i) {
     if (open) {
-      render(i);
+      entryIndex = (i + honors.length) % honors.length;
+      render(0);
       return;
     }
     open = true;
+    entryIndex = (i + honors.length) % honors.length;
     lastFocus = document.activeElement;
-    render(i);
+    render(0);
     overlay.hidden = false;
     overlay.classList.remove('closing');
     document.body.classList.add('cert-locked');
@@ -826,24 +929,25 @@ function initCertLightbox() {
   overlay.addEventListener('click', (e) => {
     if (e.target.closest('[data-cert-close]')) closeCert();
   });
-  prevBtn?.addEventListener('click', () => render(index - 1));
-  nextBtn?.addEventListener('click', () => render(index + 1));
+  prevBtn?.addEventListener('click', () => render(certIndex - 1));
+  nextBtn?.addEventListener('click', () => render(certIndex + 1));
   document.addEventListener('keydown', (e) => {
     if (!open) return;
     if (e.key === 'Escape') {
       closeCert();
       return;
     }
-    if (e.key === 'ArrowRight') {
-      render(index + 1);
+    const certCount = honorCerts(honors[entryIndex]).length;
+    if (certCount > 1 && e.key === 'ArrowRight') {
+      render(certIndex + 1);
       return;
     }
-    if (e.key === 'ArrowLeft') {
-      render(index - 1);
+    if (certCount > 1 && e.key === 'ArrowLeft') {
+      render(certIndex - 1);
       return;
     }
     if (e.key !== 'Tab') return;
-    const items = [closeBtn, prevBtn, nextBtn].filter(Boolean);
+    const items = [closeBtn, prevBtn, nextBtn].filter((el) => el && !el.closest('[hidden]'));
     const first = items[0];
     const last = items[items.length - 1];
     if (e.shiftKey && document.activeElement === first) {
@@ -860,6 +964,8 @@ function initCertLightbox() {
 function initThanksModal() {
   const overlay = document.getElementById('thanks-overlay');
   if (!overlay) return;
+  // 读到页脚后再留一点停顿，让「到了底部」先被感知，再弹出致谢（可按体感微调）
+  const THANKS_DELAY = 1200;
   const card = overlay.querySelector('.thanks-card');
   const closeBtn = document.getElementById('thanks-close');
   const footer = document.querySelector('.site-footer');
@@ -931,7 +1037,7 @@ function initThanksModal() {
         if (!e.isIntersecting) continue;
         if (scrollY < innerHeight * 0.5) continue;
         io.disconnect();
-        setTimeout(openThanks, 450);
+        setTimeout(openThanks, THANKS_DELAY);
       }
     }, { threshold: 0.2 });
     io.observe(footer);
@@ -939,11 +1045,81 @@ function initThanksModal() {
     const onScroll = () => {
       if (scrollY + innerHeight >= document.documentElement.scrollHeight - 120) {
         removeEventListener('scroll', onScroll);
-        openThanks();
+        setTimeout(openThanks, THANKS_DELAY);
       }
     };
     addEventListener('scroll', onScroll, { passive: true });
   }
+}
+
+// ---------- 微信二维码弹窗：点联系区「微信」入口打开，展示 public/ 下的二维码 ----------
+function initWechatModal() {
+  const overlay = document.getElementById('wechat-overlay');
+  if (!overlay) return;
+  const triggers = [...document.querySelectorAll('[data-wechat-open]')];
+  if (!triggers.length) return;
+  const card = overlay.querySelector('.thanks-card');
+  const closeBtn = document.getElementById('wechat-close');
+  let open = false;
+  let lastFocus = null;
+  let closeTimer = null;
+
+  const focusables = () =>
+    [...card.querySelectorAll('a[href], button:not([disabled])')].filter((el) => el.offsetParent !== null);
+
+  function finishClose() {
+    clearTimeout(closeTimer);
+    overlay.hidden = true;
+    overlay.classList.remove('closing');
+    document.body.classList.remove('wechat-locked');
+    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus({ preventScroll: true });
+  }
+
+  function openWechat(trigger) {
+    if (open) return;
+    open = true;
+    lastFocus = trigger || document.activeElement;
+    overlay.hidden = false;
+    overlay.classList.remove('closing');
+    document.body.classList.add('wechat-locked');
+    (closeBtn || card)?.focus?.({ preventScroll: true });
+  }
+
+  function closeWechat() {
+    if (!open) return;
+    open = false;
+    if (REDUCED) {
+      finishClose();
+      return;
+    }
+    overlay.classList.add('closing');
+    closeTimer = setTimeout(finishClose, 280);
+  }
+
+  triggers.forEach((btn) => btn.addEventListener('click', () => openWechat(btn)));
+  // 关闭：右上角 × / 底部「关闭」/ 点背景 / Esc
+  overlay.addEventListener('click', (e) => {
+    if (e.target.closest('[data-wechat-close]')) closeWechat();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (!open) return;
+    if (e.key === 'Escape') {
+      closeWechat();
+      return;
+    }
+    if (e.key !== 'Tab') return;
+    const items = focusables();
+    if (!items.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  });
 }
 
 // ---------- 简历下载提示：所有「简历下载」入口先弹提示（去敏版 / 完整版走邮箱），确认后才真正下载 ----------
@@ -1053,5 +1229,6 @@ initNav();
 initScrollFx();
 initTimelineDots();
 initThanksModal();
+initWechatModal();
 initDownloadTip();
 initCharacter();
