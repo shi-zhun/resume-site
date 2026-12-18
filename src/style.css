@@ -437,12 +437,21 @@ a:hover { text-decoration: underline; }
   -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
   -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
 }
+/* 静帧回退：加载中 / reduced-motion 时展示；与视频同裁切，禁用拖拽与长按保存 */
+.character-poster {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 50%; z-index: 0;
+  pointer-events: none; user-select: none; -webkit-user-select: none;
+  -webkit-user-drag: none; -webkit-touch-callout: none;
+}
 .character-video {
   position: absolute; inset: 0; width: 100%; height: 100%;
   object-fit: cover; object-position: 50% 50%;
   opacity: 0; transition: opacity 340ms var(--ease-out); z-index: 1;
   backface-visibility: hidden;
   will-change: transform, opacity;
+  /* 视频不接收鼠标/触控事件：点击冒泡给 stage 重播，右键也不会出现「视频另存为」 */
+  pointer-events: none; -webkit-touch-callout: none;
   /* 不再压暗素材：页面与人物共用同一张影棚底图，保持原始背景色完全一致 */
 }
 /* 新的一段压在上面淡入 */

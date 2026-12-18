@@ -1,7 +1,8 @@
 /**
  * 眼神追踪配置（只改这里，不用动引擎代码）
  *
- * 素材（public/character/look.mp4，由 scripts/build-character.py 从一镜到底原片切出）：
+ * 素材（public/character/look.bin，MP4 封装二进制，由 scripts/build-character.py 从一镜到底原片切出；
+ * 页面经 fetch → Blob 播放，不暴露 mp4 地址）：
  *   - 0.00-0.60s   正面中心站定（待机 / 死区 / 回正用的唯一正面帧）
  *   - 0.60-0.83s   正面 → 左上 的起势（在方向环外）
  *   - 0.83-8.33s   连续环视一圈：左上→中上→右上→右中→右下→中下→左下→左中→左上
@@ -22,7 +23,7 @@
  * rests：正面帧秒数数组（当前只有一张）；回正时取 |当前秒数 − rest| 最小的一个，沿素材直线扫过去。
  */
 export const LOOK_CONFIG = {
-  front: 0.208, // 死区 / 未命中时的正面帧（秒，look.mp4 局部时间）
+  front: 0.208, // 死区 / 未命中时的正面帧（秒，look 素材局部时间）
   baseRate: 5.5, // 追踪基础 seek 速度：每秒真实时间最多扫过多少秒素材（放慢更柔和不卡顿）
   returnRate: 12, // 回正 seek 速度：比追踪略快，最远方向回正约 0.6s
   epsilon: 0.07, // 回正 / 进入待机时距目标多近算到达（秒）

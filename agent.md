@@ -21,6 +21,7 @@
 | `src/character/config.js` | **人物追踪/交互/气泡文案的唯一配置入口**（`LOOK_CONFIG` / `INTERACTION_CONFIG` / `CHARACTER_UI_CONFIG`） | 改方向环、回正、阻尼、气泡文字只改这里；`index.html` 里的 `#character-bubble` 只留空节点，禁止再写一份文案 |
 | `public/avatar.jpg` | 头像照片 | 替换文件即可 |
 | `public/wechat-qr.jpg` | 联系区「微信」入口弹窗展示的二维码（路径在 `profile.wechatQr`，弹窗文案在 `content.js` 的 `wechat`） | 只放裁掉昵称/地区/手机号的二维码本体（正方形带白边）；它是公开静态资源会被采集，换码直接覆盖此文件 |
+| `public/character/` | 引导人物素材：`poster.jpg` 静帧 + `greet.bin` / `look.bin`（MP4 封装二进制） | 不在 HTML 写 `<video>` 或 `.mp4` 地址：`index.html` 只留 poster 静图，video 由 `src/character/index.js` 动态创建并通过 fetch→Blob 播放；素材换内容仍保持 `.bin` 命名；video/poster `pointer-events:none`（禁右键另存，前端无法绝对阻止抓包） |
 | `public/resume.pdf` | 「简历下载」按钮指向的文件（文案在 `content.js` 的 `labels.downloadShort` / `labels.downloadResume`；点击先弹 `downloadTip` 去敏版提示） | 只放**脱敏版**（不含手机号）；带手机号的正式 PDF 作为邮件/聊天附件单独投递，不进 `public/`。**当前仍是占位文件**（见第 10 节） |
 | `public/certificates/` | 证书图片（`content.js` 里 `honors[].certs[].image` 填相对路径），**只放编号部分打码、证件号全遮且去元数据的网页版**，原图不进仓库 | 见第 7 节证书查看器、第 10 节隐私要求 |
 

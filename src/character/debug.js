@@ -139,7 +139,7 @@ function renderKeys() {
     <tr style="text-align:left;color:#9a9aa4">
       <th>#</th>
       <th title="指针角度，单位度；0° 正右、逆时针为正；同角度两行 = 接缝">角度°</th>
-      <th title="该角度对应的 look.mp4 秒数">秒数</th>
+      <th title="该角度对应的 look 素材秒数">秒数</th>
       <th title="靠近这个方向时的转头速度倍率，留空 = 1">速度</th>
       <th></th>
     </tr>` + keys.map((k, i) => {

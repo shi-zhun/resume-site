@@ -1,4 +1,4 @@
-"""把 Milo 一镜到底素材切成页面用的 greet.mp4 / look.mp4 / poster.jpg / 影棚背景图。
+"""把 Milo 一镜到底素材切成页面用的 greet.bin / look.bin / poster.jpg / 影棚背景图。
 
 原始素材 .workbuddy/milo-raw.mp4：720x1280 / 24fps / 15.04s，一镜到底：
   0.00-6.60  打招呼：挥手 → 指向左 → 指向下方 → 收手
@@ -6,8 +6,8 @@
   7.25-15.04 8 方向连续环视：左上→中上→右上→右中→右下→中下→左下→左中→左上
 
 输出仍是 560x996 / 24fps / 无音轨：
-  greet.mp4  源帧 0..168（7.04s）—— 到正面中心停留结束
-  look.mp4   源帧 161..360（8.333s）—— 开头 0..0.6s 是正面中心（待机/回正落点），
+  greet.bin  源帧 0..168（7.04s）—— 到正面中心停留结束
+  look.bin   源帧 161..360（8.333s）—— 开头 0..0.6s 是正面中心（待机/回正落点），
              之后是方向环视；局部时间 = 源时间 - 161/24
   poster.jpg 源帧 166（正面中心）
 
@@ -84,7 +84,7 @@ def encode(frames, path, crf=20):
         '-an', '-c:v', 'libx264', '-preset', 'slow', '-crf', str(crf),
         '-profile:v', 'high', '-pix_fmt', 'yuv420p',
         '-g', '4', '-keyint_min', '4', '-sc_threshold', '0',
-        '-movflags', '+faststart', path,
+        '-f', 'mp4', '-movflags', '+faststart', path,
     ]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     for f in frames:
@@ -309,13 +309,13 @@ def main():
 
     greet = out[0:GREET_END + 1]
     look = out[LOOK_START:]
-    print('greet frames', encode(greet, f'{OUT_DIR}/greet.mp4', crf=20), 'dur', len(greet) / FPS)
-    print('look frames', encode(look, f'{OUT_DIR}/look.mp4', crf=20), 'dur', len(look) / FPS)
+    print('greet frames', encode(greet, f'{OUT_DIR}/greet.bin', crf=20), 'dur', len(greet) / FPS)
+    print('look frames', encode(look, f'{OUT_DIR}/look.bin', crf=20), 'dur', len(look) / FPS)
     Image.fromarray(out[FRONT_FRAME]).save(f'{OUT_DIR}/poster.jpg', quality=90)
     print('poster saved')
 
     # 3) 从成片解码帧生成与视频 1:1 对齐的洁净底图 + 外扩晕图（首页背景与舞台无缝衔接用）
-    _, decoded = read_frames(f'{OUT_DIR}/look.mp4')
+    _, decoded = read_frames(f'{OUT_DIR}/look.bin')
     plate = fit_smooth_plate([fr.astype(np.float32) for fr in decoded])
     # 轻抖动量化为 PNG，避免平滑渐变出现色带
     dither = np.random.default_rng(7).uniform(-0.5, 0.5, plate.shape)
@@ -324,7 +324,7 @@ def main():
     Image.fromarray(halo).save(f'{OUT_DIR}/studio-halo.jpg', quality=93)
     print('studio plate/halo saved; plate corners:', plate[0, 0].round(1), plate[0, -1].round(1), plate[-1, 0].round(1), plate[-1, -1].round(1))
 
-    # 锚点换算成 look.mp4 局部时间
+    # 锚点换算成 look 素材局部时间
     print('look local: front', round((FRONT_FRAME - LOOK_START) / FPS, 4))
     for deg, k in [(0, 235), (45, 215), (90, 200), (135, 336), (180, 311), (225, 293), (270, 278), (315, 262)]:
         print(f'  key {deg:3d} -> frame {k} -> local {round((k - LOOK_START) / FPS, 4)}')

@@ -150,17 +150,18 @@
             </div>
           </div>
 
-          <!-- 引导人物（右栏）：招呼视频 → 眼神追踪视频；素材在 public/character/，实现见 src/character/index.js
-               两段视频是同一角色、同一构图（已按人物高度对齐），切换时只有动作在变。 -->
+          <!-- 引导人物（右栏）：招呼动画 → 眼神追踪动画；素材在 public/character/（.bin 二进制，
+               HTML 里不写 video / mp4 地址，由 src/character/index.js 取回转 Blob 播放）。
+               两段动画是同一角色、同一构图（已按人物高度对齐），切换时只有动作在变。 -->
           <div class="hero-visual">
             <div class="character-dock" id="character-dock">
               <!-- 气泡文案唯一来源是 src/character/config.js 的 CHARACTER_UI_CONFIG.bubble，这里只留空节点 -->
               <p class="character-bubble" id="character-bubble" role="status"></p>
               <div class="character-ground" aria-hidden="true"></div>
               <div class="character-stage" id="character-stage" data-mode="greet" title="点一点我">
-                <div class="character-mask">
-                  <video id="character-video" class="character-video" src="character/greet.mp4" poster="character/poster.jpg" muted playsinline preload="auto" aria-label="卡通人物向你招手，并指向左侧的简历内容"></video>
-                  <video id="character-video-look" class="character-video" src="character/look.mp4" muted playsinline preload="none" aria-hidden="true"></video>
+                <div class="character-mask" id="character-mask">
+                  <!-- 视频元素由 src/character/index.js 动态创建；这张静图用于加载中与 reduced-motion 回退 -->
+                  <img class="character-poster" id="character-poster" src="character/poster.jpg" width="560" height="996" alt="" decoding="async" draggable="false" />
                 </div>
               </div>
             </div>

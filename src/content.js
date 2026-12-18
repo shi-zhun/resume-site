@@ -59,7 +59,7 @@ export const RESUME = {
   wechat: {
     eyebrow: 'WeChat',
     title: '微信扫码添加好友',
-    desc: '打开微信「扫一扫」，识别二维码添加好友；添加时请备注来意，仅用于招聘沟通。',
+    desc: '打开微信「扫一扫」，识别二维码添加好友。',
     close: '关闭',
   },
 

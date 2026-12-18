@@ -25,10 +25,30 @@ const angleDelta = (from, to) => {
 export function initCharacter() {
   const dock = document.getElementById('character-dock');
   const stage = document.getElementById('character-stage');
-  const greet = document.getElementById('character-video');
-  const look = document.getElementById('character-video-look');
   const bubbleEl = document.getElementById('character-bubble');
-  if (!dock || !stage || !greet || !look) return;
+  const maskEl = stage?.querySelector('.character-mask') || stage;
+  if (!dock || !stage || !maskEl || !bubbleEl) return;
+
+  // 素材不写进 HTML：脚本以二进制取回 public/character/*.bin，再生成 Blob URL 播放
+  // （页面源码与静态资源里都没有 <video> / .mp4 地址，下载器与扫描器不会把它识别为视频）
+  const makeVideo = ({ id, label }) => {
+    const v = document.createElement('video');
+    v.id = id;
+    v.className = 'character-video';
+    v.muted = true;
+    v.defaultMuted = true;
+    v.setAttribute('muted', '');
+    v.playsInline = true;
+    v.setAttribute('playsinline', '');
+    v.disablePictureInPicture = true;
+    v.preload = 'none';
+    if (label) v.setAttribute('aria-label', label);
+    else v.setAttribute('aria-hidden', 'true');
+    return v;
+  };
+  const greet = makeVideo({ id: 'character-video', label: '卡通人物向你招手，并指向左侧的简历内容' });
+  const look = makeVideo({ id: 'character-video-look' });
+  maskEl.append(greet, look);
 
   const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -43,7 +63,6 @@ export function initCharacter() {
   const scrubber = new LookScrubber(look, map);
 
   // 跨接缝硬切时，用画布保留旧帧并淡出，避免两张不同正面帧硬切造成的「闪一下」
-  const maskEl = stage.querySelector('.character-mask') || stage;
   let xfadeCanvas = null;
   let xfadeTimer = 0;
   function fadeLookFrame() {
@@ -126,12 +145,45 @@ export function initCharacter() {
     }
   }
 
-  // ---------- look 素材按需加载 ----------
+  // ---------- 素材加载：*.bin 二进制取回后转 Blob URL（不暴露 mp4 地址） ----------
+  const MEDIA_FILES = { greet: 'character/greet.bin', look: 'character/look.bin' };
+  const mediaUrls = new Map();
+  async function attachMedia(video, key) {
+    if (mediaUrls.has(key)) {
+      video.src = mediaUrls.get(key);
+      return;
+    }
+    const res = await fetch(MEDIA_FILES[key]);
+    if (!res.ok) throw new Error(`character ${key} HTTP ${res.status}`);
+    const url = URL.createObjectURL(new Blob([await res.arrayBuffer()], { type: 'video/mp4' }));
+    mediaUrls.set(key, url);
+    video.preload = 'auto';
+    video.src = url;
+    video.load();
+  }
+
+  let greetReady = false;
+  function loadGreet() {
+    if (greet.dataset.loaded === '1') return;
+    greet.dataset.loaded = '1';
+    attachMedia(greet, 'greet').catch(() => {
+      greet.dataset.failed = '1'; // 取回失败保留 poster 静帧
+    });
+  }
+
+  greet.addEventListener('loadeddata', () => {
+    if (greetReady) return;
+    greetReady = true;
+    startGreet();
+  });
+
+  // ---------- look 素材按需加载（招呼开始后再取） ----------
   function loadLook() {
     if (app.lookReady || look.dataset.loaded === '1') return;
     look.dataset.loaded = '1';
-    look.preload = 'auto';
-    look.load();
+    attachMedia(look, 'look').catch(() => {
+      look.dataset.failed = '1';
+    });
   }
 
   look.addEventListener('loadedmetadata', () => {
@@ -280,6 +332,7 @@ export function initCharacter() {
   }
 
   stage.addEventListener('click', () => {
+    if (!greetReady) return;
     if (app.mode === 'look' || greet.paused || greet.ended) startGreet();
   });
 
@@ -417,5 +470,6 @@ export function initCharacter() {
     return;
   }
 
-  startGreet();
+  setBubble(BUBBLE.hello);
+  loadGreet();
 }
