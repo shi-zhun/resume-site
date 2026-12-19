@@ -23,6 +23,8 @@ export const RESUME = {
     metaDescription:
       '石准的个人简历官网 —— AI Agent 开发 / AI 应用开发 / 全栈开发 / Java 后端开发，4.5 年经验。独立设计、开发并维护开源项目 DrWork（一人公司多模态 AI 助手工作台）：520+ Java 类、1234+ 条自动化测试；现就职于深圳某物联网科技公司，负责物联网设备管理平台后端。',
     city: '深圳',
+    // 出生年份：档案速览卡的「年龄」按当前年份自动计算并插入（当前年份 - birthYear），改这里即可
+    birthYear: 2000,
     // 手机号不进入仓库与页面：对外联系方式只保留邮箱与 GitHub / Gitee（见 README 隐私提醒）
     email: 'shi_zhun@foxmail.com',
     github: 'https://github.com/shi-zhun',
@@ -53,6 +55,7 @@ export const RESUME = {
     email: '发邮件获取完整版',
     cancel: '取消',
     mailSubject: '申请获取完整版简历',
+    fileName: '石准-AI Agent开发-4.5年.pdf',
   },
 
   // 点击「微信」入口弹出的二维码弹窗文案（二维码图片见 profile.wechatQr）
@@ -69,7 +72,7 @@ export const RESUME = {
     // 档案速览卡: valueHtml 里的 <br/> 是换行
     quickFacts: [
       { label: '经验', valueHtml: '4.5 年<br/>Java 开发工程师' },
-      { label: '学历', valueHtml: '怀化学院<br/>计算机科学与技术 · 本科' },
+      { label: '学历', valueHtml: '怀化学院<br/>计算机科学与技术 · <span class="nowrap">本科</span>' },
       { label: '状态', valueHtml: '在职<br/>深圳某物联网科技公司' },
     ],
     stats: [

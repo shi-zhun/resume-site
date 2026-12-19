@@ -22,7 +22,7 @@
 | `public/avatar.jpg` | 头像照片 | 替换文件即可 |
 | `public/wechat-qr.jpg` | 联系区「微信」入口弹窗展示的二维码（路径在 `profile.wechatQr`，弹窗文案在 `content.js` 的 `wechat`） | 只放裁掉昵称/地区/手机号的二维码本体（正方形带白边）；它是公开静态资源会被采集，换码直接覆盖此文件 |
 | `public/character/` | 引导人物素材：`poster.jpg` 静帧 + `greet.bin` / `look.bin`（MP4 封装二进制） | 不在 HTML 写 `<video>` 或 `.mp4` 地址：`index.html` 只留 poster 静图，video 由 `src/character/index.js` 动态创建并通过 fetch→Blob 播放；素材换内容仍保持 `.bin` 命名；video/poster `pointer-events:none`（禁右键另存，前端无法绝对阻止抓包） |
-| `public/resume.pdf` | 「简历下载」按钮指向的文件（文案在 `content.js` 的 `labels.downloadShort` / `labels.downloadResume`；点击先弹 `downloadTip` 去敏版提示） | 只放**脱敏版**（不含手机号）；带手机号的正式 PDF 作为邮件/聊天附件单独投递，不进 `public/`。**当前仍是占位文件**（见第 10 节） |
+| `public/resume.pdf` | 「简历下载」按钮指向的文件（文案在 `content.js` 的 `labels.downloadShort` / `labels.downloadResume`；点击先弹 `downloadTip` 去敏版提示） | 只放**脱敏版**（不含手机号）；带手机号的正式 PDF 作为邮件/聊天附件单独投递，不进 `public/`。当前为**真实去敏版 PDF**（4 页，导出自桌面 `石准-AI Agent开发-4.5年.docx`，无手机号、已清元数据；见第 10 节） |
 | `scripts/visits.py` | 本机访问记录查看器（Python 标准库，只读宿主 Caddy JSON 访问日志，按时间/类型/IP/设备/来源输出表格与统计） | 日志在宿主机 `D:\program\app\resume-web\logs\access.log`（Caddy 写，10MB×5 轮转），由 `resume-web` 的 Caddyfile `log { output file ... }` + frp `transport.proxyProtocolVersion="v2"` 产生；**日志不进仓库、不进 `public/`/`dist/`、不对外提供**；过滤/展示规则只改此脚本 |
 | `public/certificates/` | 证书图片（`content.js` 里 `honors[].certs[].image` 填相对路径），**只放编号部分打码、证件号全遮且去元数据的网页版**，原图不进仓库 | 见第 7 节证书查看器、第 10 节隐私要求 |
 
@@ -31,6 +31,7 @@
 - **改简历内容只改 `src/content.js`**，不要直接改 `index.html` 里的文字（骨架里的文字多为空占位，运行时由数据填充）。包括：个人信息、联系方式、经验数字、技能卡片、项目文案/链接、展示窗五面板文案、工作经历、教育荣誉、感谢弹窗文案。
 - **手机号不进仓库与页面**：对外联系方式为 `profile.email` + GitHub / Gitee + 微信二维码（联系区「微信」按钮弹窗展示 `public/wechat-qr.jpg`，路径在 `profile.wechatQr`）；`content.js` 不设 `phone` / `phoneNote` 字段，`index.html` 不放电话 chip、电话卡片或 `i-phone` 图标，`style.css` 不保留电话样式。手机号只体现在对外投递的正式简历 PDF 附件里；不要以「临时显示」「点击显示」等理由把手机号加回来（细节见第 10 节与 README 隐私提醒）。
 - 字段名带 `Html` 的（`pointsHtml`、`titleHtml`、`terminalHtml`、`valueHtml`）可写简单 HTML（`<strong>`、`<br/>`）；其余字段一律纯文本，渲染时转义，不要假设能写标签。
+- **年龄**：唯一来源是 `content.js` 的 `profile.birthYear`（当前 2000）；`renderContent()` 按 `当前年份 − birthYear` 计算后插入 `hero.quickFacts` 的第 2 项（标签「年龄」，值 `N 岁<br/>YYYY 年生`），`#quick-facts` 为 2×2 网格（经验 / 年龄、学历 / 状态，≤480px 同样两列）。改年龄只改 `birthYear`，不要在 `index.html` 写死年龄或另起字段。
 - 加工作经历往 `experience` 加一项；加技能往 `skills.cards` 加一项或给现有卡片 `tags` 加一行。
 - 加项目：`projects` 数组加一项（标签、页码自动生成），并在 `index.html` 复制一份项目 02 的 `.project-slide` 骨架、把 `id` 改为 `project-<该项 id>`，非首个页加 `inert` + `aria-hidden="true"`。骨架内的 `.p-title/.p-meta/.p-links/.p-copy-*/.p-terminal/.p-gates/.p-note` 钩子不要改名。
 - 结构性文案（章节眉题「关于我 · About」、大标题、Hero 标语「把 AI，做成真正能用的产品。」）写死在 `index.html`，属于设计文案，不要顺手改语气；确要改，单独确认再动。
@@ -89,12 +90,12 @@
 
 ## 10. 已知占位与待办（不要当成已完成）
 
-- `public/resume.pdf` **还是占位文件**：导出 PDF 后，脱敏版放到 `public/resume.pdf` 覆盖，页面按钮才能真下载；带手机号的正式 PDF 不放这里，作为邮件 / 聊天 / 招聘平台附件单独投递。站内四处下载按钮（导航 / Hero / 联系区 / 感谢弹窗）文案统一为「简历下载」（`labels.downloadShort` 与 `labels.downloadResume`），由 `initDownloadTip` 拦截点击并弹出 `#download-overlay` 提示：说明站内下载为去敏版，完整版可发邮件至公开邮箱获取；用户点「继续下载去敏版」确认后才真正触发下载，点「发邮件获取完整版」走带主题的 mailto。提示文案在 `content.js` 的 `downloadTip`，不要删掉拦截逻辑让按钮直接下载。
+- `public/resume.pdf` **已替换为真实去敏版 PDF**（4 页，由用户桌面 `石准-AI Agent开发-4.5年.docx` 经 Word 导出；正文无手机号，元数据仅有 Word Creator/Producer，无 Author/Title/自定义属性）。源 docx 更新后需重新导出覆盖 `public/resume.pdf` 并 `npm run build` 同步 `dist/`；**导出前先清空 docx 属性，不要把作者/公司等元数据带进 PDF**，导出后核对无手机号等敏感文本；带手机号的正式 PDF 不放这里，作为邮件 / 聊天 / 招聘平台附件单独投递。站内四处下载按钮（导航 / Hero / 联系区 / 感谢弹窗）文案统一为「简历下载」（`labels.downloadShort` 与 `labels.downloadResume`），由 `initDownloadTip` 拦截点击并弹出 `#download-overlay` 提示：说明站内下载为去敏版，完整版可发邮件至公开邮箱获取；用户点「继续下载去敏版」确认后才真正触发下载，点「发邮件获取完整版」走带主题的 mailto。提示文案在 `content.js` 的 `downloadTip`，不要删掉拦截逻辑让按钮直接下载。下载文件名由 `content.js` 的 `downloadTip.fileName`（当前 `石准-AI Agent开发-4.5年.pdf`）指定，`startDownload()` 里赋给临时 `<a>` 的 `download`；改下载后文件名只改这个字段。**坑**：`startDownload()` 创建的临时 `<a href="resume.pdf" download>` 也会命中文档级拦截选择器，若不加 `data-download-direct`（`dataset.downloadDirect`）标记并在监听器里放行，临时链接触发的 click 会被 `preventDefault()` 吃掉，表现就是点「继续下载去敏版」毫无反应。
 - DrWork「项目演示站」链接指向 `localhost:5174`，部署后改 `content.js` 对应 `links` 的 `href`。公司内部项目（物联网平台）无公开演示，保持「内部项目 · 代码不公开」禁用态 + 产品站链接，不要伪造演示链接。
 - **证书图片已补齐**（2026-12-18）：20 张证书合并为 `education.honors` 14 条（计算机相关 9 条 / 14 张，其他荣誉 5 条 / 6 张），图片在 `public/certificates/*.jpg`（已转正、裁掉截图边框、压到长边 1600 的网页版）。站内证书必须用**打码版**：证书编号只遮中段保留首尾（如 `2021******0963`），两张蓝桥杯上的「证件号码」（身份证号）整段全遮；打码为像素级不可逆覆盖，并清除 EXIF/GPS。未打码原图只留在 `E:/图片`，不得进入 `public/` 或 git。以后新增证书照同样先打码、去元数据、转正再放进来。
 - **手机号不公开**：页面与仓库里都不存放手机号（`src/content.js` 无 `phone` 字段、`index.html` 无电话条目/图标），对外联系方式为邮箱、GitHub、Gitee 与微信二维码（`public/wechat-qr.jpg`，仅二维码本体）；联系区下载按钮下方保留 `contactNote` 小字提示「电话不在页面公开，会在回复的简历附件中提供（站内下载为脱敏版）；微信可点击上方「微信」查看二维码添加」，不要删掉或改写成带号码的文案；**不要**把手机号加回 `content.js`、`index.html` 或 `public/` 下任何文件（截图、文档也不要有）。
 - **微信二维码是公开资源**：`public/wechat-qr.jpg` 会被爬虫/截图/转发长期留存，因此只保留裁剪后的二维码本体（不带昵称、地区、备注文字、手机号/微信号文字）；换码时用新二维码覆盖该文件（正方形、带白边静区、约 560～700px），并在微信里重置旧二维码使其失效。
-- 邮箱已公开；身份证号等更敏感信息一律不进仓库。**手机号可以且应当体现在正式简历 PDF 里**，以邮件附件 / 聊天附件 / 招聘平台附件单独投递；但带手机号的 PDF 不要提交进公开仓库的 `public/`（会随站点公网可下载），`public/resume.pdf` 只放脱敏版或保持占位。脱敏版必须真正删除号码文本（不是遮盖图层）并清理 PDF 元数据；站内下载是公开 URL，邮件附件是定向发送，两者不要混用。
+- 邮箱已公开；身份证号等更敏感信息一律不进仓库。**手机号可以且应当体现在正式简历 PDF 里**，以邮件附件 / 聊天附件 / 招聘平台附件单独投递；但带手机号的 PDF 不要提交进公开仓库的 `public/`（会随站点公网可下载），`public/resume.pdf` 只放脱敏版。脱敏版必须真正删除号码文本（不是遮盖图层）并清理 PDF 元数据；站内下载是公开 URL，邮件附件是定向发送，两者不要混用。
 - git 历史：本地 `master` 已于 2026-12-17 用 `git filter-branch` 重写，旧提交里的手机号统一替换为 `***`；备份分支 `backup/pre-phone-scrub-20261217` 与 `.workbuddy/backup/` 下的 bundle 仍含旧历史（仅本地备份，勿推送，确认后删除并 `git gc --prune=now`）。远端 Gitee 需 `git push --force origin master` 或重建仓库清除；不要在后续提交中把号码写回。
 
 ## 11. 改动顺序与验证清单

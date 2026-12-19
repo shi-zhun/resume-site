@@ -389,12 +389,13 @@ html.page-ready .hero h1 .line-inner { animation-play-state: running; }
   border-radius: 50%; border: 0; background: #e8e8ed;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
 }
-.quick-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; flex: 1; margin: 0; transform: translateZ(20px); }
+.quick-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 20px; flex: 1; margin: 0; transform: translateZ(20px); }
 .quick-facts dt {
   font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
   color: #86868b; margin-bottom: 4px;
 }
-.quick-facts dd { margin: 0; font-size: 13.5px; font-weight: 600; color: #1d1d1f; line-height: 1.42; overflow-wrap: break-word; }
+.quick-facts dd { margin: 0; font-size: 13.5px; font-weight: 600; color: #1d1d1f; line-height: 1.42; overflow-wrap: break-word; text-wrap: balance; }
+.quick-facts dd .nowrap { white-space: nowrap; }
 
 /* 引导人物（Hero 右栏）：招呼视频 → 眼神追踪视频
    两段视频同角色、同构图（已按人物高度对齐），切换时只有动作在变。

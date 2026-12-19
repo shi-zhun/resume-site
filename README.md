@@ -153,7 +153,9 @@ npm run preview    # 预览构建产物
    Hero 胶囊分两行：第一行 城市 / 邮箱，
    第二行 GitHub / Gitee / 微信（点击弹二维码，与联系区「微信」按钮共用同一弹窗）。
    **手机号不写入此文件**（无 `phone` / `phoneNote` 字段），联系方式为邮箱、GitHub、Gitee
-   与微信二维码，详见下方「隐私提醒」。
+   与微信二维码，详见下方「隐私提醒」。出生年份写在 `profile.birthYear`（当前 `2000`），
+   档案速览卡的「年龄」由 `renderContent()` 按「当前年份 − 出生年份」自动生成并插在「经验」
+   之后（卡片为 2×2 网格：经验 / 年龄、学历 / 状态），改年龄只改这个字段。
    **微信二维码**：首屏胶囊的「微信」与联系区「微信」按钮统一挂 `data-wechat-open`，点击后弹出
    `#wechat-overlay` 展示二维码（弹窗文案在 `content.js` 的 `wechat`，图片路径在
    `profile.wechatQr`，替代文本在 `profile.wechatQrAlt`）。
@@ -165,7 +167,7 @@ npm run preview    # 预览构建产物
 3. **设计令牌**：配色、圆角、字体、弹簧曲线全集中在 `src/style.css` 的 `:root`，
    改变量即换肤（tweakcn 式）。着色器在 `src/shader.js`，改颜色改其中的 `col +=`
    三行高光；画布强度可用 `data-gain` 微调。
-4. **简历 PDF**：`public/resume.pdf` 只放**脱敏版**（不含手机号；保持占位也可），
+4. **简历 PDF**：`public/resume.pdf` 只放**脱敏版**（不含手机号；当前已是真实 PDF，来自桌面 `石准-AI Agent开发-4.5年.docx` 的 Word 导出，4 页），
    页面上的「简历下载」按钮指向它（按钮文案通过 `labels.downloadShort` /
    `labels.downloadResume` 数据驱动，统一为「简历下载」）。点击任意下载入口时由
    `initDownloadTip` 先弹出提示（文案在 `content.js` 的 `downloadTip`）：说明站内下载为
@@ -212,7 +214,7 @@ npm run preview    # 预览构建产物
   附件中提供（站内下载为脱敏版）；微信可点击上方「微信」查看二维码添加」，让招聘方知道
   该去哪里拿电话。
 - **带手机号的简历 PDF 不进公开仓库**：`public/` 下的文件会被原样部署、公网可下载。
-  `public/resume.pdf` 只放脱敏版（不含手机号、身份证号等）或保持占位文件，不要提交
+  `public/resume.pdf` 只放脱敏版（不含手机号、身份证号等），不要提交
   带手机号的正式 PDF 进 git。脱敏版要**真的删掉号码文本**（不是盖黑块——底层文字仍可
   复制/搜索），并清理 PDF 元数据里的作者、电话、公司等信息后再放上去。
 - **邮件附件 ≠ 公开下载**：站内「简历下载」指向的是固定公开 URL，谁都能下、也会被

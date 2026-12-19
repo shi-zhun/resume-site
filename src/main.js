@@ -160,7 +160,17 @@ function renderContent() {
     if (el) el.innerHTML = html;
   };
 
-  setHtml('quick-facts', RESUME.hero.quickFacts.map((f) =>
+  // 档案速览卡：年龄按 profile.birthYear 自动算（当前年份 - 出生年份），插在「经验」之后
+  // → 2×2 网格：经验 / 年龄、学历 / 状态；改年龄只改 content.js 的 profile.birthYear
+  const quickFacts = (RESUME.hero.quickFacts || []).slice();
+  if (Number.isFinite(profile.birthYear)) {
+    const age = Math.max(0, new Date().getFullYear() - profile.birthYear);
+    quickFacts.splice(Math.min(1, quickFacts.length), 0, {
+      label: '年龄',
+      valueHtml: `${age} 岁<br/>${profile.birthYear} 年生`,
+    });
+  }
+  setHtml('quick-facts', quickFacts.map((f) =>
     `<div><dt>${escHtml(f.label)}</dt><dd>${f.valueHtml}</dd></div>`).join(''));
   setHtml('project-stats', RESUME.hero.stats.map((s, i) =>
     `<div class="stat reveal"${delayStyle(i * 80)}><b data-count="${s.value}"${s.suffix ? ` data-suffix="${escHtml(s.suffix)}"` : ''}>0</b><span>${escHtml(s.label)}</span></div>`).join(''));
@@ -1289,9 +1299,11 @@ function initDownloadTip() {
   function startDownload() {
     const a = document.createElement('a');
     a.href = pendingHref;
-    a.download = '';
+    a.download = downloadTip.fileName || 'resume.pdf';
     a.rel = 'noopener';
     a.style.display = 'none';
+    // 标记为直接下载：否则下面文档级的拦截器会把这次程序化点击也拦下来（open 仍为 true 直接 return → 下载无反应）
+    a.dataset.downloadDirect = '';
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -1300,7 +1312,7 @@ function initDownloadTip() {
   // 拦截页面上所有指向简历 PDF 的下载链接（导航 / Hero / 联系区 / 感谢弹窗）
   document.addEventListener('click', (e) => {
     const link = e.target.closest('a[href$="resume.pdf"][download]');
-    if (!link) return;
+    if (!link || link.hasAttribute('data-download-direct')) return;
     e.preventDefault();
     openTip(link.getAttribute('href'));
   });
