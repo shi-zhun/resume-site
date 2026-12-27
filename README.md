@@ -62,6 +62,7 @@ python scripts/visits.py --help      # 更多选项
 
 - 页面与仓库不存放手机号，对外联系方式为邮箱、GitHub / Gitee 与微信二维码
 - 当前在职公司统一写「深圳某物联网科技公司」，公司项目不放产品站链接，截图与 PDF 同步脱敏
+- 页面不展示党派 / 政治身份等个人信息，简历 PDF 与截图同步移除
 - `public/resume.pdf` 只放脱敏版（删除号码文本并清理元数据），带手机号的正式版只作邮件附件定向投递
 - 证书图片需先打码（编号遮中段、证件号全遮）并去除 EXIF，再放入 `public/certificates/`
 - `.env*` 已被 gitignore，不要把 token 等密钥写进仓库
