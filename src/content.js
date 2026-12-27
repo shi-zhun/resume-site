@@ -128,7 +128,7 @@ export const RESUME = {
 
   // 项目列表(横向切换的标签和页码计数按这个数组自动生成)。
   // links: { label, href, icon, primary?, iconAfter?, title? }; 无 href 的渲染为灰色禁用态。
-  // 作品演示就是这里的跳转链接: 演示站部署到公网后把 href 换成正式地址即可(现在 DrWork 的还是本地 localhost)。
+  // 作品演示就是这里的跳转链接: DrWork 演示站已部署到公网静态入口（frp 44536）。
   // notes: 项目页底部的两栏说明, tags/linkLabel/linkHref 按需填写。
   projects: [
     {
@@ -139,7 +139,7 @@ export const RESUME = {
       links: [
         { label: 'GitHub 仓库', href: 'https://github.com/shi-zhun/DrWork', icon: 'github' },
         { label: 'Gitee 仓库', href: 'https://gitee.com/shi-zhun/DrWork', icon: 'gitee' },
-        { label: '项目演示站', href: 'http://localhost:5174', icon: 'arrow-up-right', primary: true, iconAfter: true },
+        { label: '项目演示站', href: 'http://124.248.66.249:44536', icon: 'arrow-up-right', primary: true, iconAfter: true },
       ],
       notes: [
         {
