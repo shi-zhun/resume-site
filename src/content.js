@@ -161,8 +161,7 @@ export const RESUME = {
       title: '物联网设备管理平台',
       meta: '统一设备管理平台 · 后端开发 · 2025.03 至今 · 公司内部项目',
       links: [
-        { label: '内部项目 · 代码不公开', icon: 'shield-check', title: '公司内部项目，代码不公开' },
-        { label: '公司内部项目', href: 'https://公司内部项目', icon: 'arrow-up-right', primary: true, iconAfter: true },
+        { label: '内部项目 · 代码不公开', icon: 'shield-check', title: '公司内部项目，代码不公开', primary: true },
       ],
       copy: {
         titleHtml: '设备在天涯海角，<br/>云端照样管得住。',
