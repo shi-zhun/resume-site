@@ -233,22 +233,13 @@ npm run preview    # 预览构建产物
   显示手机号，用未入库的 `.env.local` 注入并在构建时写入，但公开页面上一旦出现即视为公开。
 - 身份证号等更敏感信息一律不进仓库、不进截图、不进 PDF 的公开副本。
 
-## GitHub 同步（Gitee → GitHub 单向镜像，参考 DrWork）
+## GitHub 同步
 
-Gitee 是唯一源头，GitHub 只做只读镜像，不要直接在 GitHub 上改代码（会被下一次同步覆盖）。
+Gitee 是唯一源头，GitHub 只做只读镜像，不要直接在 GitHub 上改代码。
 
-- **自动同步**：`.github/workflows/sync-from-gitee.yml` 每天 UTC 0 点（北京时间早 8 点）
-  拉取 `https://gitee.com/shi-zhun/resume-site.git` 的 `master` 与 tags 推到本仓库；
-  也可在 GitHub Actions 页签手动 Run workflow。需先在 GitHub 建好仓库
-  `shi-zhun/resume-site`（或改 workflow 里的 `GITEE_REPO` / 目标仓库）。
-- **本机手动同步**：`python scripts/sync-github.py`。默认从 `origin`（Gitee）拉取 `master`
-  与 tags，推到 `https://github.com/shi-zhun/resume-site.git`；认证优先读取环境变量
-  `GITHUB_TOKEN`，其次读取仓库根目录 `.env` 里的 `GITHUB_TOKEN`（`.env` 已被 gitignore，
-  token 只在内存中临时注入 git 子进程，不写入 git 配置、不打印），都没有时回落本机 git 凭据。
-  `--dry-run` 只打印命令，`--branch` / `--github-url` / `--no-tags` 可调，`--force`
-  仅首次重写 GitHub 历史时使用。
-- 只同步 `master` 与 tags。**不要推送 `backup/pre-phone-scrub-20261217` 分支**（含重写前的
-  旧手机号历史），也不要用 `git push --all` / `--mirror`；脚本与 workflow 都只推指定分支。
+- **自动**：GitHub Actions 每天 08:00（北京时间）同步 `master` 和 tags，也可在 Actions 页手动触发
+- **手动**：`python scripts/sync-github.py`（token 写在 `.env` 的 `GITHUB_TOKEN`）
+- 只推 `master` 和 tags；不要推 `backup/pre-phone-scrub-20261217` 分支（含旧手机号历史）
 
 ## 部署（上线时二选一）
 
