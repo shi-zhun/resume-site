@@ -27,5 +27,5 @@ jobs:
         run: |
           git remote add gitee "$GITEE_REPO"
           git fetch gitee master --tags
-          git push origin gitee/master:master
-          git push origin --tags
+          git push --force origin gitee/master:master
+          git push --force origin --tags
