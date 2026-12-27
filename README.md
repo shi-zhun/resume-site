@@ -2,6 +2,18 @@
 
 Apple 风黑白章节的静态单页简历站，Vite 构建，除 Vite 外零运行时依赖，构建产物可部署到任意静态托管。
 
+## 演示
+
+![首页](docs/screenshots/home.jpg)
+
+| 项目展示 | 联系我 |
+| :---: | :---: |
+| ![项目展示](docs/screenshots/projects.jpg) | ![联系我](docs/screenshots/contact.jpg) |
+
+<p align="center">
+  <img src="docs/screenshots/mobile.jpg" width="260" alt="移动端">
+</p>
+
 ## 特性
 
 - 黑白章节 + 毛玻璃导航，桌面 / 移动端自适应
